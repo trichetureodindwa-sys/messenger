@@ -1600,8 +1600,9 @@ function pubAv(p){var h=hs(p.lg||p.names[0]),nm=pnm(p);return p.ph?'<div class="
 function findChats(q){q=nq(q);if(!q)return[];return chats.map(function(_,i){return i}).filter(function(i){var c=chats[i];
  if(i===0)return["sayer","support","sayer_support","поддержка","помощь"].some(function(w){return w.indexOf(q)===0})||c.n.toLowerCase().indexOf(q)>=0;
  return(c.n||"").toLowerCase().indexOf(q)>=0||(c.un||"").toLowerCase().indexOf(q)>=0})}
+function allLoginsNet(){var o=allLogins();lsKeys().forEach(function(k){if(k.indexOf("sy_pub_")===0){var l=k.slice(7);if(o.indexOf(l)<0)o.push(l)}});return o}
 function findAcc(q){q=nq(q);if(!q)return[];var out=[];
- allLogins().forEach(function(l){if(l===S.login||l==="ebanaaat"||l==="~ebanaaat"||l==="sys_support")return;var p=pubRead(l);if(!p||p.acc==="del")return;
+ allLoginsNet().forEach(function(l){if(l===S.login||l==="ebanaaat"||l==="~ebanaaat"||l==="sys_support")return;var p=pubRead(l);if(!p||p.acc==="del")return;
   var un=p.names.filter(function(n){return n.toLowerCase().indexOf(q)>=0}),full=pnm(p).toLowerCase(),hit=null,sc=3;
   if(un.length){hit=un[0];sc=un.some(function(n){return n.toLowerCase()===q})?0:un.some(function(n){return n.toLowerCase().indexOf(q)===0})?1:2}
   else if(full.indexOf(q)>=0){hit=p.names[p.main];sc=full.indexOf(q)===0?1:2}
