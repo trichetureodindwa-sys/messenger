@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#07070d">
 <link rel="icon" href="icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=0.85, minimum-scale=0.85, viewport-fit=cover">
 <title>Sayer</title>
 <style id="gen"></style>
 <style>
@@ -1084,7 +1084,7 @@ function openChat(i){CRP=null;CED=null;CMS=null;cur=i;chats[cur].u=0;$("cname").
 function mrw(ic,tx,a,v,dg){return'<button class="rw" data-sm="1" data-a="'+a+'"'+(v!==undefined?' data-v="'+v+'"':'')+'><div class="ic" style="background:#3a3a3c">'+ico(ic)+'</div><div class="t"><b'+(dg?' style="color:#ff6b6b"':'')+'>'+tx+'</b></div></button>'}
 function menuNft(g){var it=S.pg.filter(function(i){return i.t==="nft"&&i.n===g.n})[0]||{};return'<div class="cd" style="margin:0">'+mrw("user",S.eq===g.n?"Убрать из профиля":"Поставить в профиль","eq",g.n)+mrw("pin",it.pin?"Открепить":"Закрепить","ipin",it.id)+mrw("eyeoff",it.hid?"Показать в профиле":"Скрыть из профиля","ihid",it.id)+(it.from&&it.sg?mrw("trash","Убрать подпись · 3 "+EN,"rsg",it.id):"")+mrw("gift","Подарить","sendg",g.n)+'</div><p class="nt">Порядок подарков меняется удержанием в профиле.</p><button class="btn s" data-a="premX">Закрыть</button>'}
 function menuIt(it){return'<div class="cd" style="margin:0">'+mrw("pin",it.pin?"Открепить":"Закрепить","ipin",it.id)+mrw("eyeoff",it.hid?"Показать в профиле":"Скрыть из профиля","ihid",it.id)+(it.from&&it.sg?mrw("trash","Убрать подпись · 3 "+EN,"rsg",it.id):"")+'</div><p class="nt">Порядок подарков меняется удержанием в профиле.</p><button class="btn s" data-a="premX">Закрыть</button>'}
-function sellSheet(g){var mn=minP(g);return'<h3>Продать NFT</h3><p>Продажа мгновенная. Минимальная цена: '+mn+' '+EN+'.</p><div class="line"><input id="pr" type="number" min="'+mn+'" step="any" value="'+Math.max(mn,v(g))+'" aria-label="Цена"></div><button class="btn" data-a="sell" data-v="'+g.n+'">Продать</button><button class="btn s" data-a="premX">Отмена</button>'}
+function sellSheet(g){var b=D.b[g.b],row='<div class="rw"><div class="t"><b>';return'<div class="gh nftw" style="--c:'+b.c+';--e:'+b.e+';--p:'+b.p+';border-radius:24px;padding:20px 12px"><div class="gimg" style="width:130px;height:130px">'+moH(g)+'</div><h2>Выставить на продажу</h2><div class="subc">'+esc(mname(g))+' · Коллекционный #'+fn(dn(g))+'</div></div><div class="line"><input id="pr" type="number" inputmode="numeric" min="200" max="1000000" step="1" placeholder="Цена" aria-label="Цена" oninput="mkSum()"></div><p>От 200 до 1 000 000 '+EN+'</p><div class="cd">'+row+'Комиссия 7%</b></div><span id="mkfee">—</span></div>'+row+'Вы получите</b></div><span id="mkget">—</span></div></div><button class="btn" data-a="sell" data-v="'+g.n+'">Выставить</button><button class="btn s" data-a="premX">Отмена</button>'}
 function nsellSheet(i){var n=S.nums[i];if(!n)return"";return'<h3>Продать номер</h3><p>'+fmt(n.c,n.d)+'. Минимальная цена: 2000 '+EN+'.</p><div class="line"><input id="ns'+i+'" type="number" min="2000" step="any" value="'+Math.max(2000,np(n.d,n.c))+'" aria-label="Цена"></div><button class="btn" data-a="nsell" data-v="'+i+'">Продать</button><button class="btn s" data-a="premX">Отмена</button>'}
 function menuMe(){return'<div class="cd" style="margin:0">'+mrw("cam","Сменить фото","photo")+mrw("cam","Сменить баннер","banner")+(S.banner?mrw("x","Убрать баннер","rmbn"):"")+mrw("pen","Изменить профиль","pg","acc")+(isPriv()?mrw("cam","Видео-баннер (до 10 с)","vpick","b")+mrw("cam","Видео-аватар (до 10 с)","vpick","a")+(S.vb?mrw("x","Убрать видео-баннер","vdel","b"):"")+(S.va?mrw("x","Убрать видео-аватар","vdel","a"):""):"")+mrw("lock",S.hidePh?"Показать номер":"Скрыть номер","hideph")+mrw("star","Скопировать ID","cpid")+mrw("qr","QR-код","qr")+mrw("gear","Настройки","tab","settings")+'</div><button class="btn s" data-a="premX">Закрыть</button>'}
 function menuC(i){return'<div class="cd" style="margin:0">'+mrw("pal","Тема чата","cth")+(i>0?mrw("gift","Подарить","csend",i):"")+mrw((S.mut&&S.mut[i])?"bellx":"bell",(S.mut&&S.mut[i])?"Включить звук":"Выключить звук","mute",i)+mrw("trash","Очистить историю","chclr",i)+mrw("star","Скопировать ID","cpid2",i)+(i>0?mrw("x",(S.blk&&S.blk.indexOf(chats[i].lg)>=0)?"Разблокировать":"Заблокировать","blk",i):"")+'</div><button class="btn s" data-a="premX">Закрыть</button>'}
@@ -1243,9 +1243,10 @@ document.addEventListener("click",function(e){
   else if(a==="pgback"){H.pop();if(H.length){renderPg();anim($("pgb"))}else{$("pg").classList.remove("open");renderMain();chrome()}}
   else if(a==="up")upgrade(x);
   else if(a==="upx"){$("up").classList.remove("open");openGP("nft",x);chrome();render()}
-  else if(a==="buy"){var mg=MKG(),l=mg.filter(function(z){return z.g.n==x})[0];if(!l)return;if(S.coins<l.p)return toast("Не хватает EM$RL");S.coins=cn()-l.p;S.gifts.push(l.g);MKS(mg.filter(function(z){return z!==l}));fx(t,"S");tkGet().n=1;toast("Куплено: "+cname(l.g)+" #"+fn(dn(l.g)));GPK={k:"nft",a:String(l.g.n)};render()}
+  else if(a==="buy")mkBuy(x);
   else if(a==="eq"){S.eq=S.eq==x?null:+x;if(S.eq==null)S.tip=null;render()}
-  else if(a==="sell"){var g=G(x);if(!g)return;var mn=minP(g),p=parseFloat($("pr").value);if(!(p>=mn)||p>1e9)return toast("Минимальная цена NFT: "+mn+" EM$RL");$("sheet").classList.remove("open");fx(t,"E");S.coins=cn()+p;S.gifts=S.gifts.filter(function(z){return z!==g});MKS([{g:g,p:p,s:S.login,o:S.name}].concat(MKG()));if(S.eq==x)S.eq=null;toast("Продано за "+p+" EM$RL");closeGP();render()}
+  else if(a==="sell")mkPut(x);
+  else if(a==="unsell")mkPull(x);
   else if(a==="nrf"){genNums();renderPg()}
   else if(a==="nb"||a==="nc"){var r=R[RG],d;if(a==="nb")d=NS[+x];else{d=$("nd").value.replace(/\D/g,"");if(d.length!==r[2])return toast("Нужно "+r[2]+" цифр");if(ntaken(r[1],d))return toast("Этот номер занят");if(S.nums.some(function(n){return n.c===r[1]&&n.d===d}))return toast("Он уже у вас")}
     var p=np(d,r[1]);if(S.coins<p)return toast("Не хватает EM$RL");S.coins=cn()-p;S.nums.push({c:r[1],d:d});S.num=S.nums.length-1;clrPh();if(a==="nb")NS.splice(+x,1);fx(t,"S");toast("Номер куплен и выбран");render()}
@@ -1562,6 +1563,7 @@ function drain(){if(!S||!S.login||!S.dc)return;var k="sy_in_"+S.login,a;try{a=JS
  var open=$("chat").classList.contains("open"),got=0,last=null,cc;
  a.forEach(function(e){if(!e||!e.from)return;
   if(e.t==="usale"){onUsale(e);return}
+  if(e.t==="gsale"){onGsale(e);return}
   if(e.t==="adm"){onAdm(e);got++;return}
   if(S.blk&&S.blk.indexOf(e.from)>=0)return;
   if(S.pv&&S.pv.wr&&!chats.some(function(c){return c.lg===e.from}))return;
@@ -1666,7 +1668,7 @@ function mkListN(){var N=S.mkN.map(function(x,i){return{x:x,i:i}}),sn=MK.sn,q=St
 function mkCap(n){return'<div class="mkcap"><span>'+mkSname()+'</span><b>'+n+'</b></div>'}
 function mkRes(){var s=MK.sec,h="";
  if(s==="s")return mkSellH();
- if(s==="g"){var L=mkList();return mkCap(L.length)+'<div class="grid mkg">'+L.map(mkCardH).join("")+'</div>'+(L.length?'':(MKG().length?'<p class="emp"><b>Ничего не найдено</b>Измените поиск или фильтры</p>':'<p class="emp"><b>На Маркете пока нет NFT</b>Они появятся, когда пользователи продадут свои NFT.</p>'))+'<div class="pad"><p class="nt" style="padding:0 2px 8px">Минимальная цена: Scared Cat — 125 '+EN+', Snoop Stickers — 200 '+EN+'.</p></div>'}
+ if(s==="g"){var L=mkList();return mkCap(L.length)+'<div class="grid mkg">'+L.map(mkCardH).join("")+'</div>'+(L.length?'':(MKG().length?'<p class="emp"><b>Ничего не найдено</b>Измените поиск или фильтры</p>':'<p class="emp"><b>На Маркете пока нет NFT</b>Они появятся, когда пользователи выставят свои NFT.</p>'))+'<div class="pad"><p class="nt" style="padding:0 2px 8px">Минимальная цена: Scared Cat — 125 '+EN+', Snoop Stickers — 200 '+EN+'.</p></div>'}
  if(s==="n"){var N=mkListN();return mkCap(N.length)+'<div class="cd">'+N.map(function(o){return'<div class="rw"><div class="t"><b>'+fmt(o.x.c,o.x.d)+'</b><small>Продаёт '+esc(o.x.o||"")+'</small></div><button class="btn sm" data-a="mkbn" data-v="'+o.i+'">'+E+' '+fn(o.x.p)+'</button></div>'}).join("")+'</div>'+(N.length?'':'<p class="emp"><b>Ничего не найдено</b>Измените поиск или фильтры</p>')+'<p class="nt">Минимальная цена номера: 2000 '+EN+'.</p>'}
  var U=mkListU();return(S.uok||S.adm?'':'<div class="msg">Покупка юзернеймов откроется, когда вы продадите юзернейм канала. Создайте канал во вкладке «Мои», задайте ему юзернейм и выставьте на Маркет.<button class="btn s" data-a="mkmine">Создать канал</button></div>')+mkCap(U.length)+'<div class="cd">'+U.map(function(o){return'<div class="rw"><div class="t"><b>@'+esc(o.x.u)+'</b><small>Продаёт '+esc(o.x.o||"")+'</small></div><button class="btn sm" data-a="'+(o.sh?'mkbus':'mkbu')+'" data-v="'+o.i+'">'+E+' '+fn(o.x.p)+'</button></div>'}).join("")+'</div>'+(U.length?'':'<p class="emp"><b>Ничего не найдено</b>Измените поиск или фильтры</p>')+'<p class="nt">Минимальная цена юзернейма: 100 '+EN+'. Юзернеймы появляются, когда пользователи продают юзернеймы своих каналов.</p>'}
 function mkBadge(){var n=0;if(MK.sec==="g"){if(MK.fm!=="")n++;if(MK.fb!=="")n++}if(MK.pmin!==""||MK.pmax!=="")n++;return n}
@@ -1863,16 +1865,37 @@ function supK(g){return cx(g.c)>=0?g.c:g.c==="snoop"?"snoop":g.c==="sold"?"sold"
 function usedMine(){var u={};S.gifts.forEach(function(g){u[g.n]=1});MKG().forEach(function(l){u[l.g.n]=1});Object.keys(S.cg).forEach(function(k){S.cg[k].forEach(function(i){if(i.g)u[i.g.n]=1})});return u}
 function supNext(k){var s=supGet(),u=usedMine(),o=k==="snoop"?2e6:k==="sold"?1e6:cx(k)>=0?(cx(k)+3)*1e6:0;do{s[k].i++}while(u[o+s[k].i]&&s[k].i<SUPN);supSet(s);return o+s[k].i}
 function remK(k){if(cx(k)>=0)return SUPN-supGet()[k].b;return k==="cat0"?SUPN-supGet().sc.b:k==="snoop"?SUPN-supGet().snoop.b:null}
-function MKG(){try{var a=JSON.parse(lsGet("sy_mkg")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function MKL(){try{var a=JSON.parse(lsGet("sy_mkg")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function MKG(){var me=S&&S.login,own=((S&&S.sale)||[]).map(function(z){return{g:z.g,p:z.p,id:z.id,s:me,o:S.name}}),rem=[];
+ try{rem=JSON.parse(lsGet("sy_mkt")||"[]").filter(function(z){return z.s!==me&&z.g&&D.b[z.g.b]}).sort(function(a,b){return a.p-b.p})}catch(e){}
+ var u={};return own.concat(rem,MKL()).filter(function(l){if(u[l.g.n])return false;return u[l.g.n]=1})}
+var MKBUSY=0;
+function mkFee(p){return Math.round(p*7)/100}
+function mkSum(){var p=Math.floor(+$("pr").value),ok=p>=200&&p<=1e6;$("mkfee").textContent=ok?fn(mkFee(p))+" EM$RL":"—";$("mkget").textContent=ok?fn(Math.round((p-mkFee(p))*100)/100)+" EM$RL":"—"}
+function mkPut(x){var g=G(x);if(!g||MKBUSY)return;if(S.acc&&S.acc!=="active")return toast("Аккаунт ограничен");var p=Math.floor(+$("pr").value);if(!(p>=200&&p<=1e6))return toast("Цена от 200 до 1 000 000 EM$RL");if(!window.FB||!FB.list)return toast("Нет сети");
+ var login=S.login,id=login+"_"+g.n;MKBUSY=1;toast("Выставляем…");
+ FB.list(id,{seller:login,name:fname(),p:p,j:JSON.stringify(g),ts:Date.now()}).then(function(){MKBUSY=0;if(S.login!==login)return;var it=S.pg.filter(function(i){return i.t==="nft"&&i.n===g.n})[0];
+  S.sale=(S.sale||[]).concat([{id:id,g:g,p:p,it:it||null}]);S.gifts=S.gifts.filter(function(z){return z.n!==g.n});if(S.eq==g.n){S.eq=null;S.tip=null}
+  $("sheet").classList.remove("open");closeGP();save();render();toast("Подарок выставлен на Маркет")}).catch(function(e){MKBUSY=0;console.warn(e);toast("Не удалось выставить. Проверьте сеть и правила Firestore")})}
+function mkBack(z){S.sale=S.sale.filter(function(q){return q!==z});S.gifts.push(z.g);if(z.it&&!S.pg.some(function(i){return i.t==="nft"&&i.n===z.g.n}))S.pg.push(z.it)}
+function mkPull(x){var z=(S.sale||[]).filter(function(q){return q.g.n==x})[0];if(!z||MKBUSY)return;var login=S.login;MKBUSY=1;
+ FB.unlist(z.id).then(function(){MKBUSY=0;if(S.login!==login||S.sale.indexOf(z)<0)return;mkBack(z);save();render();toast("Снято с продажи")}).catch(function(e){MKBUSY=0;toast(e.message==="gone"?"Подарок уже купили":"Нет сети, попробуйте ещё раз")})}
+function mkBuy(x){var l=MKG().filter(function(z){return z.g.n==x})[0];if(!l||l.s===S.login||MKBUSY)return;if(S.acc&&S.acc!=="active")return toast("Аккаунт ограничен");if(G(x))return toast("У вас уже есть подарок с таким номером");if(S.coins<l.p)return toast("Не хватает EM$RL");
+ var login=S.login;function done(){if(S.login!==login)return;S.coins=cn()-l.p;S.gifts.push(l.g);tkGet().n=1;toast("Куплено: "+cname(l.g)+" #"+fn(dn(l.g)));GPK={k:"nft",a:String(l.g.n)};save();render()}
+ if(!l.id){MKS(MKL().filter(function(z){return z.g.n!=x}));return done()}
+ MKBUSY=1;FB.buy(l.id,l.s,l.p,{t:"gsale",lid:l.id,b:fname(),from:login,ts:Date.now()}).then(function(){MKBUSY=0;done()}).catch(function(e){MKBUSY=0;toast(e.message==="gone"?"Подарок уже купили или сняли с продажи":"Не удалось купить, проверьте сеть")})}
+function onGsale(e){var z=(S.sale||[]).filter(function(q){return q.id===e.lid})[0];if(!z)return;var got=Math.round((z.p-mkFee(z.p))*100)/100;S.sale=S.sale.filter(function(q){return q!==z});S.coins=cn()+got;toast((e.b||"Пользователь")+" купил ваш подарок. Вы получили "+fn(got)+" EM$RL");save();render()}
 function MKS(a){lsSet("sy_mkg",JSON.stringify(a))}
 function animOk(el){return!!el.closest("#gp,#up")}
-function giftH(a){var l=MKG().filter(function(z){return z.g.n==a})[0],g=l?l.g:G(a);if(!g)return null;var sd=g.c==="sold",b=D.b[g.b],sup=supGet()[supK(g)],iss=Math.max(sup.i,dn(g)),own=!l,ow=l?(l.o||"Продавец"):S.name,val=v(g),it=l?null:S.pg.filter(function(i){return i.t==="nft"&&i.n===g.n})[0],mr=mrar(g);
+function giftH(a){var l=G(a)?null:MKG().filter(function(z){return z.g.n==a})[0],g=l?l.g:G(a);if(!g)return null;var sd=g.c==="sold",b=D.b[g.b],sup=supGet()[supK(g)],iss=Math.max(sup.i,dn(g)),own=!l,ow=l?(l.o||"Продавец"):S.name,val=v(g),it=l?null:S.pg.filter(function(i){return i.t==="nft"&&i.n===g.n})[0],mr=mrar(g);
  return'<button class="cb gpx gpl" data-a="gpx" aria-label="Закрыть">'+ico("x")+'</button><div class="gpr">'+(own?'<button class="cb" data-a="gmenu" data-v="'+g.n+'" aria-label="Меню">'+ico("dots")+'</button>':'')+'<button class="cb" data-a="nftlink" data-v="'+g.n+'" aria-label="Ссылка">'+ico("link")+'</button></div>'
  +'<div class="gh nftw'+(isLeg(g)?' leg':'')+'" style="--c:'+b.c+';--e:'+b.e+';--p:'+b.p+'"><div class="gimg">'+moH(g)+'</div><h2>'+esc(mname(g))+'</h2><div class="subc">Коллекционный #'+fn(dn(g))+'</div></div>'
+ +(own?'<div style="display:flex;gap:8px;padding:12px">'+[["gift","Передать","sendg"],["user",S.eq===g.n?"Снять":"Надеть","eq"],["gem","Продать","sellm"]].map(function(q){return'<button class="okb" style="flex:1;font-size:14px;padding:12px 4px" data-a="'+q[2]+'" data-v="'+g.n+'">'+ico(q[0])+'<br>'+q[1]+'</button>'}).join("")+'</div>':'')
  +'<div class="tbl sm"><div class="tr"><b>Владелец</b><span class="owr"><i class="oav">'+esc((ow||"?")[0].toUpperCase())+'</i><em>'+esc(ow)+'</em></span></div><div class="tr"><b>Коллекция</b><span>'+cname(g)+'</span></div><div class="tr"><b>Выпущено</b><span>'+nsp(iss)+' из '+nsp(SUPN)+'</span></div>'
  +'<div class="tr"><b>Модель</b><span class="vl"><i class="nm">'+esc(mname(g))+'</i><em class="rc">'+mr+'%</em>'+(!g.c&&g.m===RN?'<em class="rc lgd">легендарный</em>':'')+'</span></div>'+(sd?'':'<div class="tr"><b>Узор</b><span class="vl"><i class="nm">'+symL(g)[g.s].n+'</i><em class="rc">'+symL(g)[g.s].r+'%</em></span></div>')
  +'<div class="tr"><b>Фон</b><span class="vl"><i class="nm">'+b.n+'</i><em class="rc">'+b.r+'%</em></span></div><div class="tr"><b>Ценность</b><span class="vl"><i class="nm">~'+usd(val*RATE)+' $</i><em class="rc" data-a="valq" data-v="'+g.n+'">подробнее</em></span></div></div>'
- +(l?'<div class="pad"><button class="buy" data-a="buy" data-v="'+g.n+'">Купить за '+E+' '+fn(l.p)+' '+EN+'<small>Эквивалентно ~'+usd(l.p*RATE)+' $</small></button></div>':(it&&it.from?'<div class="cd" style="margin:0 12px"><div class="pad">'+sigH(it)+'</div></div>':'')+'<div class="pad"><button class="okb" data-a="gpx">OK</button></div>')}
+ 
+ +(l&&l.s===S.login?'<div class="pad"><p class="nt">Выставлен за '+fn(l.p)+' '+EN+'</p><button class="okb" data-a="unsell" data-v="'+g.n+'">Снять с продажи</button></div>':l?'<div class="pad"><button class="buy" data-a="buy" data-v="'+g.n+'">Купить за '+E+' '+fn(l.p)+' '+EN+'<small>Эквивалентно ~'+usd(l.p*RATE)+' $</small></button></div>':(it&&it.from?'<div class="cd" style="margin:0 12px"><div class="pad">'+sigH(it)+'</div></div>':'')+'<div class="pad"><button class="okb" data-a="gpx">OK</button></div>')}
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="gp")closeGP()});
 /* ===== v9: shop types, chat redesign, gift cards, photos ===== */
 IC.clip='<path d="M16.500 7.500v8a4.500 4.500 0 0 1-9 0v-9a3 3 0 0 1 6 0v8.500a1.500 1.500 0 0 1-3 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -2225,7 +2248,7 @@ if("serviceWorker" in navigator)window.addEventListener("load",function(){naviga
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,addDoc,deleteDoc,collection,onSnapshot,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,deleteDoc,collection,onSnapshot,writeBatch,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBCUY9bNm1kPMEF5T7FHqHz9oIJcSuKLtw",authDomain:"sayer-3c132.firebaseapp.com",projectId:"sayer-3c132",storageBucket:"sayer-3c132.firebasestorage.app",messagingSenderId:"996185837638",appId:"1:996185837638:web:452b1529b765dfeb173a47"});
 const auth=getAuth(app),db=getFirestore(app);
 const em=l=>l+"@sayer.app", me=()=>auth.currentUser?auth.currentUser.email.split("@")[0]:"";
@@ -2248,9 +2271,13 @@ window.FB={
  async getState(){try{const d=await getDoc(doc(db,"states",auth.currentUser.uid));return d.exists()?d.data().j:null}catch(e){return null}},
  async isAdmin(){try{return(await getDoc(doc(db,"admins",auth.currentUser.uid))).exists()}catch(e){return false}},
  send(to,env){if(!me())return false;addDoc(collection(db,"inbox",to,"items"),{from:me(),ts:Date.now(),env:JSON.stringify(env)}).catch(()=>toast("Не удалось отправить"));return true},
+ list(id,d){if(!me())return Promise.reject(new Error("auth"));return setDoc(doc(db,"market",id),d)},
+ unlist(id){return runTransaction(db,async t=>{const r=doc(db,"market",id);if(!(await t.get(r)).exists())throw new Error("gone");t.delete(r)})},
+ buy(id,seller,p,env){if(!me())return Promise.reject(new Error("auth"));return runTransaction(db,async t=>{const r=doc(db,"market",id),d=await t.get(r);if(!d.exists()||d.data().p!==p)throw new Error("gone");t.delete(r);t.set(doc(collection(db,"inbox",seller,"items")),{from:me(),ts:Date.now(),env:JSON.stringify(env)})})},
  start(){const l=me();if(!l||typeof S==="undefined"||!S||S.login!==l||started===l)return;
   unsubs.forEach(f=>f());unsubs=[];started=l;
   unsubs.push(onSnapshot(collection(db,"pub"),s=>{s.docChanges().forEach(c=>{const id=c.doc.id,d=c.doc.data();if(id===l)return;if(d.j)put("sy_pub_"+id,d.j);if(d.hb)put("sy_hb_"+id,String(d.hb))});try{refreshPeers()}catch(e){}}));
+  unsubs.push(onSnapshot(collection(db,"market"),s=>{const a=[];s.forEach(c=>{const d=c.data();try{a.push({id:c.id,s:d.seller,o:d.name,p:d.p,g:JSON.parse(d.j)})}catch(_){}});put("sy_mkt",JSON.stringify(a));try{if(S&&S.login)render()}catch(e){}},console.warn));
   unsubs.push(onSnapshot(collection(db,"inbox",l,"items"),s=>{let any=0;s.docChanges().forEach(c=>{if(c.type!=="added")return;const d=c.doc.data();let e=null;try{e=JSON.parse(d.env)}catch(_){}
    if(e&&e.t){e.from=d.from;let a=[];try{a=JSON.parse(lsGet("sy_in_"+l)||"[]")}catch(_){}a.push(e);put("sy_in_"+l,JSON.stringify(a));any=1}
    deleteDoc(c.doc.ref).catch(()=>{})});if(any)try{drain()}catch(e){}}));
