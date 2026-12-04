@@ -1022,15 +1022,21 @@ html nav .lens{left:0!important;top:5px;bottom:5px;width:var(--lw,60px)!importan
 <script>
 (function(){var H="e00286f6d473a05c9c4da5013b0e8a1a70d7dff0d34b33570330d8e45b46e060",K="sayer_gate";
 function hash(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("sayer-gate:"+t)).then(function(b){return Array.from(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
-var o=document.createElement("div");o.id="gate";o.style.cssText="position:fixed;inset:0;z-index:200000;background:#0b0b10;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;font-family:system-ui,sans-serif";
-o.innerHTML='<h2 style="margin:0">Код доступа</h2><p style="margin:0;opacity:.7">Введите код, чтобы открыть Sayer. Это нужно один раз.</p><input id="gatei" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Код доступа" style="width:100%;max-width:340px;padding:14px;border-radius:14px;border:1px solid #444;background:#17171d;color:#fff;font-size:16px"><button id="gateb" style="width:100%;max-width:340px;padding:14px;border-radius:14px;border:0;background:#2f8cff;color:#fff;font-size:16px;font-weight:600">Войти</button><div id="gatee" role="alert" style="min-height:20px;color:#ff6b61"></div>';
+var light=false;try{light=localStorage.getItem("sy_night")==="0"}catch(x){}
+var BG=light?"#fff":"#000",FG=light?"#000":"#fff",FL=light?"#f1f1f3":"#1a1a1c";
+var o=document.createElement("div");o.id="gate";o.style.cssText="position:fixed;inset:0;z-index:200000;background:"+BG+";color:"+FG+";display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font-family:system-ui,sans-serif";
+var W="width:100%;max-width:340px;box-sizing:border-box;height:52px;border-radius:26px;font-size:16px;font-family:inherit;";
+o.innerHTML='<svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.500" width="15" height="10.500" rx="3"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2.500"/></svg><h2 style="margin:6px 0 0;font-size:24px">Код доступа</h2><p style="margin:0 0 8px;opacity:.6;font-size:15px">Введите код, чтобы открыть Sayer.<br>Это нужно один раз.</p><input id="gatei" type="password" placeholder="Код" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Код доступа" style="'+W+'padding:0 22px;text-align:center;border:0;outline:0;background:'+FL+';color:'+FG+'"><button id="gateb" style="'+W+'border:0;background:'+FG+';color:'+BG+';font-weight:600">Продолжить</button><div id="gatee" role="alert" style="min-height:20px;font-size:14px;opacity:.8"></div>';
 document.body.appendChild(o);
-var i=document.getElementById("gatei"),e=document.getElementById("gatee"),fails=0,wait=0;
+var i=document.getElementById("gatei"),btn=document.getElementById("gateb"),e=document.getElementById("gatee"),fails=0,wait=0;
+function wait4(){o.innerHTML='<div role="status" style="opacity:.6;font-size:16px">Загрузка…</div>';o.style.visibility=""}
+function done(){if(document.readyState!=="loading")return o.remove();wait4();document.addEventListener("DOMContentLoaded",function(){o.remove()})}
 function norm(v){return String(v||"").trim().replace(/\s+/g," ")}
-function check(v,typed){if(!v)return;hash(v).then(function(h){if(h===H){try{localStorage.setItem(K,v)}catch(x){}window.GATE=v;o.remove();document.dispatchEvent(new Event("gateok"))}else if(typed){fails++;wait=Date.now()+Math.min(60000,fails*fails*1000);e.textContent="Неверный код"}})}
-document.getElementById("gateb").onclick=function(){if(Date.now()<wait){e.textContent="Подождите "+Math.ceil((wait-Date.now())/1000)+" с";return}check(norm(i.value),1)};
-i.onkeydown=function(ev){if(ev.key==="Enter")document.getElementById("gateb").click()};
-try{var saved=localStorage.getItem(K);if(saved){o.style.visibility="hidden";hash(saved).then(function(h){if(h!==H)o.style.visibility="";else check(saved)})}}catch(x){}
+function check(v,typed){if(!v)return;hash(v).then(function(h){if(h===H){try{localStorage.setItem(K,v)}catch(x){}window.GATE=v;done();document.dispatchEvent(new Event("gateok"))}else if(typed){fails++;wait=Date.now()+Math.min(60000,fails*fails*1000);e.textContent="Неверный код"}})}
+function bind(){}
+btn.onclick=function(){if(Date.now()<wait){e.textContent="Подождите "+Math.ceil((wait-Date.now())/1000)+" с";return}check(norm(i.value),1)};
+i.onkeydown=function(ev){if(ev.key==="Enter")btn.click()};
+try{var saved=localStorage.getItem(K);if(saved){var form=Array.from(o.childNodes);wait4();hash(saved).then(function(h){if(h===H)return check(saved);o.replaceChildren.apply(o,form);bind()})}}catch(x){}
 })();
 </script>
 <div id="app">
@@ -1186,6 +1192,13 @@ function cname(g){var xi=cx(g.c);if(xi>=0)return COLS[xi].n;return g.c==="sold"?
 function mlist(g){var xi=cx(g.c);if(xi>=0)return D.X[xi];return g.c==="sold"?D.sm:g.c==="snoop"?D.sn:D.m}
 function mname(g){return(mlist(g)[g.m]||{n:"—"}).n}
 function mrar(g){return(mlist(g)[g.m]||{r:0}).r}
+function okGift(g){try{if(!g||typeof g!=="object"||!Number.isInteger(g.n)||g.n<0)return false;var c=g.c;if(c!==undefined&&c!==null&&c!=="sold"&&c!=="snoop"&&cx(c)<0)return false;
+ var i=function(v){return Number.isInteger(v)&&v>=0};return i(g.m)&&i(g.b)&&!!D.b[g.b]&&(c==="sold"&&!D.sm?true:!!(mlist(g)||[])[g.m])&&(g.s===undefined||i(g.s))}catch(e){return false}}
+function okItem(i){return!!i&&typeof i==="object"&&(i.t!=="nft"||okGift(i.g))}
+function okPubData(p){if(!p||typeof p!=="object"||!Array.isArray(p.names)||!p.names.length||!p.names.every(function(n){return typeof n==="string"&&n.length<=64}))return null;
+ if(!Number.isInteger(p.main)||!p.names[p.main])p.main=0;["name","sur","bio","bd","phone","id"].forEach(function(k){p[k]=typeof p[k]==="string"?p[k].slice(0,500):""});
+ p.gifts=Array.isArray(p.gifts)?p.gifts.filter(okItem).slice(0,60):[];p.bk=Array.isArray(p.bk)?p.bk:[];return p}
+function vfr(){return""} /* заглушка: настоящая подключается в конце файла */
 function mkey(g){var xi=cx(g.c);if(xi>=0)return"x"+xi+"_"+g.m;return g.c==="sold"?"ag"+D.sm[g.m].a:g.c==="snoop"?"sn"+g.m:String(g.m)}
 function moH(g){return'<div class="mi'+(g.c==="sold"||cx(g.c)>=0?"":g.c==="snoop"?" sn"+g.m:" mm"+g.m)+'" data-m="'+mkey(g)+'"></div>'}
 function symL(g){return g.c==="snoop"?D.ss:D.s}
@@ -1852,7 +1865,7 @@ function updHead(){if(!$("chat").classList.contains("open")||!chats[cur])return;
 function deliver(c,env){if(!c)return false;env.id=uid("e");env.from=S.login;if(c.gid){if(c.left)return false;env.gid=c.gid;env.gn=c.n;env.gm=c.mem;return c.mem.filter(function(l){return l!==S.login}).map(function(l){return FB.send(l,env)}).every(Boolean)}if(!c.lg)return false;return FB.send(c.lg,env)}
 function itName(it){return it.t==="nft"?cname(it.g)+" #"+fn(dn(it.g)):it.t==="capy"?"Capybeyer":(cx(it.c)>=0?COLS[cx(it.c)].n:it.c==="sold"?"Random items":it.c==="snoop"?"Bags":"Scared Cat")}
 function giftOut(ci,it){var c=chats[ci];if(!c||!c.lg||!it)return;var ts=Date.now();if(it.from!=="anon")c.m.push(["me","",0,ts,"g",giftPayload(it,it.from,it.msg)]);deliver(c,{t:"gift",item:JSON.parse(JSON.stringify(it)),ts:ts})}
-function recvGift(e){var nid="",it=e.item,ts=e.ts||Date.now(),open=$("chat").classList.contains("open");if(!it||!it.t)return null;
+function recvGift(e){var nid="",it=e.item,ts=e.ts||Date.now(),open=$("chat").classList.contains("open");if(!it||!it.t||!okItem(it))return null;
  var fr=it.from==="anon"?"anon":String(it.from||"").replace(/[^a-zA-Z0-9_]/g,"")||"anon",me=S.names[S.main];
  if(it.t==="nft"&&it.g){if(S.gifts.some(function(x){return x.n==it.g.n}))return null;S.gifts.push(it.g);syncPg();var pi=S.pg.filter(function(i){return i.t==="nft"&&i.n===it.g.n})[0];if(pi){pi.from=fr;pi.to=me;pi.msg=String(it.msg||"").slice(0,120);pi.sg=it.sg?1:0;pi.dt=it.dt||ts}}
  else S.pg.push({id:(nid=uid("p")),t:it.t==="capy"?"capy":"plain",c:ccol(it.c),from:fr,to:me,msg:String(it.msg||"").slice(0,120),sg:it.sg?1:0,hid:0,pin:0,dt:it.dt||ts});
@@ -2134,7 +2147,7 @@ function mkuGet(){return[]}
 function mkuSet(a){lsSet("sy_mku",JSON.stringify(a))}
 function mkuTick(){}
 
-function onUsale(e){var c=chById(e.cid);if(!c||c.sold)return;c.sold=1;c.sell=0;S.coins=cn()+(+e.p||0);S.uok=1;toast("@"+c.u+" купил "+(e.b||"пользователь")+" за "+fn(e.p)+" EM$RL. Теперь можно покупать юзернеймы");render()}
+function onUsale(e){var c=chById(e.cid);if(!c||c.sold||!(+c.sell>0)||e.u!==c.u)return;var pr=+c.sell;e.p=pr;c.sold=1;c.sell=0;S.coins=cn()+pr;S.uok=1;toast("@"+c.u+" купил "+(e.b||"пользователь")+" за "+fn(e.p)+" EM$RL. Теперь можно покупать юзернеймы");render()}
 function chNewSheet(){return'<h3>Новый канал</h3><p>Юзернейм канала можно выставить на Маркет. Когда его купят, откроется покупка юзернеймов.</p><div class="cd"><input id="chn" maxlength="40" placeholder="Название канала" autocomplete="off" aria-label="Название канала"><input id="chu" maxlength="32" placeholder="Юзернейм (латиница, от 5 символов)" autocapitalize="none" autocomplete="off" aria-label="Юзернейм канала"></div><button class="btn" data-a="chmk">Создать канал</button><button class="btn s" data-a="premX">Отмена</button>'}
 function chSellSheet(c){return'<h3>Продать @'+esc(c.u)+'</h3><p>Юзернейм канала «'+esc(c.n)+'» появится на Маркете во вкладке «Юзернеймы». Минимальная цена: 100 '+EN+'.</p><div class="line"><input id="chp" type="number" min="100" step="any" value="'+Math.max(100,uprice(c.u))+'" aria-label="Цена"></div><button class="btn" data-a="chsell" data-v="'+c.id+'">Выставить на Маркет</button><button class="btn s" data-a="premX">Отмена</button>'}
 function uback(n){return Math.floor(uprice(n)*.5)}
@@ -2717,7 +2730,7 @@ function hook(k,v){const l=me();if(!l)return;
  else if(k===SK+l){clearTimeout(stT);stT=setTimeout(()=>{if(auth.currentUser)setDoc(doc(db,"states",auth.currentUser.uid),{j:v,ts:Date.now()}).catch(console.warn)},4000)}}
 window.lsSet=function(k,v){const r=_ls(k,v);if(!inFlag)hook(k,v);return r};
 function put(k,v){inFlag=1;try{_ls(k,v)}finally{inFlag=0}}
-let joined="",joining=null;
+let joined="",joining=null,inQ=Promise.resolve();
 function join(){const u=auth.currentUser;if(!u||!window.GATE)return Promise.resolve(false);if(joined===u.uid)return Promise.resolve(true);
  if(!joining)joining=(async()=>{try{const r=doc(db,"gate",u.uid);if(!(await getDoc(r)).exists())await setDoc(r,{code:window.GATE});joined=u.uid;return true}catch(e){console.warn(e);return false}finally{joining=null}})();return joining}
 document.addEventListener("gateok",()=>{if(auth.currentUser)join().then(()=>{started="";FB.start()})});
@@ -2725,7 +2738,7 @@ document.addEventListener("gateok",()=>{if(auth.currentUser)join().then(()=>{sta
 const BAD={"<":"‹",">":"›",'"':"”","'":"’","`":"’","\\":"/"};
 function clean(v,d=0){if(typeof v==="string")return v.replace(/[<>"'`\\]/g,c=>BAD[c]);if(d>12||v===null||typeof v!=="object")return d>12?null:v;
  if(Array.isArray(v))return v.map(x=>clean(x,d+1));const o={};for(const k of Object.keys(v)){if(k==="__proto__")continue;o[clean(k)]=clean(v[k],d+1)}return o}
-function cleanEnv(e){if(!e||typeof e!=="object")return null;const c=clean(e);if((e.t==="msg"||e.t==="edit")&&typeof e.text==="string")c.text=e.text;return c}
+function cleanEnv(e){if(!e||typeof e!=="object")return null;const c=clean(e);if(!Number.isFinite(c.ts)||c.ts<0||c.ts>Date.now()+3e5)c.ts=Date.now();if((e.t==="msg"||e.t==="edit")&&typeof e.text==="string")c.text=e.text;return c}
 function cleanJson(j){try{return JSON.stringify(clean(JSON.parse(j)))}catch(_){return""}}
 window.FB={
  async register(l,pw,un){let u;
@@ -2753,12 +2766,16 @@ window.FB={
   if(window.GATE&&joined!==auth.currentUser.uid){join().then(ok=>{if(ok)FB.start()});return}
   if(!window.GATE)return;
   unsubs.forEach(f=>f());unsubs=[];started=l;
-  unsubs.push(onSnapshot(collection(db,"pub"),s=>{s.docChanges().forEach(c=>{const id=c.doc.id,d=c.doc.data();if(id===l)return;const pj=d.j?cleanJson(d.j):"";if(pj)put("sy_pub_"+id,pj);if(d.hb)put("sy_hb_"+id,String(d.hb))});try{refreshPeers()}catch(e){}}));
-  unsubs.push(onSnapshot(collection(db,"market"),s=>{const a=[];s.forEach(c=>{const d=c.data();try{a.push(clean({id:c.id,s:d.seller,o:d.name,p:d.p,g:JSON.parse(d.j)}))}catch(_){}});put("sy_mkt",JSON.stringify(a));try{softRender()}catch(e){}},console.warn));
+  unsubs.push(onSnapshot(collection(db,"pub"),s=>{s.docChanges().forEach(c=>{const id=c.doc.id,d=c.doc.data();if(id===l)return;let pj="";if(d.j){try{const o=okPubData(clean(JSON.parse(d.j)));if(o)pj=JSON.stringify(o)}catch(_){}}if(pj)put("sy_pub_"+id,pj);if(d.hb)put("sy_hb_"+id,String(d.hb))});try{refreshPeers()}catch(e){}}));
+  unsubs.push(onSnapshot(collection(db,"market"),s=>{const a=[];s.forEach(c=>{const d=c.data();try{const x=clean({id:c.id,s:d.seller,o:d.name,p:d.p,g:JSON.parse(d.j)});if(Number.isInteger(x.p)&&x.p>=200&&x.p<=1e6&&okGift(x.g))a.push(x)}catch(_){}});put("sy_mkt",JSON.stringify(a));try{softRender()}catch(e){}},console.warn));
   unsubs.push(onSnapshot(collection(db,"badges"),s=>{const m={};s.forEach(c=>{const a=c.data().list;if(Array.isArray(a))m[c.id]=clean(a)});put("sy_badges",JSON.stringify(m));try{softRender()}catch(e){}},console.warn));
-  unsubs.push(onSnapshot(collection(db,"inbox",l,"items"),s=>{let any=0;s.docChanges().forEach(c=>{if(c.type!=="added")return;const d=c.doc.data();let e=null;try{e=cleanEnv(JSON.parse(d.env))}catch(_){}
-   if(e&&e.t){e.from=d.from;let a=[];try{a=JSON.parse(lsGet("sy_in_"+l)||"[]")}catch(_){}a.push(e);put("sy_in_"+l,JSON.stringify(a));any=1}
-   deleteDoc(c.doc.ref).catch(()=>{})});if(any)try{drain()}catch(e){}}));
+  unsubs.push(onSnapshot(collection(db,"inbox",l,"items"),s=>{const add=s.docChanges().filter(c=>c.type==="added").map(c=>c.doc);
+   inQ=inQ.then(async()=>{let any=0;for(const dc of add){const d=dc.data();let e=null;try{e=cleanEnv(JSON.parse(d.env))}catch(_){}
+    /* «купил подарок» принимаем, только если лота правда больше нет */
+    if(e&&e.t==="gsale"){try{if(d.from===l||typeof e.lid!=="string"||!/^[a-z0-9_.-]+$/.test(e.lid)||(await getDoc(doc(db,"market",e.lid))).exists())e=null}catch(_){continue}}
+    if(me()!==l)return;
+    if(e&&e.t){e.from=d.from;let a=[];try{a=JSON.parse(lsGet("sy_in_"+l)||"[]")}catch(_){}a.push(e);put("sy_in_"+l,JSON.stringify(a.slice(-500)));any=1}
+    deleteDoc(dc.ref).catch(()=>{})}if(any)try{drain()}catch(e){}}).catch(console.warn)}));
   unsubs.push(onSnapshot(doc(db,"bans",l),d=>{try{applyBan(d.exists()?d.data().t:"")}catch(e){}},console.warn));
   try{hook("sy_pub_"+l,lsGet("sy_pub_"+l)||"")}catch(e){}}
 };
@@ -2869,6 +2886,7 @@ var oc=window.cav;window.cav=function(i){return i===0?'<div class="av" style="ba
 VF=VF.replace('class="vf"','class="vf vfl"').replace('</svg>','<image href="'+LOGOT+'" x="6" y="5" width="12" height="14" preserveAspectRatio="xMidYMid meet"/></svg>');
 var CHK='<i class="vfr" title="Подтверждён"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor" fill-opacity=".22"/><path d="M7.4 12.5l3.1 3.1 6.2-6.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
 window.vfr=function(i){var l=chats[i]&&chats[i].lg;return(l&&(bdgMap()[l]||[]).indexOf("ver")>=0)?CHK:""};
+document.addEventListener("DOMContentLoaded",function(){try{if(S&&S.login)render()}catch(e){console.warn(e)}});
 window.vfrOwn=function(){return S&&S.login&&(bdgMap()[S.login]||[]).indexOf("ver")>=0?CHK:""};
 IC.ver='<path d="M9.55 17.6 4.4 12.45l1.4-1.4 3.75 3.75 8.65-8.65 1.4 1.4z"/>';
 BDG.ver={i:"ver",c:"#8e8e93",n:"Подтверждён",d:"Подтверждённый аккаунт Sayer."};
