@@ -770,6 +770,47 @@ html[data-theme="light"] .cm-menu,html[data-theme="light"] .cm-bar{background:rg
 .a-slash .nft{background-image:linear-gradient(115deg,transparent 40%,var(--c2) 40% 54%,transparent 54%),linear-gradient(115deg,transparent 62%,var(--c3) 62% 68%,transparent 68%),linear-gradient(var(--c1),var(--c1));background-size:3.2em 3em,3.2em 3em,100% 100%;background-position:0em 0em,0em 0em,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-slash var(--sp) linear infinite}
 @keyframes nk-slash{from{background-position:0em 0em,0em 0em,0 0}to{background-position:3.2em 0em,3.2em 0em,0 0}}
 .nfx.a-fall,.nfx.a-rise,.nfx.a-side,.nfx.a-diag,.nfx.a-rings,.nfx.a-blobs,.nfx.a-snow,.nfx.a-drops,.nfx.a-bars,.nfx.a-slash{filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+/* random, shimmer and angle effects */
+.a-rdown .nft,.a-rup .nft,.a-rleft .nft,.a-rright .nft,.a-rdiag .nft,.a-rdiag2 .nft,.a-rsteep .nft,.a-rany .nft,.a-rbounce .nft,.a-rburst .nft,.a-rpop .nft,.a-rbig .nft,.a-rrings .nft,.a-rsoft .nft,.a-rsnow .nft,.a-rrain .nft,.a-rcomet .nft,.a-rhearts .nft,.a-rstars .nft,.a-rgems .nft,.a-rsquares .nft{background-image:linear-gradient(var(--c1),var(--c1));background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.nfx.a-rdown,.nfx.a-rup,.nfx.a-rleft,.nfx.a-rright,.nfx.a-rdiag,.nfx.a-rdiag2,.nfx.a-rsteep,.nfx.a-rany,.nfx.a-rbounce,.nfx.a-rburst,.nfx.a-rpop,.nfx.a-rbig,.nfx.a-rrings,.nfx.a-rsoft,.nfx.a-rsnow,.nfx.a-rrain,.nfx.a-rcomet,.nfx.a-rhearts,.nfx.a-rstars,.nfx.a-rgems,.nfx.a-rsquares{filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+.a-g45 .nft{background-image:linear-gradient(45deg,var(--c1),var(--c2),var(--c3),var(--c1));background-size:300% 300%;background-position:0% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-g45 var(--sp) linear infinite alternate}
+@keyframes nk-g45{from{background-position:0% 100%}to{background-position:100% 0%}}
+.a-g135 .nft{background-image:linear-gradient(135deg,var(--c1),var(--c2),var(--c3),var(--c1));background-size:300% 300%;background-position:0% 0%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-g135 var(--sp) linear infinite alternate}
+@keyframes nk-g135{from{background-position:0% 0%}to{background-position:100% 100%}}
+.a-gvert .nft{background-image:repeating-linear-gradient(180deg,var(--c1) 0,var(--c2) .45em,var(--c3) .9em,var(--c1) 1.35em);background-size:100% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-gvert var(--sp) linear infinite normal}
+@keyframes nk-gvert{from{background-position:0 0}to{background-position:0 1.35em}}
+.a-gradial .nft{background-image:repeating-radial-gradient(circle,var(--c1) 0,var(--c2) .5em,var(--c3) 1em,var(--c1) 1.5em);background-size:200% 200%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-gradial var(--sp) linear infinite alternate}
+@keyframes nk-gradial{from{background-position:0% 50%}to{background-position:100% 50%}}
+.a-gconic .nft{background-image:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c3),var(--c1),var(--c2),var(--c3),var(--c1));background-size:220% 400%;background-position:0% 0%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-gconic var(--sp) linear infinite alternate}
+@keyframes nk-gconic{from{background-position:0% 0%}to{background-position:100% 100%}}
+.a-gholo .nft{background-image:linear-gradient(115deg,transparent 30%,#fff 45%,transparent 60%),repeating-linear-gradient(60deg,var(--c1) 0,var(--c2) 14px,var(--c3) 28px,var(--c1) 42px);background-size:250% 100%,200% 100%;background-position:100% 0,0% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-gholo var(--sp) linear infinite alternate}
+@keyframes nk-gholo{from{background-position:100% 0,0% 0}to{background-position:0% 0,100% 0}}
+.a-gbeams .nft{background-image:linear-gradient(70deg,transparent 42%,#fff 50%,transparent 58%),linear-gradient(110deg,transparent 42%,var(--c3) 50%,transparent 58%),linear-gradient(var(--c1),var(--c2));background-size:300% 100%,300% 100%,100% 100%;background-position:100% 0,0% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-gbeams var(--sp) linear infinite normal}
+@keyframes nk-gbeams{from{background-position:100% 0,0% 0,0 0}to{background-position:0% 0,100% 0,0 0}}
+.a-gcross .nft{background-image:linear-gradient(45deg,var(--c1),transparent,var(--c2)),linear-gradient(135deg,var(--c3),var(--c1),var(--c2));background-size:200% 200%,300% 300%;background-position:0% 0%,100% 0%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-gcross var(--sp) linear infinite alternate}
+@keyframes nk-gcross{from{background-position:0% 0%,100% 0%}to{background-position:100% 100%,0% 100%}}
+.a-gliquid .nft{background-image:radial-gradient(ellipse at 30% 40%,#fff,transparent 30%),radial-gradient(ellipse at 70% 60%,var(--c3),transparent 50%),linear-gradient(170deg,var(--c1),var(--c2),var(--c1));background-size:170% 220%,200% 180%,100% 100%;background-position:0% 0%,100% 100%,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-gliquid var(--sp) linear infinite alternate}
+@keyframes nk-gliquid{from{background-position:0% 0%,100% 100%,0 0}to{background-position:100% 100%,0% 0%,0 0}}
+.a-tilt .nft{background-image:linear-gradient(100deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-tilt var(--sp) ease-in-out infinite alternate}
+@keyframes nk-tilt{0%{transform:perspective(6em) rotateY(-38deg)}100%{transform:perspective(6em) rotateY(38deg)}}
+.a-floor .nft{background-image:linear-gradient(100deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-floor var(--sp) ease-in-out infinite alternate}
+@keyframes nk-floor{0%{transform:perspective(4em) rotateX(48deg)}100%{transform:perspective(4em) rotateX(-30deg)}}
+.a-orbit3d .nft{background-image:linear-gradient(100deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-orbit3d var(--sp) ease-in-out infinite normal}
+@keyframes nk-orbit3d{0%{transform:perspective(5em) rotateX(22deg) rotateY(-30deg)}25%{transform:perspective(5em) rotateX(-22deg) rotateY(-12deg)}50%{transform:perspective(5em) rotateX(-18deg) rotateY(30deg)}75%{transform:perspective(5em) rotateX(24deg) rotateY(14deg)}100%{transform:perspective(5em) rotateX(22deg) rotateY(-30deg)}}
+.a-swing .nft{background-image:linear-gradient(100deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-swing var(--sp) ease-in-out infinite alternate}
+@keyframes nk-swing{0%{transform:rotate(-7deg)}100%{transform:rotate(7deg)}}
+.a-skew .nft{background-image:linear-gradient(100deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-skew var(--sp) ease-in-out infinite alternate}
+@keyframes nk-skew{0%{transform:skewX(-18deg)}100%{transform:skewX(18deg)}}
+.a-zoom .nft{background-image:linear-gradient(100deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nk-zoom var(--sp) ease-in-out infinite alternate}
+@keyframes nk-zoom{0%{transform:scale(.78)}100%{transform:scale(1.08)}}
+.a-flip .nft em{animation:nk-flip var(--sp) ease-in-out infinite;animation-delay:calc(var(--i)*.12s - 6s)}.a-flip .nft em:nth-child(3n+2){color:var(--c2)}.a-flip .nft em:nth-child(3n){color:var(--c3)}
+@keyframes nk-flip{0%,55%{transform:perspective(4em) rotateY(0)}100%{transform:perspective(4em) rotateY(360deg)}}
+.a-roll .nft em{animation:nk-roll var(--sp) ease-in-out infinite;animation-delay:calc(var(--i)*.12s - 6s)}.a-roll .nft em:nth-child(3n+2){color:var(--c2)}.a-roll .nft em:nth-child(3n){color:var(--c3)}
+@keyframes nk-roll{0%,50%{transform:perspective(4em) rotateX(0)}100%{transform:perspective(4em) rotateX(360deg)}}
+.a-jump .nft em{animation:nk-jump var(--sp) ease-in-out infinite;animation-delay:calc(var(--i)*.12s - 6s)}.a-jump .nft em:nth-child(3n+2){color:var(--c2)}.a-jump .nft em:nth-child(3n){color:var(--c3)}
+@keyframes nk-jump{0%,60%,100%{transform:none}80%{transform:translateY(-.22em) scale(1.12,.92)}}
+.a-domino .nft em{animation:nk-domino var(--sp) ease-in-out infinite;animation-delay:calc(var(--i)*.12s - 6s)}.a-domino .nft em:nth-child(3n+2){color:var(--c2)}.a-domino .nft em:nth-child(3n){color:var(--c3)}
+@keyframes nk-domino{0%,100%{transform:rotate(0)}30%{transform:rotate(-18deg)}60%{transform:rotate(14deg)}}
 html[data-perf] .nfo{display:none}
 @media(prefers-reduced-motion:reduce){.nfo{display:none}}
 .nkstage{margin:8px 12px;padding:30px 12px;border-radius:20px;background:#0b0b11;text-align:center;font-size:30px;line-height:1.3;color:#fff;overflow:hidden;overflow-wrap:anywhere}
@@ -2445,11 +2486,68 @@ function chIn(e,cc){var g=cc.gid,f=function(w,ts){for(var k=0;k<cc.m.length;k++)
 
 /* nick studio (premium) */
 var NKF={std:"Обычный",chunk:"Chunk",bast:"Basteleur",moon:"Moonlight",getai:"Getai",tag:"Tagger",workbench:"Workbench",pacifico:"Pacifico",blackbold:"Blackbold",righteous:"Righteous",frick:"Frick",frickc:"Frick Cond."};
-var NKE="none flow rainbow shimmer glow neon grad split stripes fire aurora scan glitch pulse wave blink orbit bubbles dots fall rise side diag rings blobs snow drops bars slash".split(" ");
-var NKP=[["Закат","#ff5e62","#ff9966","#ffd60a"],["Океан","#0a84ff","#5e5ce6","#64d2ff"],["Неон","#00f5a0","#00d9f5","#7a5cf6"],["Роза","#ff375f","#ff6bd6","#bf5af2"],["Лайм","#a8ff3e","#34c759","#00c7be"],["Золото","#ffd60a","#ff9f0a","#fff1a8"],["Лёд","#e6f7ff","#64d2ff","#0a84ff"],["Огонь","#ff3b30","#ff9500","#ffd60a"]];
-var NKCAT=[["all","Все"],["fall","Пролёт"],["flow","Переливы"],["orb","Круги"],["light","Свет"],["move","Движение"],["flat","Без анимации"]];
+var NKE="none flow rainbow shimmer glow neon grad split stripes fire aurora scan glitch pulse wave blink orbit bubbles dots fall rise side diag rings blobs snow drops bars slash rdown rup rleft rright rdiag rdiag2 rsteep rany rbounce rburst rpop rbig rrings rsoft rsnow rrain rcomet rhearts rstars rgems rsquares g45 g135 gvert gradial gconic gholo gbeams gcross gliquid tilt floor orbit3d swing skew zoom flip roll jump domino".split(" ");
+var NKP=[["Закат","#ff5e62","#ff9966","#ffd60a"],["Океан","#0a84ff","#5e5ce6","#64d2ff"],["Неон","#00f5a0","#00d9f5","#7a5cf6"],["Роза","#ff375f","#ff6bd6","#bf5af2"],["Лайм","#a8ff3e","#34c759","#00c7be"],["Золото","#ffd60a","#ff9f0a","#fff1a8"],["Лёд","#e6f7ff","#64d2ff","#0a84ff"],["Огонь","#ff3b30","#ff9500","#ffd60a"],["Арбуз","#ff2d55","#ff8fa3","#34c759"],["Космос","#0b1b6f","#7a3cff","#ff6bd6"],["Опал","#b5fffc","#ffdee9","#c1a7ff"],["Киберпанк","#ff00aa","#6a00ff","#00ffee"],["Кровь","#ffffff","#e10600","#7a0000"],["Изумруд","#004d40","#00e676","#b9f6ca"],["Сакура","#ffb7d5","#ff5fa2","#ffffff"],["Монохром","#ffffff","#8a8a92","#3a3a42"]];
+var NKCAT=[["all","Все"],["rnd","🎲 Случайные"],["shine","Переливы+"],["angle","Ракурсы"],["fall","Пролёт"],["flow","Переливы"],["orb","Круги"],["light","Свет"],["move","Движение"],["flat","Без анимации"]];
 /* название, категория, эффект, 3 цвета, скорость */
 var NKT=[
+["Случайные вниз","rnd","rdown","#ffffff","#ff1f2d","#ff6b35",2.5],
+["Случайные вверх","rnd","rup","#ffffff","#0a84ff","#00e5ff",2.5],
+["Случайные влево","rnd","rleft","#ffffff","#ff2d95","#bf5af2",2.5],
+["Случайные вправо","rnd","rright","#ffffff","#00c853","#a8ff3e",2.5],
+["Косой угол 45°","rnd","rdiag","#ffffff","#ffb000","#ff3b30",2.5],
+["Косой угол 135°","rnd","rdiag2","#ff2d55","#ffffff","#ffd60a",2.5],
+["Крутой угол 70°","rnd","rsteep","#0a84ff","#ffffff","#64d2ff",2.5],
+["Во все стороны","rnd","rany","#7a3cff","#00f5a0","#ff6bd6",2.5],
+["Отскоки","rnd","rbounce","#ffffff","#ff1f2d","#ff6b35",2.5],
+["Взрыв из центра","rnd","rburst","#ffffff","#0a84ff","#00e5ff",2.5],
+["Вспышки","rnd","rpop","#ffffff","#ff2d95","#bf5af2",2.5],
+["Крупные шары","rnd","rbig","#ffffff","#00c853","#a8ff3e",2.5],
+["Случайные кольца","rnd","rrings","#ffffff","#ffb000","#ff3b30",2.5],
+["Туман","rnd","rsoft","#ff2d55","#ffffff","#ffd60a",2.5],
+["Случайный снег","rnd","rsnow","#0a84ff","#ffffff","#64d2ff",2.5],
+["Случайный дождь","rnd","rrain","#7a3cff","#00f5a0","#ff6bd6",2.5],
+["Кометы вбок","rnd","rcomet","#ffffff","#ff1f2d","#ff6b35",2.5],
+["Сердечки","rnd","rhearts","#ffffff","#0a84ff","#00e5ff",2.5],
+["Звёзды","rnd","rstars","#ffffff","#ff2d95","#bf5af2",2.5],
+["Ромбы","rnd","rgems","#ffffff","#00c853","#a8ff3e",2.5],
+["Квадраты","rnd","rsquares","#ffffff","#ffb000","#ff3b30",2.5],
+["Кровавые шары","rnd","rdown","#ffffff","#e10600","#7a0000",2],
+["Галактика","rnd","rany","#5e3cff","#ff6bd6","#64d2ff",2],
+["Ядовитые отскоки","rnd","rbounce","#c6ff00","#00a152","#aa00ff",2],
+["Фейерверк","rnd","rburst","#ff9f0a","#ffffff","#ff2d55",2],
+["Неоновые вспышки","rnd","rpop","#8e2de2","#00f5ff","#ff00cc",2],
+["Любовь","rnd","rhearts","#ffffff","#ff2d55","#ff6bd6",2],
+["Звездопад","rnd","rstars","#ff9500","#fff1a8","#ffffff",2],
+["Ледяной угол","rnd","rdiag","#ffffff","#00b4ff","#005bea",2],
+["Перелив 45°","shine","g45","#ff5e62","#ffd60a","#bf5af2",3],
+["Перелив 135°","shine","g135","#00f5a0","#00d9f5","#7a5cf6",3],
+["Перелив сверху","shine","gvert","#ff0080","#ff8c00","#40e0d0",3],
+["Из центра","shine","gradial","#fc466b","#3f5efb","#c471ed",3],
+["Круговой","shine","gconic","#f7971e","#ffd200","#ff512f",3],
+["Голограмма","shine","gholo","#a8c0ff","#ffffff","#ff9ff3",3],
+["Двойной луч","shine","gbeams","#232526","#c7c7d1","#ffffff",3],
+["Перекрёстный","shine","gcross","#11998e","#38ef7d","#fffb7d",3],
+["Жидкий металл","shine","gliquid","#b8860b","#fff1a8","#8a5a00",3],
+["Арбуз","shine","g45","#ff2d55","#ff8fa3","#34c759",3],
+["Космос","shine","gradial","#0b1b6f","#7a3cff","#ff6bd6",3],
+["Бензин","shine","gconic","#00c9a7","#845ec2","#ff9671",3],
+["Опал","shine","gholo","#b5fffc","#ffdee9","#c1a7ff",3],
+["Рубин","shine","gliquid","#8b0000","#ff1f2d","#ff9a9e",3],
+["Изумруд","shine","g135","#004d40","#00e676","#b9f6ca",3],
+["Сакура","shine","gvert","#ffb7d5","#ff5fa2","#ffffff",3],
+["Киберпанк","shine","gbeams","#ff00aa","#6a00ff","#00ffee",3],
+["Сумерки","shine","gcross","#2b1055","#ff5e62","#7597de",3],
+["Наклон 3D","angle","tilt","#ff5e62","#ffd60a","#bf5af2",2.5],
+["Вид снизу","angle","floor","#00f5a0","#00d9f5","#7a5cf6",2.5],
+["Объёмный облёт","angle","orbit3d","#ff0080","#ff8c00","#40e0d0",2.5],
+["Маятник","angle","swing","#fc466b","#3f5efb","#c471ed",2.5],
+["Скорость","angle","skew","#f7971e","#ffd200","#ff512f",2.5],
+["Приближение","angle","zoom","#a8c0ff","#ffffff","#ff9ff3",2.5],
+["Переворот букв","angle","flip","#232526","#c7c7d1","#ffffff",3],
+["Кувырок","angle","roll","#11998e","#38ef7d","#fffb7d",3],
+["Прыжки","angle","jump","#b8860b","#fff1a8","#8a5a00",3],
+["Домино","angle","domino","#ff5e62","#ffd60a","#bf5af2",3],
 ["Красные круги","fall","fall","#ffffff","#ff1f2d","#ff1f2d",2],
 ["Синие круги","fall","fall","#ffffff","#0a84ff","#00c8ff",2],
 ["Розовые круги","fall","fall","#ffffff","#ff2d95","#ff8fc7",2],
@@ -2484,7 +2582,7 @@ function nkDirty(){var a=nkFx(),b=S.prem&&S.nk;if(!a)return!!b;return!b||["c1","
 function nkThemeOn(z){return NK.on&&NK.a===z[2]&&NK.c1===z[3]&&NK.c2===z[4]&&NK.c3===z[5]&&+NK.sp===z[6]}
 function nkBody(){
  var nm=Array.from(nkNm().split(" ")[0]).slice(0,10).join("");
- if(NKTAB==="lib")return'<div class="nkr">'+NKCAT.map(function(c){return'<button class="nkc'+(NKC===c[0]?' on':'')+'" data-a="nkcat" data-v="'+c[0]+'">'+c[1]+'</button>'}).join("")+'</div><div class="nkg lib">'+NKT.map(function(z,i){if(NKC!=="all"&&z[1]!==NKC)return"";return'<button class="nkt'+(nkThemeOn(z)?' on':'')+'" data-a="nkth" data-v="'+i+'"><span>'+nfxH(nm,{a:z[2],c1:z[3],c2:z[4],c3:z[5],sp:z[6],ff:NK.ff,f:"bold"})+'</span><small>'+z[0]+'</small></button>'}).join("")+'</div>';
+ if(NKTAB==="lib")return'<button class="btn" data-a="nkrand" style="margin:4px 12px;width:calc(100% - 24px)">🎲 Придумать случайный стиль</button><div class="nkr">'+NKCAT.map(function(c){return'<button class="nkc'+(NKC===c[0]?' on':'')+'" data-a="nkcat" data-v="'+c[0]+'">'+c[1]+'</button>'}).join("")+'</div><div class="nkg lib">'+NKT.map(function(z,i){if(NKC!=="all"&&z[1]!==NKC)return"";return'<button class="nkt'+(nkThemeOn(z)?' on':'')+'" data-a="nkth" data-v="'+i+'"><span>'+nfxH(nm,{a:z[2],c1:z[3],c2:z[4],c3:z[5],sp:z[6],ff:NK.ff,f:"bold"})+'</span><small>'+z[0]+'</small></button>'}).join("")+'</div>';
  if(NKTAB==="col")return'<div class="nkpr">'+NKP.map(function(z,i){return'<button class="nkp" data-a="nkpre" data-v="'+i+'" style="background:linear-gradient(90deg,'+z[1]+','+z[2]+','+z[3]+')" aria-label="'+z[0]+'"></button>'}).join("")+'</div><div class="nkcol">'+[1,2,3].map(function(n){return'<label>Цвет '+n+'<input type="color" value="'+NK["c"+n]+'" oninput="nkCol(\'c'+n+'\',this.value)"></label>'}).join("")+'</div>';
  var cyr=/[Ѐ-ӿ]/.test(nkNm());
  return'<div class="nkg">'+Object.keys(NKF).map(function(k){return'<button class="nkt'+(NK.ff===k?' on':'')+'" data-a="nkff" data-v="'+k+'"><span class="nkft'+(k==="std"?"":" ff-"+k)+'">'+esc(nm)+'</span><small>'+NKF[k]+'</small></button>'}).join("")+'</div>'+(cyr?'<p class="nt">Эти шрифты поддерживают только латиницу и цифры. Русские буквы останутся обычными.</p>':'')}
@@ -2498,26 +2596,53 @@ function nkAct(a,x){
  if(a==="nkopen"){$("sheet").classList.remove("open");if(!H.length||H[H.length-1][0]!=="acc")go("acc");setTimeout(function(){var b=$("nkbox");if(b)b.scrollIntoView({behavior:"smooth"})},350);return}
  if(!NK)return;
  if(a==="nktab"){NKTAB=x}else if(a==="nkcat"){NKC=x}
+ else if(a==="nkrand"){var all=NKE.slice(1),hue=Math.random()*360,hx=function(h,l){var f=function(n){var k=(n+h/30)%12,v=l-Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1));return("0"+Math.round(v*255).toString(16)).slice(-2)};return"#"+f(0)+f(8)+f(4)};NK.a=all[Math.floor(Math.random()*all.length)];NK.c1=NKR[NK.a]?"#ffffff":hx(hue,.6);NK.c2=hx((hue+60+Math.random()*90)%360,.55);NK.c3=hx((hue+200+Math.random()*90)%360,.6);NK.sp=+(1.5+Math.random()*2.5).toFixed(1);NK.on=true}
  else if(a==="nkth"){var z=NKT[+x];if(!z)return;NK.a=z[2];NK.c1=z[3];NK.c2=z[4];NK.c3=z[5];NK.sp=z[6];NK.on=true}
  else if(a==="nkpre"){var p=NKP[+x];if(!p)return;NK.c1=p[1];NK.c2=p[2];NK.c3=p[3];if(!NK.on||NK.a==="none")NK.a="grad";NK.on=true}
  else if(a==="nkff"){if(!NK.on){NK.a="none";NK.c1=NK.c2=NK.c3="#ffffff";if(document.documentElement.getAttribute("data-theme")==="light")NK.c1=NK.c2=NK.c3="#111111";NK.on=true}NK.ff=x}
  else if(a==="nkreset"){NK.on=false;NK.ff="std";NK.a="none"}
  else if(a==="nksave"){if(!S.prem){openSheet(premSheet());return}S.nk=nkFx();sv();toast("Оформление ника сохранено");render();return}
  nkSync()}
+/* random particles: every ball gets its own place, speed, size and colour */
+var NKR={"rdown":["ball",90,1,0.42,9,""],"rup":["ball",270,1,0.42,9,""],"rleft":["ball",180,1.3,0.4,9,""],"rright":["ball",0,1.3,0.4,9,""],"rdiag":["ball",45,1.2,0.4,9,""],"rdiag2":["ball",135,1.2,0.4,9,""],"rsteep":["ball",70,1.4,0.36,10,""],"rany":["ball",null,1,0.4,10,""],"rbounce":["ball",null,1.2,0.38,8,"bounce"],"rburst":["ball",null,1.4,0.34,12,"burst"],"rpop":["soft",null,0,0.7,8,"pop"],"rbig":["ball",90,0.8,0.8,5,""],"rrings":["ring",90,0.9,0.55,7,""],"rsoft":["soft",null,0.5,1,6,"bounce"],"rsnow":["ball",90,0.6,0.12,24,"sway"],"rrain":["line",90,2.6,0.45,18,""],"rcomet":["dash",0,2.8,0.5,10,""],"rhearts":["heart",90,0.8,0.45,8,"sway"],"rstars":["star",90,0.9,0.45,8,""],"rgems":["gem",45,1,0.4,9,""],"rsquares":["box",270,0.9,0.3,10,""]};
+function nkShape(k,c){if(k==="ball")return"radial-gradient(closest-side,"+c+" 90%,transparent)";if(k==="ring")return"radial-gradient(closest-side,transparent 55%,"+c+" 62% 90%,transparent)";if(k==="soft")return"radial-gradient(closest-side,"+c+" 20%,transparent)";if(k==="box")return"linear-gradient("+c+","+c+")";if(k==="line"||k==="dash")return"radial-gradient(closest-side,"+c+" 60%,transparent)";var d={heart:"M10 18C-6 7 3-4 10 4C17-4 26 7 10 18Z",star:"M10 0L13 7H20L14.500 12L17 20L10 15L3 20L5.500 12L0 7H7Z",gem:"M10 0L19 10L10 20L1 10Z"}[k];return'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="'+c+'" d="'+d+'"/></svg>')+'")'}
+function nkSpawn(q,c,w,h,em,first){var R=Math.random,r=c[3]*em*(.6+R()*.8)/2,v=c[2]*em*(.7+R()*1.1),a=c[1]===null?R()*6.283:(c[1]+(R()-.5)*16)*Math.PI/180,m=c[5];
+ q.r=r;q.vx=Math.cos(a)*v;q.vy=Math.sin(a)*v;q.col=R()<.55?0:1;q.t=first?R():0;q.life=.7+R()*1.3;q.ph=R()*6.283;
+ if(m==="burst"){q.x=w/2;q.y=h/2;if(first){q.x+=q.vx*R();q.y+=q.vy*R()}}
+ else if(first||m==="pop"||m==="bounce"){q.x=R()*w;q.y=R()*h}
+ else{var dx=Math.cos(a),dy=Math.sin(a),side=R()*(Math.abs(dx)*h+Math.abs(dy)*w)<Math.abs(dx)*h;if(side){q.x=dx>0?-r*2:w+r*2;q.y=R()*h}else{q.y=dy>0?-r*2:h+r*2;q.x=R()*w}}
+ return q}
+function nkStep(box,dt){var key=box.dataset.r,c=NKR[key],t=box.firstChild;if(!c||!t)return;var w=t.offsetWidth,h=t.offsetHeight;if(!w||!h)return;
+ var em=parseFloat(getComputedStyle(t).fontSize)||16,P=t._p,dirty=!P,i,q,m=c[5],k=c[0];
+ if(!P){P=t._p=[];var n=Math.max(4,Math.min(34,Math.round(c[4]*w/(em*5))));for(i=0;i<n;i++)P.push(nkSpawn({},c,w,h,em,true))}
+ var pos=[],size=[];
+ for(i=0;i<P.length;i++){q=P[i];q.x+=q.vx*dt;q.y+=q.vy*dt;var s=1;
+  if(m==="pop"){q.t+=dt/q.life;if(q.t>=1){nkSpawn(q,c,w,h,em);dirty=true}s=Math.sin(Math.min(1,q.t)*Math.PI)}
+  else if(m==="bounce"){if(q.x<0&&q.vx<0||q.x>w&&q.vx>0)q.vx=-q.vx;if(q.y<0&&q.vy<0||q.y>h&&q.vy>0)q.vy=-q.vy}
+  else if(q.x<-q.r*3||q.x>w+q.r*3||q.y<-q.r*3||q.y>h+q.r*3){nkSpawn(q,c,w,h,em);dirty=true}
+  if(m==="sway"){q.ph+=dt*2.5;q.x+=Math.sin(q.ph)*em*.5*dt}
+  var rx=q.r*s,ry=q.r*s;if(k==="line"){rx=q.r*.18;ry=q.r*1.2}if(k==="dash"){rx=q.r*1.5;ry=q.r*.2}
+  pos.push((q.x-rx).toFixed(1)+"px "+(q.y-ry).toFixed(1)+"px");size.push((rx*2).toFixed(1)+"px "+(ry*2).toFixed(1)+"px")}
+ if(dirty){var c2=box.style.getPropertyValue("--c2"),c3=box.style.getPropertyValue("--c3"),A=nkShape(k,c2),B=nkShape(k,c3);t.style.backgroundImage=P.map(function(q){return q.col?B:A}).join(",")+",linear-gradient(var(--c1),var(--c1))"}
+ t.style.backgroundPosition=pos.join(",")+",0 0";t.style.backgroundSize=size.join(",")+",100% 100%"}
+(function(){var last=0;function loop(now){requestAnimationFrame(loop);if(now-last<33)return;var dt=Math.min(.06,(now-last)/1000);last=now;
+ var L=document.querySelectorAll(".nfx[data-r]"),still=document.documentElement.hasAttribute("data-perf")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+ for(var i=0;i<L.length;i++){var e=L[i],r=e.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)continue;if(still&&e.firstChild._p)continue;var sp=parseFloat(e.style.getPropertyValue("--sp"))||2;nkStep(e,still?0:dt*2.4/sp)}}
+ requestAnimationFrame(loop)})();
 /* nick effects */
 function nfxH(txt,fx){var e=esc(txt);if(!fx)return e;var a=NKE.indexOf(fx.a)>=0?fx.a:"flow",p="",i;
- if(a==="wave"||a==="blink")e=Array.from(String(txt)).map(function(ch,n){return'<em style="--i:'+n+'">'+esc(ch)+'</em>'}).join("");
+ if(/^(wave|blink|flip|roll|jump|domino)$/.test(a))e=Array.from(String(txt)).map(function(ch,n){return'<em style="--i:'+n+'">'+esc(ch)+'</em>'}).join("");
  var sp=Math.min(8,Math.max(1,+fx.sp||3));
  if(a==="orbit")for(i=0;i<5;i++)p+='<i class="nfo" style="--d:'+(-i*sp/5).toFixed(2)+'s"></i>';
  if(a==="bubbles"||a==="dots")for(i=0;i<7;i++)p+='<i class="nfo" style="--x:'+(2+i*15)+'%;--y:'+[0,78,20,90,8,64,38][i]+'%;--d:'+(-i*sp*.37).toFixed(2)+'s"></i>';
  var f=/^(normal|bold|italic|mono|serif|caps|wide)$/.test(fx.f)?fx.f:"normal";
- return'<span class="nfx a-'+a+' f-'+f+nkFc(fx)+'" style="--c1:'+(okc(fx.c1)||"#ffd60a")+';--c2:'+(okc(fx.c2)||"#ff375f")+';--c3:'+(okc(fx.c3)||"#0a84ff")+';--sp:'+sp+'s"><span class="nft">'+e+'</span>'+p+'</span>'}
+ return'<span'+(NKR.hasOwnProperty(a)?' data-r="'+a+'"':'')+' class="nfx a-'+a+' f-'+f+nkFc(fx)+'" style="--c1:'+(okc(fx.c1)||"#ffd60a")+';--c2:'+(okc(fx.c2)||"#ff375f")+';--c3:'+(okc(fx.c3)||"#0a84ff")+';--sp:'+sp+'s"><span class="nft">'+e+'</span>'+p+'</span>'}
 function nfxN(c){return c&&c.fx?nfxH(c.n,c.fx):esc(c.n)}
 var FXC={c1:"#ffd60a",c2:"#ff375f",c3:"#0a84ff",a:"flow",f:"bold",sp:3};
 function admFxSheet(lg){var u=admUsers().filter(function(z){return z.lg===lg})[0];if(!u)return;FXC=Object.assign({c1:"#ffd60a",c2:"#ff375f",c3:"#0a84ff",a:"flow",f:"bold",sp:3},u.s.nfx||{});FXC.lg=lg;FXC.nm=u.name;
  var o=function(arr,cur){return arr.map(function(z){return'<option value="'+z[0]+'"'+(z[0]===cur?' selected':'')+'>'+z[1]+'</option>'}).join("")};
  openSheet('<div class="ads"><h3 style="margin:2px 0 6px;text-align:left">Эффект ника · '+esc(u.name)+'</h3><div class="fxprev" id="fxprev"></div><div class="fxrow"><label>Цвет 1<input type="color" id="fxc1" value="'+FXC.c1+'"></label><label>Цвет 2<input type="color" id="fxc2" value="'+FXC.c2+'"></label><label>Цвет 3<input type="color" id="fxc3" value="'+FXC.c3+'"></label></div>'
- +'<select id="fxa" class="adt">'+o([["flow","Переливание"],["glow","Свечение"],["shimmer","Блик"],["rainbow","Радуга"],["neon","Неон"],["aurora","Сияние"],["orbit","Круги"],["bubbles","Пузыри"],["wave","Волна"],["glitch","Глитч"],["fall","Круги вниз"],["rise","Круги вверх"],["side","Круги вбок"],["diag","Круги по диагонали"],["rings","Кольца"],["blobs","Пятна"],["snow","Снег"],["drops","Дождь"],["bars","Полосы"],["slash","Лезвие"],["none","Один цвет"]],FXC.a)+'</select><select id="fxf" class="adt" style="margin-top:8px">'+o([["normal","Обычный"],["bold","Жирный"],["italic","Курсив"],["mono","Моно"],["serif","С засечками"],["caps","Капс"],["wide","Широкий"]],FXC.f)+'</select><div class="rw" style="padding:6px 2px"><div class="t"><b>Скорость</b></div><input type="range" class="rng" id="fxs" min="1" max="6" step="0.5" value="'+FXC.sp+'" style="width:55%"></div>'
+ +'<select id="fxa" class="adt">'+o([["flow","Переливание"],["glow","Свечение"],["shimmer","Блик"],["rainbow","Радуга"],["neon","Неон"],["aurora","Сияние"],["orbit","Круги"],["bubbles","Пузыри"],["wave","Волна"],["glitch","Глитч"],["fall","Круги вниз"],["rise","Круги вверх"],["side","Круги вбок"],["diag","Круги по диагонали"],["rings","Кольца"],["blobs","Пятна"],["snow","Снег"],["drops","Дождь"],["bars","Полосы"],["slash","Лезвие"],["rdown","Случайные вниз"],["rup","Случайные вверх"],["rleft","Случайные влево"],["rright","Случайные вправо"],["rdiag","Косой угол 45°"],["rdiag2","Косой угол 135°"],["rsteep","Крутой угол 70°"],["rany","Во все стороны"],["rbounce","Отскоки"],["rburst","Взрыв из центра"],["rpop","Вспышки"],["rbig","Крупные шары"],["rrings","Случайные кольца"],["rsoft","Туман"],["rsnow","Случайный снег"],["rrain","Случайный дождь"],["rcomet","Кометы вбок"],["rhearts","Сердечки"],["rstars","Звёзды"],["rgems","Ромбы"],["rsquares","Квадраты"],["g45","Перелив 45°"],["g135","Перелив 135°"],["gvert","Перелив сверху"],["gradial","Из центра"],["gconic","Круговой"],["gholo","Голограмма"],["gbeams","Двойной луч"],["gcross","Перекрёстный"],["gliquid","Жидкий металл"],["tilt","Наклон 3D"],["floor","Вид снизу"],["orbit3d","Объёмный облёт"],["swing","Маятник"],["skew","Скорость"],["zoom","Приближение"],["flip","Переворот букв"],["roll","Кувырок"],["jump","Прыжки"],["domino","Домино"],["none","Один цвет"]],FXC.a)+'</select><select id="fxf" class="adt" style="margin-top:8px">'+o([["normal","Обычный"],["bold","Жирный"],["italic","Курсив"],["mono","Моно"],["serif","С засечками"],["caps","Капс"],["wide","Широкий"]],FXC.f)+'</select><div class="rw" style="padding:6px 2px"><div class="t"><b>Скорость</b></div><input type="range" class="rng" id="fxs" min="1" max="6" step="0.5" value="'+FXC.sp+'" style="width:55%"></div>'
  +'<div class="ads-a"><button class="btn" data-a="fxok">Применить</button><button class="btn s" data-a="fxno">Убрать эффект</button></div></div>');
  ["fxc1","fxc2","fxc3","fxa","fxf","fxs"].forEach(function(id){$(id).addEventListener("input",fxPrev)});fxPrev()}
 function fxCfg(){return{c1:$("fxc1").value,c2:$("fxc2").value,c3:$("fxc3").value,a:$("fxa").value,f:$("fxf").value,sp:+$("fxs").value}}
