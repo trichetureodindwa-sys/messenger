@@ -2775,6 +2775,10 @@ window.FB={
  async freeNames(l){const s=await getDocs(query(collection(db,"usernames"),where("login","==",l)));await Promise.all(s.docs.map(d=>deleteDoc(d.ref)))},
  out(){return signOut(auth).catch(()=>{})},
  who(){return me()},
+ async diag(){const u=auth.currentUser,r={who:me()||"",uid:u?u.uid:"",gate:"",admin:"",send:""};if(!u)return r;const code=e=>(e&&e.code)||"ошибка";
+  await join();try{r.gate=(await getDoc(doc(db,"gate",u.uid))).exists()?"ok":"нет"}catch(e){r.gate=code(e)}
+  try{r.admin=(await getDoc(doc(db,"admins",u.uid))).exists()?"ok":"нет"}catch(e){r.admin=code(e)}
+  try{await addDoc(collection(db,"inbox",me(),"items"),{from:me(),ts:Date.now(),env:"{}"});r.send="ok"}catch(e){r.send=code(e)}return r},
  uidNow(){return auth.currentUser?auth.currentUser.uid:""},
  admSend(to,env){return me()?addDoc(collection(db,"inbox",to,"items"),{from:me(),ts:Date.now(),env:JSON.stringify(env)}):Promise.reject(new Error("auth"))},
  send(to,env){if(!me())return false;addDoc(collection(db,"inbox",to,"items"),{from:me(),ts:Date.now(),env:JSON.stringify(env)}).catch(()=>toast("Не удалось отправить"));return true},
@@ -3126,7 +3130,7 @@ function draw(){var o=box(),K=kinds(),k=C.k==null?null:K[C.k],title=["Вид","�
  o.innerHTML='<div class="adc-top"><button data-ad="back" aria-label="Назад">‹</button><b>'+title+'</b><small>'+(C.step+1)+' из 4</small></div><div class="adc-body">'+h+'</div>';o.classList.add("open");
  if($("adcq"))$("adcq").oninput=function(){var q=this.value.trim().toLowerCase();o.querySelectorAll("[data-name]").forEach(function(b){b.hidden=b.dataset.name.indexOf(q)<0})};
  if($("adcs"))$("adcs").onchange=function(){C.s=+this.value;C.to=$("adcto").value;draw()}}
-function give(){var K=kinds(),k=K[C.k],to=$("adcto").value,lg=admFind(to);if(!lg)return toast("Пользователь @"+nq(to)+" не найден");
+function give(){if(window.FB&&FB.who&&FB.who()!=="ebanaaat")return ask();var K=kinds(),k=K[C.k],to=$("adcto").value,lg=admFind(to);if(!lg)return toast("Пользователь @"+nq(to)+" не найден");
  var nn=parseInt($("adcn").value)||0,g;
  if(k.id==="sc")g={n:nn||nextNum(),m:C.m,b:C.b,s:C.s<0?Math.floor(Math.random()*D.s.length):C.s};
  else if(k.id==="snoop")g={n:nextSn(),c:"snoop",m:C.m,b:C.b,s:pk(D.ss)};
@@ -3143,14 +3147,20 @@ var A={
  back:function(){if(C.step===0)return shut();C.step=C.step===3&&kinds()[C.k].id==="sold"?1:C.step-1;draw()},
  give:give,
  login:function(){var p=($("adpw")||{}).value;if(!p)return;FB.login("ebanaaat",p).then(function(r){if(r!==true)return ask(r);return FB.isAdmin().then(function(ok){if(!ok)return openSheet('<h3>Нет прав</h3><p style="user-select:text">Добавьте в Firestore документ admins/'+esc(FB.uidNow())+'</p><button class="btn s" data-ad="drop">Закрыть</button>');$("sheet").classList.remove("open");FB.start();flush()})})},
+ check:function(){if(!window.FB||!FB.diag)return toast("Нет сети или Firebase не загрузился");toast("Проверяю…");FB.diag().then(function(r){
+  var ok=function(v){return v==="ok"},who=r.who==="ebanaaat",rows=[["Вход в Firebase",who?"ok":(r.who?"вошли как "+r.who:"не выполнен")],["Код доступа на сервере",r.gate||"—"],["Права админа",r.admin||"—"],["Тестовая отправка",r.send||"—"]],fix="";
+  if(!who)fix="Нажмите «Войти» и введите пароль аккаунта ebanaaat.";else if(!ok(r.admin))fix="В Firebase Console → Firestore → Data создайте коллекцию admins и документ с ID: "+r.uid;else if(!ok(r.gate)||!ok(r.send))fix="Опубликуйте последний файл firestore.rules (Firestore → Rules → Publish) и повторите проверку.";else fix="Всё в порядке. Получатель должен открыть новую версию приложения.";
+  openSheet('<h3>Проверка выдачи</h3>'+rows.map(function(z){return'<p><b>'+z[0]+':</b> '+esc(z[1])+'</p>'}).join("")+'<p style="user-select:text">'+esc(fix)+'</p>'+(who?'':'<button class="btn" data-ad="signin">Войти</button>')+'<button class="btn s" data-ad="drop">Закрыть</button>')})},
+ signin:function(){ask()},
  retry:function(){$("sheet").classList.remove("open");flush()},
  drop:function(){wait=[];$("sheet").classList.remove("open")}
 };
 document.addEventListener("click",function(e){var t=e.target.closest("[data-ad]");if(t&&A[t.dataset.ad])A[t.dataset.ad](t.dataset.v);else if(C&&e.target.closest('nav [data-a="tab"]'))shut()});
+var oGo=window.admGo;window.admGo=function(){if(window.FB&&FB.who&&FB.who()!=="ebanaaat")return ask();return oGo.apply(this,arguments)};
 var oUH=window.admUserH;window.admUserH=function(){var t=document.createElement("template");t.innerHTML=oUH.apply(this,arguments);var r=t.content;
  r.querySelectorAll('#atk option[value^="nft_"]').forEach(function(o){o.remove()});
  r.querySelectorAll("#admf [data-k]").forEach(function(el){el.style.display=el.dataset.k.split(" ").indexOf("plain")>=0?"":"none"});
- var pad=r.querySelector(".pad");pad.insertAdjacentHTML("afterbegin",'<button class="btn" data-ad="open" style="margin-bottom:12px">Каталог NFT-подарков</button>');
+ var pad=r.querySelector(".pad");pad.insertAdjacentHTML("afterbegin",'<button class="btn" data-ad="open" style="margin-bottom:12px">Каталог NFT-подарков</button><button class="btn s" data-ad="check" style="margin-bottom:12px">Проверить выдачу</button>');
  var d=document.createElement("div");d.appendChild(r);return d.innerHTML};
 })();
 </script>
