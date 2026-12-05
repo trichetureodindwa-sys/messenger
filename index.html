@@ -1778,9 +1778,9 @@ document.addEventListener("click",function(e){
   else if(a==="aupb")$("aufB").click();
   else if(a==="aucancel")$("auth").classList.remove("open");
   else if(a==="logout"){save();var lo=S.login,ix2=acctIdx().filter(function(z){return z!==lo});lsSet(IK,JSON.stringify(ix2));
-   if(ix2.length){var nl=ix2[ix2.length-1],nx=acctState(nl);if(nx){nx.login=nl;MV={};H=[];$("pg").classList.remove("open");boot(nx);toast("Вы вышли из аккаунта");return}}
+   if(ix2.length){var nl=ix2[ix2.length-1],nx=acctState(nl);if(nx){nx.login=nl;MV={};H=[];$("pg").classList.remove("open");boot(nx);if(window.FB&&FB.use)FB.use(nl);toast("Вы вышли из аккаунта");return}}
    lsDel(CK);try{sessionStorage.removeItem(CK)}catch(e){}S.login="";MV={};showAuth("first","in")}
-  else if(a==="swacc"){if(x===S.login)return;save();var sw=acctState(x);if(!sw)return toast("Аккаунт не найден");sw.login=x;MV={};boot(sw)}
+  else if(a==="swacc"){if(x===S.login)return;save();var sw=acctState(x);if(!sw)return toast("Аккаунт не найден");sw.login=x;MV={};boot(sw);if(window.FB&&FB.use)FB.use(x)}
   else if(a==="addacc"){if(acctIdx().length>=4)return toast("Можно добавить до 4 аккаунтов");save();showAuth("add","reg")}
   else if(a==="photo")$("file").click();
   else if(a==="banner")$("fileB").click();
@@ -2813,11 +2813,11 @@ function pubTaken(u){try{return lsKeys().some(function(k){if(k.indexOf("sy_pub_"
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 </script>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {initializeApp,getApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {getAuth,signInWithCustomToken,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,deleteUser,signOut} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {getFirestore,initializeFirestore,getDocs,query,where,doc,getDoc,setDoc,addDoc,deleteDoc,collection,onSnapshot,writeBatch,runTransaction,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-const app=initializeApp({apiKey:"AIzaSyBCUY9bNm1kPMEF5T7FHqHz9oIJcSuKLtw",authDomain:"sayer-3c132.firebaseapp.com",projectId:"sayer-3c132",storageBucket:"sayer-3c132.firebasestorage.app",messagingSenderId:"996185837638",appId:"1:996185837638:web:452b1529b765dfeb173a47"});
-const auth=getAuth(app),db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true});
+const CFG={apiKey:"AIzaSyBCUY9bNm1kPMEF5T7FHqHz9oIJcSuKLtw",authDomain:"sayer-3c132.firebaseapp.com",projectId:"sayer-3c132",storageBucket:"sayer-3c132.firebasestorage.app",messagingSenderId:"996185837638",appId:"1:996185837638:web:452b1529b765dfeb173a47"};const app=initializeApp(CFG);
+let auth=getAuth(app),db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true});const defCtx={auth,db},CTX={},warned=new Set();let authBusy=0;
 const em=l=>l+"@sayer.app", me=()=>auth.currentUser?auth.currentUser.email.split("@")[0]:"";
 const _ls=window.lsSet; let unsubs=[],started="",lastHb=0,stT=0,inFlag=0;
 function hook(k,v){const l=me();if(!l)return;
@@ -2837,16 +2837,26 @@ function clean(v,d=0){if(typeof v==="string")return v.replace(/[<>"'`\\]/g,c=>BA
 function cleanEnv(e){if(!e||typeof e!=="object")return null;const c=clean(e);if(!Number.isFinite(c.ts)||c.ts<0||c.ts>Date.now()+3e5)c.ts=Date.now();if((e.t==="msg"||e.t==="edit")&&typeof e.text==="string")c.text=e.text;return c}
 function cleanJson(j){try{return JSON.stringify(clean(JSON.parse(j)))}catch(_){return""}}
 const isDel=async l=>{try{const d=await getDoc(doc(db,"bans",l));return d.exists()&&d.data().t==="del"}catch(e){return false}};
+/* у каждого аккаунта на устройстве своя сессия Firebase (отдельное приложение u_<логин>) */
+function ctxOpen(l){if(CTX[l])return CTX[l];const nm="u_"+l;let a;try{a=getApp(nm)}catch(_){a=initializeApp(CFG,nm)}const c={auth:getAuth(a),db:initializeFirestore(a,{experimentalAutoDetectLongPolling:true})};onAuthStateChanged(c.auth,u=>{if(u&&c.auth===auth)FB.start()});CTX[l]=c;return c}
+function ready(a){return typeof a.authStateReady==="function"?a.authStateReady().catch(()=>{}):new Promise(r=>{const f=onAuthStateChanged(a,()=>{f();r()})})}
+function swap(c){unsubs.forEach(f=>f());unsubs=[];started="";joined="";clearTimeout(stT);auth=c.auth;db=c.db}
+const ok=()=>{const m=me();return !!m&&(typeof S==="undefined"||!S||!S.login||S.login===m)};
+async function use(l){if(!l)return false;if(me()===l)return true;authBusy++;try{let c=ctxOpen(l);await ready(c.auth);let good=!!c.auth.currentUser&&c.auth.currentUser.email===em(l);if(!good){await ready(defCtx.auth);if(defCtx.auth.currentUser&&defCtx.auth.currentUser.email===em(l)){c=defCtx;good=true}}swap(c);if(good)FB.start();return good}finally{authBusy--}}
 window.FB={
- async register(l,pw,un){let u;
+ use,
+ async register(l,pw,un){authBusy++;try{swap(ctxOpen(l));return await FB._reg(l,pw,un)}finally{authBusy--}},
+ async _reg(l,pw,un){let u;
   try{u=(await createUserWithEmailAndPassword(auth,em(l),pw)).user}
   catch(e){return e.code==="auth/email-already-in-use"?"Этот логин уже занят":e.code==="auth/weak-password"?"Пароль слишком простой":"Ошибка сети, попробуйте ещё раз"}
   await join();
   try{const b=writeBatch(db);b.set(doc(db,"logins",l),{uid:u.uid});if(un)b.set(doc(db,"usernames",un),{uid:u.uid,login:l});await b.commit()}
   catch(e){try{await deleteUser(u)}catch(_){}return "@"+un+" уже занят или нет сети"}
   return true},
- async loginToken(t){try{await signInWithCustomToken(auth,t);await join();if(me()&&await isDel(me())){await signOut(auth).catch(()=>{});return"Аккаунт удалён, вход невозможен"}return true}catch(e){return"Не удалось войти по коду"}},
- async login(l,pw){try{await signInWithEmailAndPassword(auth,em(l),pw);await join();if(await isDel(l)){await signOut(auth).catch(()=>{});return"Аккаунт удалён, вход невозможен"}return true}
+ async loginToken(t,l){authBusy++;try{if(l)swap(ctxOpen(l));return await FB._lt(t)}finally{authBusy--}},
+ async _lt(t){try{await signInWithCustomToken(auth,t);await join();if(me()&&await isDel(me())){await signOut(auth).catch(()=>{});return"Аккаунт удалён, вход невозможен"}return true}catch(e){return"Не удалось войти по коду"}},
+ async login(l,pw){authBusy++;try{swap(ctxOpen(l));const r=await FB._login(l,pw);if(r!==true&&typeof S!=="undefined"&&S&&S.login)use(S.login);return r}finally{authBusy--}},
+ async _login(l,pw){try{await signInWithEmailAndPassword(auth,em(l),pw);await join();if(await isDel(l)){await signOut(auth).catch(()=>{});return"Аккаунт удалён, вход невозможен"}return true}
   catch(e){return["auth/too-many-requests"].includes(e.code)?"Слишком много попыток, подождите":["auth/network-request-failed"].includes(e.code)?"Нет сети":"Неверный логин или пароль"}},
  async getState(){try{const d=await getDoc(doc(db,"states",auth.currentUser.uid));return d.exists()?d.data().j:null}catch(e){return null}},
  async isAdmin(){try{return(await getDoc(doc(db,"admins",auth.currentUser.uid))).exists()}catch(e){return false}},
@@ -2861,13 +2871,13 @@ window.FB={
   try{r.admin=(await getDoc(doc(db,"admins",u.uid))).exists()?"ok":"нет"}catch(e){r.admin=code(e)}
   try{await addDoc(collection(db,"inbox",me(),"items"),{from:me(),ts:Date.now(),env:"{}"});r.send="ok"}catch(e){r.send=code(e)}return r},
  uidNow(){return auth.currentUser?auth.currentUser.uid:""},
- admSend(to,env){return me()?addDoc(collection(db,"inbox",to,"items"),{from:me(),ts:Date.now(),env:JSON.stringify(env)}):Promise.reject(new Error("auth"))},
- send(to,env){if(!me())return false;const body={from:me(),ts:Date.now(),env:JSON.stringify(env)};const go=n=>addDoc(collection(db,"inbox",to,"items"),body).catch(e=>{if(e&&e.code==="permission-denied"){console.warn(e);toast("Нет доступа: опубликуйте новые правила Firestore");return}if(n<3)return new Promise(r=>setTimeout(r,1500*(n+1))).then(()=>go(n+1));toast("Не удалось отправить ("+((e&&e.code)||"сеть")+")")});go(0);return true},
- feedSend(text){if(!me())return Promise.reject(new Error("auth"));return addDoc(collection(db,"feed"),{from:me(),ts:Date.now(),text})},
+ admSend(to,env){return ok()?addDoc(collection(db,"inbox",to,"items"),{from:me(),ts:Date.now(),env:JSON.stringify(env)}):Promise.reject(new Error("auth"))},
+ send(to,env){if(!ok()){toast("Аккаунт не авторизован: выйдите и войдите заново");return false}const body={from:me(),ts:Date.now(),env:JSON.stringify(env)};const go=n=>addDoc(collection(db,"inbox",to,"items"),body).catch(e=>{if(e&&e.code==="permission-denied"){console.warn(e);toast("Нет доступа: опубликуйте новые правила Firestore");return}if(n<3)return new Promise(r=>setTimeout(r,1500*(n+1))).then(()=>go(n+1));toast("Не удалось отправить ("+((e&&e.code)||"сеть")+")")});go(0);return true},
+ feedSend(text){if(!ok())return Promise.reject(new Error("auth"));return addDoc(collection(db,"feed"),{from:me(),ts:Date.now(),text})},
  feedDel(id){return deleteDoc(doc(db,"feed",id))},
- list(id,d){if(!me())return Promise.reject(new Error("auth"));return setDoc(doc(db,"market",id),d)},
+ list(id,d){if(!ok())return Promise.reject(new Error("auth"));return setDoc(doc(db,"market",id),d)},
  unlist(id){return runTransaction(db,async t=>{const r=doc(db,"market",id);if(!(await t.get(r)).exists())throw new Error("gone");t.delete(r)})},
- buy(id,seller,p,env){if(!me())return Promise.reject(new Error("auth"));return runTransaction(db,async t=>{const r=doc(db,"market",id),d=await t.get(r);if(!d.exists()||d.data().p!==p)throw new Error("gone");t.delete(r);t.set(doc(collection(db,"inbox",seller,"items")),{from:me(),ts:Date.now(),env:JSON.stringify(env)})})},
+ buy(id,seller,p,env){if(!ok())return Promise.reject(new Error("auth"));return runTransaction(db,async t=>{const r=doc(db,"market",id),d=await t.get(r);if(!d.exists()||d.data().p!==p)throw new Error("gone");t.delete(r);t.set(doc(collection(db,"inbox",seller,"items")),{from:me(),ts:Date.now(),env:JSON.stringify(env)})})},
  claimId(){const l=me();if(!l)return Promise.resolve();const mine=doc(db,"ids",l),all=doc(db,"meta","users");
   return runTransaction(db,async t=>{if((await t.get(mine)).exists())return;const c=await t.get(all),n=(c.exists()?c.data().n:0)+1;t.set(all,{n,last:l});t.set(mine,{n})})},
  setBadges(l,a){if(!me())return Promise.reject(new Error("auth"));return setDoc(doc(db,"badges",l),{list:a})},
@@ -2895,7 +2905,8 @@ window.FB={
   try{hook("sy_pub_"+l,lsGet("sy_pub_"+l)||"")}catch(e){}}
 };
 onAuthStateChanged(auth,u=>{if(u)FB.start()});
-setInterval(()=>{try{if(auth.currentUser)FB.start()}catch(e){}},4000);
+const sync=()=>{try{if(!authBusy&&typeof S!=="undefined"&&S&&S.login&&me()!==S.login){const lg=S.login;use(lg).then(g=>{if(!g&&!warned.has(lg)){warned.add(lg);toast("Войдите в аккаунт @"+lg+" заново: сессия на этом устройстве потеряна")}})}else if(auth.currentUser)FB.start()}catch(e){}};
+setInterval(sync,3000);setTimeout(sync,300);
 </script>
 <script>
 /* ===== iOS 26: обои, эффекты, пузыри, стекло ===== */
@@ -3060,7 +3071,7 @@ function clScreen(l){var b=G("authb");b.innerHTML='<div class="astep"><h1 class=
 G("clbk").onclick=function(){auDraw()};
 G("clgo").onclick=async function(){var c=G("clin").value.trim(),er=G("clerr");if(c.length<6){er.textContent="Введите 6 цифр";return}er.textContent="";this.disabled=true;
 try{var r=await post({action:"verify",login:l,code:c});if(!r.token){er.textContent=r.error||"Неверный код";this.disabled=false;return}
-var ok=await FB.loginToken(r.token);if(ok!==true){er.textContent=ok;this.disabled=false;return}
+var ok=await FB.loginToken(r.token,l);if(ok!==true){er.textContent=ok;this.disabled=false;return}
 var cs=await FB.getState();if(cs)lsSet(SK+l,cs);var s=acctState(l);if(!s)s=def({login:l,name:l,un:"user"});s.login=l;MV={};NEWLOGIN=1;boot(s);FB.start()}catch(x){er.textContent="Нет связи с сервером кодов";this.disabled=false}}}
 async function clStart(){var l=(AU.login||"").trim().toLowerCase(),b=this;if(!l){toast("Сначала введите логин");return}b.disabled=true;
 try{var r=await post({action:"send",login:l});if(r.ok){toast("Код отправлен в Sayer")}else toast(r.error||"Не удалось отправить код");}catch(x){toast("Сервер кодов недоступен")}
