@@ -2821,7 +2821,7 @@ const auth=getAuth(app),db=getFirestore(app);
 const em=l=>l+"@sayer.app", me=()=>auth.currentUser?auth.currentUser.email.split("@")[0]:"";
 const _ls=window.lsSet; let unsubs=[],started="",lastHb=0,stT=0,inFlag=0;
 function hook(k,v){const l=me();if(!l)return;
- if(k==="sy_pub_"+l)setDoc(doc(db,"pub",l),{j:v},{merge:true}).catch(console.warn);
+ if(k==="sy_pub_"+l)setDoc(doc(db,"pub",l),{j:v},{merge:true}).catch(e=>{console.warn(e);setTimeout(()=>{if(me()===l)setDoc(doc(db,"pub",l),{j:v},{merge:true}).catch(console.warn)},5000)});
  else if(k==="sy_hb_"+l){const n=Date.now();if(n-lastHb>60000){lastHb=n;setDoc(doc(db,"pub",l),{hb:n},{merge:true}).catch(()=>{})}}
  else if(k===SK+l){clearTimeout(stT);stT=setTimeout(()=>{if(auth.currentUser)setDoc(doc(db,"states",auth.currentUser.uid),{j:v,ts:Date.now()}).catch(console.warn)},4000)}}
 window.lsSet=function(k,v){const r=_ls(k,v);if(!inFlag)hook(k,v);return r};
@@ -2860,7 +2860,7 @@ window.FB={
   try{await addDoc(collection(db,"inbox",me(),"items"),{from:me(),ts:Date.now(),env:"{}"});r.send="ok"}catch(e){r.send=code(e)}return r},
  uidNow(){return auth.currentUser?auth.currentUser.uid:""},
  admSend(to,env){return me()?addDoc(collection(db,"inbox",to,"items"),{from:me(),ts:Date.now(),env:JSON.stringify(env)}):Promise.reject(new Error("auth"))},
- send(to,env){if(!me())return false;addDoc(collection(db,"inbox",to,"items"),{from:me(),ts:Date.now(),env:JSON.stringify(env)}).catch(()=>toast("Не удалось отправить"));return true},
+ send(to,env){if(!me())return false;const body={from:me(),ts:Date.now(),env:JSON.stringify(env)};const go=n=>addDoc(collection(db,"inbox",to,"items"),body).catch(e=>{if(e&&e.code==="permission-denied"){console.warn(e);toast("Нет доступа: опубликуйте новые правила Firestore");return}if(n<3)return new Promise(r=>setTimeout(r,1500*(n+1))).then(()=>go(n+1));toast("Не удалось отправить")});go(0);return true},
  feedSend(text){if(!me())return Promise.reject(new Error("auth"));return addDoc(collection(db,"feed"),{from:me(),ts:Date.now(),text})},
  feedDel(id){return deleteDoc(doc(db,"feed",id))},
  list(id,d){if(!me())return Promise.reject(new Error("auth"));return setDoc(doc(db,"market",id),d)},
@@ -2882,14 +2882,16 @@ window.FB={
    inQ=inQ.then(async()=>{let any=0;for(const dc of add){const d=dc.data();let e=null;try{e=cleanEnv(JSON.parse(d.env))}catch(_){}
     /* «купил подарок» принимаем, только если лота правда больше нет */
     if(e&&e.t==="gsale"){try{if(d.from===l||typeof e.lid!=="string"||!/^[a-z0-9_.-]+$/.test(e.lid)||(await getDoc(doc(db,"market",e.lid))).exists())e=null}catch(_){continue}}
+    if(e&&e.t&&!e.gid&&["msg","img","gift","del","edit","rx"].includes(e.t)&&typeof d.from==="string"&&!lsGet("sy_pub_"+d.from)){try{const pd=await getDoc(doc(db,"pub",d.from));if(pd.exists()&&pd.data().j){const o=okPubData(clean(JSON.parse(pd.data().j)));if(o){o.lg=d.from;put("sy_pub_"+d.from,JSON.stringify(o))}}}catch(_){}if(!lsGet("sy_pub_"+d.from))continue}
     if(me()!==l)return;
     if(e&&e.t){e.from=d.from;let a=[];try{a=JSON.parse(lsGet("sy_in_"+l)||"[]")}catch(_){}a.push(e);put("sy_in_"+l,JSON.stringify(a.slice(-500)));any=1}
-    deleteDoc(dc.ref).catch(()=>{})}if(any)try{drain()}catch(e){}}).catch(console.warn)}));
+    deleteDoc(dc.ref).catch(()=>{})}if(any)try{drain()}catch(e){}}).catch(console.warn)},e=>{console.warn("inbox",e);started=""}));
   unsubs.push(onSnapshot(query(collection(db,"feed"),orderBy("ts","desc"),limit(100)),s=>{const a=[];s.forEach(c=>{const d=c.data();if(typeof d.text==="string"&&typeof d.from==="string"&&Number.isFinite(d.ts))a.push({id:clean(c.id),from:clean(d.from),ts:d.ts,text:d.text.slice(0,1000)})});window.FEEDERR=0;put("sy_feed",JSON.stringify(a.reverse()));try{feedChanged()}catch(e){}},e=>{console.warn(e);window.FEEDERR=1;try{feedChanged()}catch(_){}}));
   unsubs.push(onSnapshot(doc(db,"bans",l),d=>{try{applyBan(d.exists()?d.data().t:"")}catch(e){}},console.warn));
   try{hook("sy_pub_"+l,lsGet("sy_pub_"+l)||"")}catch(e){}}
 };
 onAuthStateChanged(auth,u=>{if(u)FB.start()});
+setInterval(()=>{try{if(auth.currentUser)FB.start()}catch(e){}},4000);
 </script>
 <script>
 /* ===== iOS 26: обои, эффекты, пузыри, стекло ===== */
