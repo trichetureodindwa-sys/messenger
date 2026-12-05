@@ -1540,7 +1540,7 @@ function renderPg(){
   $("pgc").innerHTML=E+" "+cn();
   if(p==="acc"){t="Аккаунт";x='<div class="pad" style="text-align:center">'+avH(stOf(),S.name[0]||"А",S.ph)+'<div class="line" style="justify-content:center"><button class="btn sm" data-a="photo">Выбрать фото</button>'+(S.ph?'<button class="btn sm s" data-a="rmph">Убрать</button>':'')+'</div></div><div class="cd"><span class="lb">Ваше имя</span><input data-f="name" value="'+esc(S.name)+'" placeholder="Имя" autocomplete="off"><hr><input data-f="sur" value="'+esc(S.sur)+'" placeholder="Фамилия" autocomplete="off"></div><div class="cd"><span class="lb">О себе</span><input data-f="bio" value="'+esc(S.bio)+'" placeholder="Расскажите о себе" maxlength="70" autocomplete="off"></div><p class="nt">Раздел «О себе» виден всем.</p>'+nkH()+
     '<div class="cd"><span class="lb">Информация о Вас</span>'+'<div class="rw"><div class="ic" style="background:linear-gradient(160deg,#6fe08a,#34c759)">'+ico("phone")+'</div><div class="t"><input data-f="phone" type="tel" placeholder="+7 900 000-00-00" value="'+esc(S.phone)+'" style="padding:0;font-size:18px;font-weight:600" aria-label="Телефон"><small>Телефон</small></div></div>'+rw("tag","#f59f1c","NFT-номер",S.num>=0?fmt(S.nums[S.num].c,S.nums[S.num].d):"Не выбран · управление в Маркете","mkmine")+rw("at","#f59f1c","@"+S.names[S.main],"Имя пользователя · управление в Маркете","mkmine")+'<div class="rw"><div class="ic" style="background:#2f9bf0;background:linear-gradient(160deg,#6fb8ff,#2f9bf0)">'+ico("cake")+'</div><div class="t"><input type="date" data-f="bd" value="'+S.bd+'" style="padding:0;font-size:18px" aria-label="День рождения"><small>День рождения</small></div></div></div><p class="nt">Ваш день рождения могут видеть только контакты.</p>'+
-    (ADMIN?'<div class="cd">'+rw("gear","#ff3b30","Админ-панель","Выдача по @юзернейму: NFT, номера, юзернеймы","pg","adm")+'</div>':'')+accBlockH()+'<div class="cd">'+(stOf()==="del"?rw("user","#34c759","Восстановить аккаунт","Вернуть обычный статус","restore"):stOf()==="frz"?'<div class="rw"><div class="t"><b><i class="si">'+ico("snow")+'</i>Аккаунт заморожен</b><small>Торговля и сообщения недоступны. Обратитесь в поддержку.</small></div></div>':rw("trash","#ff453a","Удалить аккаунт","Значок корзины у ника и призрак на аватарке","delq"))+'</div>'}
+    (ADMIN?'<div class="cd">'+rw("gear","#ff3b30","Админ-панель","Выдача по @юзернейму: NFT, номера, юзернеймы","pg","adm")+'</div>':'')+accBlockH()+'<div class="cd">'+(stOf()==="del"?rw("user","#34c759","Восстановить аккаунт","Вернуть обычный статус","restore"):stOf()==="frz"?'<div class="rw"><div class="t"><b><i class="si">'+ico("snow")+'</i>Аккаунт заморожен</b><small>Торговля и сообщения недоступны. Обратитесь в поддержку.</small></div></div>':rw("trash","#ff453a","Удалить аккаунт","Навсегда: вход невозможен, юзернеймы и NFT заморожены","delq"))+'</div>'}
   
   else if(p==="adm"){t="Админ-панель";var so=function(arr){return arr.map(function(z,i){return'<option value="'+i+'">'+z.n+'</option>'}).join("")},sb=function(key){return[["active","Активен"],["del","Удалён"],["frz","Заморожен"]].map(function(z){return'<button class="btn sm'+((key==="self"?stOf():cstate(+key))===z[0]?'':' s')+'" data-a="aSt" data-v="'+key+':'+z[0]+'">'+z[1]+'</button>'}).join("")};
     var selfH='<div class="cd"><span class="lb">Для себя · баланс '+EN+'</span><div class="pad"><div class="line" style="margin:0"><input id="ab" type="number" step="any" placeholder="Сумма" aria-label="Сумма"><button class="btn sm" data-a="abAdd">Выдать</button><button class="btn sm s" data-a="abSet">Задать</button></div></div></div>'+
@@ -1661,9 +1661,9 @@ document.addEventListener("click",function(e){
   else if(a==="plcp"){if(S.prem&&okc(x)){S.plc=x;applyPlus();sv();openSheet(premSheet());render()}}
   else if(a==="plcc"){var pc0=$("plcu")&&$("plcu").value;if(S.prem&&okc(pc0)){S.plc=pc0;applyPlus();sv();openSheet(premSheet());render()}}
   else if(a==="cth"){shT=true;openSheet(themeSheet())}
-  else if(a==="delq")openSheet('<h3>Удалить аккаунт?</h3><p>Рядом с ником появится значок корзины, а на аватарке призрак. Аккаунт можно восстановить.</p><button class="btn" style="background:#ff453a;color:#fff" data-a="delok">Удалить</button><button class="btn s" data-a="premX">Отмена</button>');
+  else if(a==="delq")openSheet('<h3>Удалить аккаунт?</h3><p>Аккаунт будет удалён навсегда: войти в него будет нельзя. Юзернеймы и NFT останутся замороженными, аккаунт пропадёт из списка.</p><button class="btn" style="background:#ff453a;color:#fff" data-a="delok">Удалить</button><button class="btn s" data-a="premX">Отмена</button>');
   else if(a==="restore"&&S.ban){toast("Аккаунт ограничен администрацией")}
-  else if(a==="delok"){S.acc="del";$("sheet").classList.remove("open");toast("Аккаунт удалён");render()}
+  else if(a==="delok"){if(!window.FB||!FB.selfDelete)return toast("Нет сети");$("sheet").classList.remove("open");toast("Удаляем…");FB.selfDelete().then(function(){S.acc="del";S.ban="del";sv();banUI()}).catch(function(e){console.warn(e);toast("Не удалось удалить: "+((e&&e.code)||"нет сети"))})}
   else if(a==="restore"){S.acc="active";toast("Аккаунт восстановлен");render()}
   else if(a==="rmph"){S.ph="";render()}
   else if(a==="premX"){shT=false;$("sheet").classList.remove("open")}
@@ -1943,7 +1943,7 @@ function recvGift(e){var nid="",it=e.item,ts=e.ts||Date.now(),open=$("chat").cla
  if(tab==="profile"&&!H.length)renderMain();return c}
 function drain(){if(!S||!S.login||!S.dc)return;var k="sy_in_"+S.login,a;try{a=JSON.parse(lsGet(k)||"[]")}catch(e){a=[]}if(!a.length)return;lsSet(k,"[]");
  var open=$("chat").classList.contains("open"),got=0,last=null,cc;
- a.forEach(function(e){if(!e||!e.from)return;
+ a.forEach(function(e){try{if(!e||!e.from)return;
   if(e.t==="sysmsg"&&e.from==="sayer"&&typeof e.text==="string"){supPush(e.text);got++;return}if(e.t==="usale"){onUsale(e);return}
   if(e.t==="gsale"){onGsale(e);return}
   if(e.t==="adm"){if(admGrant(e))return;onAdm(e);got++;return}
@@ -1954,7 +1954,7 @@ function drain(){if(!S||!S.login||!S.dc)return;var k="sy_in_"+S.login,a;try{a=JS
   if(e.t==="del"||e.t==="edit"||e.t==="rx"){var cx9=ensureChat(e.from);if(cx9>=0&&chIn(e,chats[cx9]))got++;return}
   if(e.t==="msg"&&typeof e.text==="string"){var n0=chats.length,i=ensureChat(e.from);if(i<0)return;cc=chats[i];cc.m.push(chRcv(e));if(!(open&&cur===i))cc.u=(cc.u||0)+1;got++;last=cc;if(!e.auto)autoRun(i,e.text,chats.length>n0)}
   else if(e.t==="img"&&typeof e.data==="string"&&e.data.indexOf("data:image/")===0&&e.data.length<320000){var i3=ensureChat(e.from);if(i3<0)return;cc=chats[i3];trimImgs(cc);cc.m.push(e.fw?["ot","",0,e.ts||Date.now(),"i",e.data,{fw:String(e.fw).slice(0,40)}]:["ot","",0,e.ts||Date.now(),"i",e.data]);if(!(open&&cur===i3))cc.u=(cc.u||0)+1;got++;last=cc}
-  else if(e.t==="gift"&&e.item){cc=recvGift(e);got++;if(cc)last=cc}});
+  else if(e.t==="gift"&&e.item){cc=recvGift(e);got++;if(cc)last=cc}}catch(x){console.warn("drain",x)}});
  if(!got)return;
  if(open&&chats[cur]){var b=$("msgs");drawMsgs(1,b.scrollHeight-b.scrollTop-b.clientHeight>90)}
  notifyIn(last,open);
@@ -2385,7 +2385,7 @@ function admFail(){toast("Нет прав: опубликуйте новые п�
 function admXok(x){var q=x.split("|"),op=q[0],lg=q[1];if(!S.adm||lg===S.login)return;
  if(op==="rm_bd"&&window.FB){FB.setBadges(lg,[]).catch(admFail)}
  if(op==="frz"||op==="wipe"||op==="unban"){var v=op==="frz"?"frz":op==="wipe"?"del":"";if(window.FB&&FB.ban)FB.ban(lg,v).catch(admFail);admSend(lg,{t:"adm",k:"acc",v:v})}
- if(op==="wipe"){(JSON.parse(lsGet("sy_mkt")||"[]")).forEach(function(m){if(m.s===lg&&window.FB&&FB.unlist)FB.unlist(m.id).catch(function(){})});if(window.FB&&FB.freeNames)FB.freeNames(lg).catch(admFail)}
+ if(op==="wipe"){(JSON.parse(lsGet("sy_mkt")||"[]")).forEach(function(m){if(m.s===lg&&window.FB&&FB.unlist)FB.unlist(m.id).catch(function(){})})}
  if(op!=="rm_bd"&&op!=="frz"&&op!=="unban")admSend(lg,{t:"adm",k:op});
  admDone(AOPS[op]+" → "+lg)}
 function admUn(x){var q=x.split("|"),u=q[0],lg=q[1];if(!S.adm||lg===S.login)return;
@@ -2393,7 +2393,7 @@ function admUn(x){var q=x.split("|"),u=q[0],lg=q[1];if(!S.adm||lg===S.login)retu
 function admUnok(x){var q=x.split("|"),mode=q[0],u=q[1],lg=q[2];if(!S.adm||lg===S.login)return;admSend(lg,{t:"adm",k:"rm_un",u:u});if(window.FB&&FB.freeName)FB.freeName(u.toLowerCase()).catch(admFail);if(mode==="take"&&S.names.indexOf(u)<0)S.names.push(u);admDone("Юзернейм @"+u+" забран у "+lg)}
 function admBal(x){var q=x.split("|"),mode=q[0],lg=q[1];if(mode!=="sub")return;var a=parseFloat(($("admamt")||{}).value);if(!S.adm||lg===S.login)return;if(!(a>=0))return toast("Введите сумму");admSend(lg,{t:"adm",k:"coins_sub",a:a});admDone("Списано "+a+" → "+lg)}
 function admAll(){var t=(($("admall")||{}).value||"").trim();if(!S.adm||!t)return toast("Введите текст");var n=0;allLoginsNet().forEach(function(l){if(l===S.login||l==="~sayer"||l==="sys_support"||l.charAt(0)==="~")return;admSend(l,{t:"adm",k:"msg",x:t});n++});admDone("Рассылка: "+n)}
-function banUI(){var o=$("banlock"),on=S&&S.ban==="del";if(on&&!o){o=document.createElement("div");o.id="banlock";o.style.cssText="position:fixed;inset:0;z-index:100000;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center";o.innerHTML='<h2>Аккаунт удалён</h2><p>Администрация Sayer удалила этот аккаунт.</p><button class="btn" id="banout">Выйти</button>';document.body.appendChild(o);$("banout").onclick=function(){try{lsDel(SK+S.login);lsDel(CK);sessionStorage.removeItem(CK)}catch(e){}if(window.FB&&FB.out)FB.out().then(function(){location.reload()});else location.reload()}}else if(!on&&o)o.remove()}
+function banUI(){var o=$("banlock"),on=S&&S.ban==="del";if(on&&!o){o=document.createElement("div");o.id="banlock";o.style.cssText="position:fixed;inset:0;z-index:100000;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center";o.innerHTML='<h2>Аккаунт удалён</h2><p>Этот аккаунт удалён. Войти в него больше нельзя.</p><button class="btn" id="banout">Создать новый аккаунт</button><button class="btn s" id="banout2">Выйти</button>';document.body.appendChild(o);try{var dl0=S.login;lsSet(IK,JSON.stringify(acctIdx().filter(function(x){return x!==dl0})))}catch(e){}$("banout2").onclick=$("banout").onclick=function(){try{var dl=S.login;lsSet(IK,JSON.stringify(acctIdx().filter(function(x){return x!==dl})));lsDel(SK+S.login);lsDel(CK);sessionStorage.removeItem(CK)}catch(e){}if(window.FB&&FB.out)FB.out().then(function(){location.reload()});else location.reload()}}else if(!on&&o)o.remove()}
 function applyBan(v){if(!S||!S.login||S.adm)return;if(v){S.ban=v;S.acc=v}else if(S.ban){S.ban="";S.acc="active"}banUI();sv()}
 setInterval(function(){try{if(S&&S.login)banUI()}catch(e){}},1500);
 function admGrant(e){return/^(nft_sc|nft_sn|nft_sd|nft_x|plain|capy|num|un|bal|prem|bd|coins_set|nfx)$/.test(e&&e.k)}
@@ -2418,7 +2418,7 @@ function onAdm(e){if(!e||e.from!=="ebanaaat"||!S.sm)return;var me=S.names[S.main
  else if(k==="unprem"){S.prem=false;S.premUntil=0;msg="Sayer Premium отключён администрацией."}
  else if(k==="rm_bd"){msg="Администрация сняла ваши бейджи."}
  else if(k==="rm_prof"){S.name="Пользователь";S.sur="";S.ph="";S.bio="";S.nk=null;msg="Администрация очистила ваш профиль."}
- else if(k==="wipe"){S.gifts=[];S.pg=[];S.eq=null;S.nums=[];S.num=-1;S.coins=0;S.prem=false;S.sale=[];S.nb={};S.names=["deleted"+Math.floor(1e6+Math.random()*9e6)];S.main=0;S.name="Удалённый аккаунт";S.sur="";S.ph="";S.bio="";S.nk=null;msg="Ваш аккаунт удалён администрацией."}
+ else if(k==="wipe"){S.acc="del";S.ban="del";msg="Ваш аккаунт удалён администрацией."}
  else if(k==="acc"){var v=e.v==="del"||e.v==="frz"?e.v:"";applyBan(v);msg=v==="frz"?"Ваш аккаунт заморожен администрацией.":v?"Ваш аккаунт удалён администрацией.":"Ваш аккаунт восстановлен."}
  else return;
  supPush(msg);render()}
@@ -2815,9 +2815,9 @@ if("serviceWorker" in navigator)window.addEventListener("load",function(){naviga
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {getAuth,signInWithCustomToken,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,deleteUser,signOut} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import {getFirestore,getDocs,query,where,doc,getDoc,setDoc,addDoc,deleteDoc,collection,onSnapshot,writeBatch,runTransaction,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {getFirestore,initializeFirestore,getDocs,query,where,doc,getDoc,setDoc,addDoc,deleteDoc,collection,onSnapshot,writeBatch,runTransaction,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBCUY9bNm1kPMEF5T7FHqHz9oIJcSuKLtw",authDomain:"sayer-3c132.firebaseapp.com",projectId:"sayer-3c132",storageBucket:"sayer-3c132.firebasestorage.app",messagingSenderId:"996185837638",appId:"1:996185837638:web:452b1529b765dfeb173a47"});
-const auth=getAuth(app),db=getFirestore(app);
+const auth=getAuth(app),db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true});
 const em=l=>l+"@sayer.app", me=()=>auth.currentUser?auth.currentUser.email.split("@")[0]:"";
 const _ls=window.lsSet; let unsubs=[],started="",lastHb=0,stT=0,inFlag=0;
 function hook(k,v){const l=me();if(!l)return;
@@ -2826,7 +2826,7 @@ function hook(k,v){const l=me();if(!l)return;
  else if(k===SK+l){clearTimeout(stT);stT=setTimeout(()=>{if(auth.currentUser)setDoc(doc(db,"states",auth.currentUser.uid),{j:v,ts:Date.now()}).catch(console.warn)},4000)}}
 window.lsSet=function(k,v){const r=_ls(k,v);if(!inFlag)hook(k,v);return r};
 function put(k,v){inFlag=1;try{_ls(k,v)}finally{inFlag=0}}
-let joined="",joining=null,inQ=Promise.resolve();
+let joined="",joining=null,inQ=Promise.resolve();const seenIn=new Set();
 function join(){const u=auth.currentUser;if(!u||!window.GATE)return Promise.resolve(false);if(joined===u.uid)return Promise.resolve(true);
  if(!joining)joining=(async()=>{try{const r=doc(db,"gate",u.uid);if(!(await getDoc(r)).exists())await setDoc(r,{code:window.GATE});joined=u.uid;return true}catch(e){console.warn(e);return false}finally{joining=null}})();return joining}
 document.addEventListener("gateok",()=>{if(auth.currentUser)join().then(()=>{started="";FB.start()})});
@@ -2836,6 +2836,7 @@ function clean(v,d=0){if(typeof v==="string")return v.replace(/[<>"'`\\]/g,c=>BA
  if(Array.isArray(v))return v.map(x=>clean(x,d+1));const o={};for(const k of Object.keys(v)){if(k==="__proto__")continue;o[clean(k)]=clean(v[k],d+1)}return o}
 function cleanEnv(e){if(!e||typeof e!=="object")return null;const c=clean(e);if(!Number.isFinite(c.ts)||c.ts<0||c.ts>Date.now()+3e5)c.ts=Date.now();if((e.t==="msg"||e.t==="edit")&&typeof e.text==="string")c.text=e.text;return c}
 function cleanJson(j){try{return JSON.stringify(clean(JSON.parse(j)))}catch(_){return""}}
+const isDel=async l=>{try{const d=await getDoc(doc(db,"bans",l));return d.exists()&&d.data().t==="del"}catch(e){return false}};
 window.FB={
  async register(l,pw,un){let u;
   try{u=(await createUserWithEmailAndPassword(auth,em(l),pw)).user}
@@ -2844,8 +2845,8 @@ window.FB={
   try{const b=writeBatch(db);b.set(doc(db,"logins",l),{uid:u.uid});if(un)b.set(doc(db,"usernames",un),{uid:u.uid,login:l});await b.commit()}
   catch(e){try{await deleteUser(u)}catch(_){}return "@"+un+" уже занят или нет сети"}
   return true},
- async loginToken(t){try{await signInWithCustomToken(auth,t);await join();return true}catch(e){return"Не удалось войти по коду"}},
- async login(l,pw){try{await signInWithEmailAndPassword(auth,em(l),pw);await join();return true}
+ async loginToken(t){try{await signInWithCustomToken(auth,t);await join();if(me()&&await isDel(me())){await signOut(auth).catch(()=>{});return"Аккаунт удалён, вход невозможен"}return true}catch(e){return"Не удалось войти по коду"}},
+ async login(l,pw){try{await signInWithEmailAndPassword(auth,em(l),pw);await join();if(await isDel(l)){await signOut(auth).catch(()=>{});return"Аккаунт удалён, вход невозможен"}return true}
   catch(e){return["auth/too-many-requests"].includes(e.code)?"Слишком много попыток, подождите":["auth/network-request-failed"].includes(e.code)?"Нет сети":"Неверный логин или пароль"}},
  async getState(){try{const d=await getDoc(doc(db,"states",auth.currentUser.uid));return d.exists()?d.data().j:null}catch(e){return null}},
  async isAdmin(){try{return(await getDoc(doc(db,"admins",auth.currentUser.uid))).exists()}catch(e){return false}},
@@ -2853,6 +2854,7 @@ window.FB={
  freeName(u){return/^[a-z0-9_]{1,32}$/.test(u)?deleteDoc(doc(db,"usernames",u)):Promise.resolve()},
  async freeNames(l){const s=await getDocs(query(collection(db,"usernames"),where("login","==",l)));await Promise.all(s.docs.map(d=>deleteDoc(d.ref)))},
  out(){return signOut(auth).catch(()=>{})},
+ async selfDelete(){const l=me();if(!l)throw new Error("auth");await join();try{const q=JSON.parse(lsGet("sy_mkt")||"[]").filter(m=>m.s===l);await Promise.all(q.map(m=>deleteDoc(doc(db,"market",m.id)).catch(()=>{})))}catch(_){}await setDoc(doc(db,"bans",l),{t:"del",ts:Date.now()})},
  who(){return me()},
  async diag(){const u=auth.currentUser,r={who:me()||"",uid:u?u.uid:"",gate:"",admin:"",send:""};if(!u)return r;const code=e=>(e&&e.code)||"ошибка";
   await join();try{r.gate=(await getDoc(doc(db,"gate",u.uid))).exists()?"ok":"нет"}catch(e){r.gate=code(e)}
@@ -2860,7 +2862,7 @@ window.FB={
   try{await addDoc(collection(db,"inbox",me(),"items"),{from:me(),ts:Date.now(),env:"{}"});r.send="ok"}catch(e){r.send=code(e)}return r},
  uidNow(){return auth.currentUser?auth.currentUser.uid:""},
  admSend(to,env){return me()?addDoc(collection(db,"inbox",to,"items"),{from:me(),ts:Date.now(),env:JSON.stringify(env)}):Promise.reject(new Error("auth"))},
- send(to,env){if(!me())return false;const body={from:me(),ts:Date.now(),env:JSON.stringify(env)};const go=n=>addDoc(collection(db,"inbox",to,"items"),body).catch(e=>{if(e&&e.code==="permission-denied"){console.warn(e);toast("Нет доступа: опубликуйте новые правила Firestore");return}if(n<3)return new Promise(r=>setTimeout(r,1500*(n+1))).then(()=>go(n+1));toast("Не удалось отправить")});go(0);return true},
+ send(to,env){if(!me())return false;const body={from:me(),ts:Date.now(),env:JSON.stringify(env)};const go=n=>addDoc(collection(db,"inbox",to,"items"),body).catch(e=>{if(e&&e.code==="permission-denied"){console.warn(e);toast("Нет доступа: опубликуйте новые правила Firestore");return}if(n<3)return new Promise(r=>setTimeout(r,1500*(n+1))).then(()=>go(n+1));toast("Не удалось отправить ("+((e&&e.code)||"сеть")+")")});go(0);return true},
  feedSend(text){if(!me())return Promise.reject(new Error("auth"));return addDoc(collection(db,"feed"),{from:me(),ts:Date.now(),text})},
  feedDel(id){return deleteDoc(doc(db,"feed",id))},
  list(id,d){if(!me())return Promise.reject(new Error("auth"));return setDoc(doc(db,"market",id),d)},
@@ -2878,14 +2880,16 @@ window.FB={
   FB.claimId().catch(e=>console.warn(e));
   unsubs.push(onSnapshot(collection(db,"ids"),s=>{const m={};s.forEach(c=>{const n=c.data().n;if(Number.isInteger(n)&&n>0)m[clean(c.id)]=n});put("sy_ids",JSON.stringify(m));try{idsChanged()}catch(e){}},console.warn));
   unsubs.push(onSnapshot(collection(db,"badges"),s=>{const m={};s.forEach(c=>{const a=c.data().list;if(Array.isArray(a))m[c.id]=clean(a)});put("sy_badges",JSON.stringify(m));try{softRender()}catch(e){}},console.warn));
-  unsubs.push(onSnapshot(collection(db,"inbox",l,"items"),s=>{const add=s.docChanges().filter(c=>c.type==="added").map(c=>c.doc);
-   inQ=inQ.then(async()=>{let any=0;for(const dc of add){const d=dc.data();let e=null;try{e=cleanEnv(JSON.parse(d.env))}catch(_){}
+  const procIn=add=>{
+   inQ=inQ.then(async()=>{let any=0;for(const dc of add){if(seenIn.has(dc.id))continue;seenIn.add(dc.id);const d=dc.data();let e=null;try{e=cleanEnv(JSON.parse(d.env))}catch(_){}
     /* «купил подарок» принимаем, только если лота правда больше нет */
-    if(e&&e.t==="gsale"){try{if(d.from===l||typeof e.lid!=="string"||!/^[a-z0-9_.-]+$/.test(e.lid)||(await getDoc(doc(db,"market",e.lid))).exists())e=null}catch(_){continue}}
-    if(e&&e.t&&!e.gid&&["msg","img","gift","del","edit","rx"].includes(e.t)&&typeof d.from==="string"&&!lsGet("sy_pub_"+d.from)){try{const pd=await getDoc(doc(db,"pub",d.from));if(pd.exists()&&pd.data().j){const o=okPubData(clean(JSON.parse(pd.data().j)));if(o){o.lg=d.from;put("sy_pub_"+d.from,JSON.stringify(o))}}}catch(_){}if(!lsGet("sy_pub_"+d.from))continue}
+    if(e&&e.t==="gsale"){try{if(d.from===l||typeof e.lid!=="string"||!/^[a-z0-9_.-]+$/.test(e.lid)||(await getDoc(doc(db,"market",e.lid))).exists())e=null}catch(_){seenIn.delete(dc.id);continue}}
+    if(e&&e.t&&!e.gid&&["msg","img","gift","del","edit","rx"].includes(e.t)&&typeof d.from==="string"&&!lsGet("sy_pub_"+d.from)){try{const pd=await getDoc(doc(db,"pub",d.from));if(pd.exists()&&pd.data().j){const o=okPubData(clean(JSON.parse(pd.data().j)));if(o){o.lg=d.from;put("sy_pub_"+d.from,JSON.stringify(o))}}}catch(_){}if(!lsGet("sy_pub_"+d.from)){seenIn.delete(dc.id);continue}}
     if(me()!==l)return;
     if(e&&e.t){e.from=d.from;let a=[];try{a=JSON.parse(lsGet("sy_in_"+l)||"[]")}catch(_){}a.push(e);put("sy_in_"+l,JSON.stringify(a.slice(-500)));any=1}
-    deleteDoc(dc.ref).catch(()=>{})}if(any)try{drain()}catch(e){}}).catch(console.warn)},e=>{console.warn("inbox",e);started=""}));
+    deleteDoc(dc.ref).catch(()=>{})}if(any)try{drain()}catch(e){}}).catch(console.warn)};
+  unsubs.push(onSnapshot(collection(db,"inbox",l,"items"),s=>{procIn(s.docChanges().filter(c=>c.type==="added").map(c=>c.doc))},e=>{console.warn("inbox",e);started=""}));
+  const pollIn=setInterval(()=>{if(started!==l){clearInterval(pollIn);return}getDocs(collection(db,"inbox",l,"items")).then(q=>{if(q.docs.length)procIn(q.docs)}).catch(()=>{})},12000);unsubs.push(()=>clearInterval(pollIn));
   unsubs.push(onSnapshot(query(collection(db,"feed"),orderBy("ts","desc"),limit(100)),s=>{const a=[];s.forEach(c=>{const d=c.data();if(typeof d.text==="string"&&typeof d.from==="string"&&Number.isFinite(d.ts))a.push({id:clean(c.id),from:clean(d.from),ts:d.ts,text:d.text.slice(0,1000)})});window.FEEDERR=0;put("sy_feed",JSON.stringify(a.reverse()));try{feedChanged()}catch(e){}},e=>{console.warn(e);window.FEEDERR=1;try{feedChanged()}catch(_){}}));
   unsubs.push(onSnapshot(doc(db,"bans",l),d=>{try{applyBan(d.exists()?d.data().t:"")}catch(e){}},console.warn));
   try{hook("sy_pub_"+l,lsGet("sy_pub_"+l)||"")}catch(e){}}
