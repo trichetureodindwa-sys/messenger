@@ -1034,6 +1034,21 @@ html nav .lens{left:0!important;top:5px;bottom:5px;width:var(--lw,60px)!importan
 .m.ot.sup .sxcn b{font-size:1.1em}
 .m.ot.sup .sxcn span{opacity:.6;font-size:.9em}
 </style>
+<style id="x14css">
+.gnb.gdots{margin-left:14px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0}
+.gnb.gdots svg{width:26px;height:26px}
+.chav{display:flex;justify-content:center;margin:6px 0 12px}
+.chph{width:84px;height:84px;border-radius:50%;border:0;background:#3a3a3c center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.chph svg{width:30px;height:30px}
+.chus{min-height:18px;font-size:13px;padding:4px 14px;color:#8e8e93}.chus.ok{color:#34c759}.chus.bad{color:#ff6b6b}
+.ofnet{padding:8px 4px;font-size:15px}
+.ofpv{display:flex;align-items:center;gap:12px;margin:8px 0}
+.gm.ofm .gmc{min-width:230px}
+.ofr{display:flex;justify-content:space-between;gap:12px;padding:5px 2px;font-size:14px}.ofr.sm{font-size:12px;opacity:.7}
+.ofb{display:flex;gap:8px;margin-top:8px}.ofb .btn{flex:1;margin:0}
+.ofs{margin-top:8px;text-align:center;font-size:13px;opacity:.85}.ofs.ok{color:#34c759}.ofs.no{color:#ff6b6b}
+.chi{text-align:center}.chiav{display:flex;justify-content:center}.chiav .av{width:84px;height:84px;font-size:32px}
+</style>
 </head>
 <body>
 <script>
@@ -1341,7 +1356,7 @@ function ordC(L){var r=function(f){return L.filter(f)};return r(function(x){retu
 function itC(it){return it.t==="nft"?cardH(it.g):it.t==="capy"?capH(1):plainK(it.c)}
 function icoG(g){return moH(g).replace(/^<div/,"<span").replace(/<\/div>$/,"</span>")}
 function bdIso(s){var d=new Date(s),n=new Date(),a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+" ("+a+" лет)"}
-function stTxt(i){if(chats[i]&&chats[i].gid)return chats[i].left?"вы вышли":"участников: "+chats[i].mem.length;var s=cstate(i);return s==="del"?"аккаунт удалён":s==="frz"?"аккаунт заморожен":i===0?"официальный аккаунт":(chats[i]&&chats[i].lg&&!chats[i].hso&&online(chats[i].lg))?"в сети":"был(а) недавно"}
+function stTxt(i){if(chats[i]&&chats[i].ch){var h_=chById(chats[i].ch);return chats[i].left?"канал удалён":"канал"+(h_&&h_.u&&!h_.sold?" · @"+h_.u:"")}if(chats[i]&&chats[i].gid)return chats[i].left?"вы вышли":"участников: "+chats[i].mem.length;var s=cstate(i);return s==="del"?"аккаунт удалён":s==="frz"?"аккаунт заморожен":i===0?"официальный аккаунт":(chats[i]&&chats[i].lg&&!chats[i].hso&&online(chats[i].lg))?"в сети":"был(а) недавно"}
 function ctH(i){var c=chats[i],p=CP[i],st=cstate(i),L=cItems(i),V=ordC(L),pn=V.filter(function(x){return x.t==="nft"&&x.pin})[0]||V.filter(function(x){return x.t==="nft"})[0],b=pn?D.b[pn.g.b]:null,ic=c.ic||c.n[0],oth=p.names.slice(1).map(function(n){return"@"+n}).join(", ");
   return pLay({bn:b?'background:linear-gradient(160deg,'+b.c+','+b.e+')':'background:linear-gradient(135deg,'+CLR(i)+',#000)',
    bnb:'<button class="cb" data-a="cmenu" data-v="'+i+'" aria-label="Меню">'+ico("dots")+'</button>',
@@ -1456,7 +1471,7 @@ function menuIt(it){return'<div class="cd" style="margin:0">'+mrw("pin",it.pin?"
 function sellSheet(g){var b=D.b[g.b],row='<div class="rw"><div class="t"><b>';return'<div class="gh nftw" style="--c:'+b.c+';--e:'+b.e+';--p:'+b.p+';border-radius:24px;padding:20px 12px;--u:2px;--cy:85px">'+patH(g)+'<div class="gimg" style="width:130px;height:130px">'+moH(g)+'</div><h2>Выставить на продажу</h2><div class="subc">'+esc(mname(g))+' · Коллекционный #'+fn(dn(g))+'</div></div><div class="line"><input id="pr" type="number" inputmode="numeric" min="200" max="1000000" step="1" placeholder="Цена" aria-label="Цена" oninput="mkSum()"></div><p>От 200 до 1 000 000 '+EN+'</p><div class="cd">'+row+'Комиссия 7%</b></div><span id="mkfee">—</span></div>'+row+'Вы получите</b></div><span id="mkget">—</span></div></div><button class="btn" data-a="sell" data-v="'+g.n+'">Выставить</button><button class="btn s" data-a="premX">Отмена</button>'}
 function nsellSheet(i){var n=S.nums[i];return'<h3>Продать номер</h3><p>'+fmt(n.c,n.d)+'<br>Sayer выкупит его за '+fn(nback(n))+' '+EN+' (половина цены).</p><button class="btn" data-a="nsell" data-v="'+i+'">Продать</button><button class="btn s" data-a="premX">Отмена</button>'}
 function menuMe(){return'<div class="cd" style="margin:0">'+mrw("cam","Сменить фото","photo")+mrw("cam","Сменить баннер","banner")+(S.banner?mrw("x","Убрать баннер","rmbn"):"")+mrw("pen","Изменить профиль","pg","acc")+(isPriv()?mrw("cam","Видео-баннер (до 10 с)","vpick","b")+mrw("cam","Видео-аватар (до 10 с)","vpick","a")+(S.vb?mrw("x","Убрать видео-баннер","vdel","b"):"")+(S.va?mrw("x","Убрать видео-аватар","vdel","a"):""):"")+mrw("lock",S.hidePh?"Показать номер":"Скрыть номер","hideph")+mrw("star","Скопировать ID","cpid")+mrw("qr","QR-код","qr")+mrw("gear","Настройки","tab","settings")+'</div><button class="btn s" data-a="premX">Закрыть</button>'}
-function menuC(i){if(chats[i]&&chats[i].gid)return'<div class="cd" style="margin:0">'+mrw("user","Участники и выход","ctp")+mrw((S.mut&&S.mut[i])?"bellx":"bell",(S.mut&&S.mut[i])?"Включить звук":"Выключить звук","mute",i)+mrw("trash","Очистить историю","chclr",i,1)+'</div><button class="btn s" data-a="premX">Закрыть</button>';return'<div class="cd" style="margin:0">'+mrw("pal","Тема чата","cth")+(i>0?mrw("gift","Подарить","csend",i):"")+mrw((S.mut&&S.mut[i])?"bellx":"bell",(S.mut&&S.mut[i])?"Включить звук":"Выключить звук","mute",i)+mrw("trash","Очистить историю","chclr",i)+mrw("star","Скопировать ID","cpid2",i)+(i>0?mrw("x",(S.blk&&S.blk.indexOf(chats[i].lg)>=0)?"Разблокировать":"Заблокировать","blk",i):"")+'</div><button class="btn s" data-a="premX">Закрыть</button>'}
+function menuC(i){if(chats[i]&&chats[i].ch)return chanMenu(i);if(chats[i]&&chats[i].gid)return'<div class="cd" style="margin:0">'+mrw("user","Участники и выход","ctp")+mrw((S.mut&&S.mut[i])?"bellx":"bell",(S.mut&&S.mut[i])?"Включить звук":"Выключить звук","mute",i)+mrw("trash","Очистить историю","chclr",i,1)+'</div><button class="btn s" data-a="premX">Закрыть</button>';return'<div class="cd" style="margin:0">'+mrw("pal","Тема чата","cth")+(i>0?mrw("gift","Подарить","csend",i):"")+(i>0&&chats[i].lg?mrw("gift","Предложить купить NFT","ofnew",i):"")+mrw((S.mut&&S.mut[i])?"bellx":"bell",(S.mut&&S.mut[i])?"Включить звук":"Выключить звук","mute",i)+mrw("trash","Очистить историю","chclr",i)+mrw("star","Скопировать ID","cpid2",i)+(i>0?mrw("x",(S.blk&&S.blk.indexOf(chats[i].lg)>=0)?"Разблокировать":"Заблокировать","blk",i):"")+'</div><button class="btn s" data-a="premX">Закрыть</button>'}
 function openViewer(x){if(x==="me"&&S.va&&MV.a&&stOf()==="active"){$("pvb").innerHTML='<video class="pvi pvv" src="'+MV.a+'" autoplay muted loop playsinline></video><p class="pvn">'+esc(fname())+'</p><button class="cb pvx" data-a="pvx" aria-label="Закрыть">'+ico("x")+'</button>';$("pv").classList.add("open");return}var me=x==="me",ci=me?-1:+x.slice(1),ph=me?S.ph:(chats[ci].ph||""),st=me?stOf():cstate(ci),nm=me?fname():chats[ci].n,l=me?(S.name[0]||"?"):(chats[ci].ic||chats[ci].n[0]),bg=me?"":(st==="active"?"background:"+CLR(ci)+";":""),hp=ph&&st==="active";$("pvb").innerHTML='<div class="pvi'+avCls(st)+'" style="'+(hp?'background-image:url('+ph+');':'')+bg+'">'+(hp?'':avIn(st,l))+'</div><p class="pvn">'+nmP(st)+esc(nm)+'</p><button class="cb pvx" data-a="pvx" aria-label="Закрыть">'+ico("x")+'</button>';$("pv").classList.add("open")}
 var MV={};
 function idbDo(mode,fn){return new Promise(function(res,rej){if(typeof indexedDB==="undefined")return rej();var r=indexedDB.open("sayer",1);r.onupgradeneeded=function(){r.result.createObjectStore("m")};r.onerror=function(){rej()};r.onsuccess=function(){var db=r.result,tx=db.transaction("m",mode),q=fn(tx.objectStore("m"));tx.oncomplete=function(){res(q&&q.result)};tx.onerror=function(){rej()}}})}
@@ -1597,7 +1612,7 @@ async function upgrade(id){
   $("ut").innerHTML=(isLeg(g)?"Легендарный! ":"Готово! ")+E+" "+v(g);c.classList.remove("pop");c.classList.add("rev");fx(c,"S");
   $("ul").insertAdjacentHTML("beforeend",'<button class="btn" data-a="upx" data-v="'+g.n+'">Посмотреть NFT</button>')
 }
-function drawMsgs(nw,keep){var c=chats[cur],b=$("msgs"),y=b.scrollTop;b.innerHTML="";if(!c.m.length){var em=document.createElement("div");em.className="emp";em.innerHTML="<b>Сообщений пока нет</b>Напишите первым.";b.appendChild(em)}c.m.forEach(function(z,i){if(z[4]==="g"){b.appendChild(giftMsgEl(z,i));return}var d=document.createElement("div");d.className="m "+z[0]+(nw&&i===c.m.length-1?" new":"")+(z[2]?" hr":"");d.dataset.i=i;if(z[4]==="i"&&typeof z[5]==="string"&&z[5].indexOf("data:image/")===0){var im=document.createElement("img");im.className="mimg";im.src=z[5];im.alt="Фото";im.dataset.a="imgv";im.dataset.v=i;d.appendChild(im);d.classList.add("pic")}else if(cur===0&&z[0]==="ot"&&S&&S.login!=="sys_support"&&supRichEl(z,d)){}else{var tx=document.createElement("span");tx.textContent=z[1];d.appendChild(tx)}if(z[3]&&!d.classList.contains("sup")){var tm=document.createElement("span");tm.className="tm";tm.textContent=(z[4]==="a"?"автоответ · ":"")+clk(z[3]);d.appendChild(tm)}if(z[2]){var r=document.createElement("span");r.className="rz";r.innerHTML=RZ;d.appendChild(r)}b.appendChild(d)});b.scrollTop=keep?y:b.scrollHeight}
+function drawMsgs(nw,keep){var c=chats[cur],b=$("msgs"),y=b.scrollTop;b.innerHTML="";if(!c.m.length){var em=document.createElement("div");em.className="emp";em.innerHTML="<b>Сообщений пока нет</b>Напишите первым.";b.appendChild(em)}c.m.forEach(function(z,i){if(z[4]==="o"){b.appendChild(offerMsgEl(z,i));return}if(z[4]==="g"){b.appendChild(giftMsgEl(z,i));return}var d=document.createElement("div");d.className="m "+z[0]+(nw&&i===c.m.length-1?" new":"")+(z[2]?" hr":"");d.dataset.i=i;if(z[4]==="i"&&typeof z[5]==="string"&&z[5].indexOf("data:image/")===0){var im=document.createElement("img");im.className="mimg";im.src=z[5];im.alt="Фото";im.dataset.a="imgv";im.dataset.v=i;d.appendChild(im);d.classList.add("pic")}else if(cur===0&&z[0]==="ot"&&S&&S.login!=="sys_support"&&supRichEl(z,d)){}else{var tx=document.createElement("span");tx.textContent=z[1];d.appendChild(tx)}if(z[3]&&!d.classList.contains("sup")){var tm=document.createElement("span");tm.className="tm";tm.textContent=(z[4]==="a"?"автоответ · ":"")+clk(z[3]);d.appendChild(tm)}if(z[2]){var r=document.createElement("span");r.className="rz";r.innerHTML=RZ;d.appendChild(r)}b.appendChild(d)});b.scrollTop=keep?y:b.scrollHeight}
 function sendMsg(){if(cur===0)return toast("В этот чат нельзя писать");if(S.acc!=="active")return toast(S.acc==="frz"?"Аккаунт заморожен":"Аккаунт удалён");if(cur>0&&S.blk&&S.blk.indexOf(chats[cur].lg)>=0)return toast("Вы заблокировали этого пользователя");var x=$("inp").value.trim();if(!x)return;if(x.length>4000)x=x.slice(0,4000);var c=chats[cur],k=cur,ts=Date.now();if(CED!==null){var ze=c.m[CED];if(ze){ze[1]=x;ze[6]=ze[6]||{};ze[6].ed=1;if(k>0)deliver(c,{t:"edit",ts:ze[3],text:x,au:S.login})}CED=null;$("inp").value="";drawMsgs(0,1);refreshChats();sv();return}var ex=null,env={t:"msg",text:x,ts:ts};if(CRP){ex={rp:{t:CRP.t,o:CRP.o,ts:CRP.ts}};env.rp={t:CRP.t,o:CRP.o==="me"?"ot":"me",ts:CRP.ts,au:CRP.au};if(c.gid&&CRP.o!=="me")ex.rp.n=pname(CRP.au);CRP=null}c.m.push(ex?["me",x,0,ts,0,null,ex]:["me",x,0,ts]);$("inp").value="";drawMsgs(1);oink(1);if(k===0){}else if(!deliver(c,env))toast("Не удалось отправить");refreshChats();sv()}
 var lt={i:-1,t:0};
 $("msgs").addEventListener("click",function(e){var m=e.target.closest(".m[data-i],.gm[data-i]");if(!m||e.target.closest("[data-a],button,a")&&!CMS)return;var i=+m.dataset.i;if(CMS){chSelTog(i);return}if(Date.now()<NOCLK)return;cmOpen(i)});
@@ -1689,7 +1704,7 @@ document.addEventListener("click",function(e){
   else if(a==="sendg"){closeGP();GD={item:"nft",n:+x,to:"self",msg:"",anon:false,fixed:0,pick:0};go("gd")}
   else if(a==="csend"){GD={item:"capy",n:0,to:x,msg:"",anon:false,fixed:1,pick:0};go("gsh",x)}
   else if(a==="gsi"){if(x[0]!=="n"&&shopType(x)!=="buy")return toast("Распродано. Ищите на Маркете");if(x[0]==="n"){GD.item="nft";GD.n=+x.slice(1)}else GD.item=x;GD.msg="";GD.anon=false;openSheet(sendSheetH())}
-  else if(a==="ctp"){if(chats[cur].gid){$("sheet").classList.remove("open");grpInfo(cur)}else go("ct",cur)}
+  else if(a==="ctp"){if(chats[cur].ch){$("sheet").classList.remove("open");chInfo(cur)}else if(chats[cur].gid){$("sheet").classList.remove("open");grpInfo(cur)}else go("ct",cur)}
   else if(a==="ctchat"){H=[];$("pg").classList.remove("open");openChat(+x);renderMain();chrome()}
   else if(a==="mute"){var mi=x!==undefined&&x!==""?+x:cur;S.mut=S.mut||{};S.mut[mi]=!S.mut[mi];toast(S.mut[mi]?"Звук чата выключен":"Звук чата включён");sv()}
   else if(a==="cgi")openGP("cgi",x);
@@ -1833,7 +1848,8 @@ document.addEventListener("click",function(e){
   else if(a==="tkc"){var tk2=tkGet(),ti=+x;if(!TKS[ti]||tk2.c[ti]||!tkDone(ti))return;tk2.c[ti]=1;S.coins=cn()+TKS[ti][1];fx(t,"E");toast("+"+TKS[ti][1]+" EM$RL");render()}
   else if(a==="mkmine"){MK.sec="s";go("mk")}
   else if(a==="usellm"){if(S.names[+x]&&+x!==S.main)openSheet(usellSheet(+x))}
-  else if(a==="chnew"){if((S.chs||[]).length>=5)return toast("Максимум 5 каналов");openSheet(chNewSheet())}
+  else if(OX(a,x,t)){}
+  else if(a==="chnew"){if(chCount()>=5)return toast("Максимум 5 каналов");chOpenNew()}
   else if(a==="chmk"){var chn1=($("chn").value||"").trim(),chu1=($("chu").value||"").trim().toLowerCase(),cer=vu(chu1);if(!chn1)return toast("Введите название канала");if(cer)return toast(cer);if(utaken(chu1))return toast("@"+chu1+" занят");S.chs=S.chs||[];S.chs.push({id:uid("h"),n:chn1.slice(0,40),u:chu1,ts:Date.now(),sell:0,sold:0});$("sheet").classList.remove("open");toast("Канал создан");render()}
   else if(a==="chsellm"){var cs1=chById(x);if(cs1&&!cs1.sold&&!cs1.sell)openSheet(chSellSheet(cs1))}
   else if(a==="chsell"){var cs2=chById(x),pp=parseFloat($("chp").value);if(!cs2||cs2.sold||cs2.sell)return;if(!(pp>=100)||pp>1e9)return toast("Минимальная цена: 100 EM$RL");var l2=mkuGet();l2.push({id:cs2.id,u:cs2.u,p:pp,s:S.login,n:fname(),ts:Date.now(),bt:Date.now()+45000+Math.floor(Math.random()*75000)});mkuSet(l2);cs2.sell=pp;$("sheet").classList.remove("open");toast("Юзернейм выставлен на Маркет");render()}
@@ -1903,7 +1919,7 @@ function clk(ts){return new Date(ts).toLocaleTimeString("ru-RU",{hour:"2-digit",
 function tStr(ts){if(!ts)return"";var d=new Date(ts),n=new Date();if(d.toDateString()===n.toDateString())return clk(ts);if((n-d)/864e5<7)return d.toLocaleDateString("ru-RU",{weekday:"short"});return d.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})}
 function lastOf(c){return c.m&&c.m.length?c.m[c.m.length-1]:null}
 function lastTs(c){var z=lastOf(c);return z?(z[3]||0):0}
-function lastTxt(c){var z=lastOf(c);if(!z)return"Нет сообщений";var tx=z[4]==="g"?"Подарок: "+((z[5]&&z[5].nm)||""):z[4]==="i"?"Фото":z[1];return(z[0]==="me"?"Вы: ":z[6]&&z[6].by?pname(z[6].by)+": ":"")+tx}
+function lastTxt(c){var z=lastOf(c);if(!z)return"Нет сообщений";var tx=z[4]==="g"?"Подарок: "+((z[5]&&z[5].nm)||""):z[4]==="o"?"Оффер на NFT":z[4]==="i"?"Фото":z[1];return(z[0]==="me"?"Вы: ":z[6]&&z[6].by?pname(z[6].by)+": ":"")+tx}
 
 /* public profile cache: lets accounts see each other without parsing full state */
 function pnm(p){var n=((p.name||"")+(p.sur?" "+p.sur:"")).trim();return n||(p.names&&p.names[p.main])||"Аккаунт"}
@@ -1924,7 +1940,7 @@ function buildChats(){chats=[{n:"Sayer",un:"support",ic:"S",ph:"data:image/jpeg;
  S.dc.forEach(function(d){if(d.g){chats.push(grpChat(d));CP.push(grpCP());return}if(!d.m)d.m=[];var p=pubOf(d.lg,d);chats.push(peerChat(d,p));CP.push(peerCP(p))})}
 function chatInit(){S.mk=[];if(S.uok==null)S.uok=(S.adm||S.names.length>1||(S.nb&&Object.keys(S.nb).length))?1:0;if(!S.dc){S.dc=[];S.cg={};S.cst={};S.mut={}}
  if(!S.sm){S.sm=[["ot","Добро пожаловать в Sayer!",0,S.created],["ot","Здесь можно общаться, дарить подарки и собирать NFT. Чтобы начать переписку, найдите человека по имени или @юзернейму в поиске на вкладке «Чаты».",0,S.created+1]];S.su=1}
- buildChats()}
+ chMigrate();buildChats()}
 function outSync(){if(S&&S.nb)Object.keys(S.nb).forEach(function(k){if(S.names.indexOf(k)<0)delete S.nb[k]});if(!S||!S.dc||chats.length!==S.dc.length+1)return;S.su=chats[0].u||0;S.dc.forEach(function(d,i){var c=chats[i+1];d.u=c.u||0;d.un=c.un;d.n=c.n})}
 function ensureChat(lg){if(!lg||lg===S.login)return-1;for(var i=1;i<chats.length;i++)if(chats[i].lg===lg)return i;
  var p=pubRead(lg);if(!p)return-1;var d={lg:lg,un:p.names[p.main],n:pnm(p),m:[],u:0};S.dc.push(d);chats.push(peerChat(d,p));CP.push(peerCP(p));return chats.length-1}
@@ -1954,6 +1970,7 @@ function drain(){if(!S||!S.login||!S.dc)return;var k="sy_in_"+S.login,a;try{a=JS
   if(e.t==="gsale"){onGsale(e);return}
   if(e.t==="adm"){if(admGrant(e))return;onAdm(e);got++;return}
   if(S.blk&&S.blk.indexOf(e.from)>=0)return;
+  if(e.t==="ofr"||e.t==="ofrr"){var oc=ofIn(e);if(oc){got++;if(e.t==="ofr"&&oc!==true)last=oc}return}
   if(e.gid){var gc=grpRcv(e);if(gc){got++;if(e.t==="msg"||e.t==="img"||e.t==="ginv")last=gc}return}
   if(S.pv&&S.pv.wr&&!chats.some(function(c){return c.lg===e.from}))return;
   if(e.t==="call"||e.t==="callr"){return}
@@ -2003,7 +2020,7 @@ function rowH(i){var c=chats[i];return'<button class="row" data-a="chat" data-v=
 function listH(){var o=chats.map(function(_,i){return i}).filter(function(i){return!chats[i].left}).sort(function(a,b){return lastTs(chats[b])-lastTs(chats[a])});if(CF)o=fldFilter(o);
  var h='<div class="cd">'+o.map(rowH).join("")+'</div>';
  if(chats.length<2)h+='<div class="emp"><b>Найдите, с кем поговорить</b>Введите имя или @юзернейм в поиске выше, чтобы начать переписку.</div>';return h}
-function chatsH(){return'<div class="ttl"><span class="lg"></span>Sayer<button class="gnb" data-a="gnew">Выбрать</button></div><div class="sbar'+(GSQ?' has':'')+'">'+ico("search")+'<input id="gs" type="search" placeholder="Поиск: имя или @юзернейм" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" value="'+esc(GSQ)+'" aria-label="Поиск"><button class="sx" data-a="gsclr" aria-label="Очистить">'+ico("x")+'</button></div>'+fldChipsH()+'<div id="sres">'+(GSQ.trim()?resH(GSQ):'')+'</div><div id="clist"'+(GSQ.trim()?' hidden':'')+'>'+listH()+'</div>'}
+function chatsH(){return'<div class="ttl"><span class="lg"></span>Sayer<button class="gnb" data-a="gnew">Выбрать</button><button class="gnb gdots" data-a="cdots" aria-label="Меню">'+ico("dots")+'</button></div><div class="sbar'+(GSQ?' has':'')+'">'+ico("search")+'<input id="gs" type="search" placeholder="Поиск: имя или @юзернейм" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" value="'+esc(GSQ)+'" aria-label="Поиск"><button class="sx" data-a="gsclr" aria-label="Очистить">'+ico("x")+'</button></div>'+fldChipsH()+'<div id="sres">'+(GSQ.trim()?resH(GSQ):'')+'</div><div id="clist"'+(GSQ.trim()?' hidden':'')+'>'+listH()+'</div>'}
 function updSearch(){var r=$("sres"),l=$("clist"),sb=document.querySelector(".sbar");if(!r||!l)return;var q=GSQ.trim();if(sb)sb.classList.toggle("has",!!GSQ);
  if(!q){r.innerHTML="";l.hidden=false;l.innerHTML=listH();gselPaint()}else{l.hidden=true;r.innerHTML=resH(q)}}
 function refreshChats(){updBadge();if(H.length)return;if(tab==="chats"){if($("clist"))updSearch();else renderMain()}else if(tab==="contacts")renderMain()}
@@ -2059,7 +2076,7 @@ function mkRes(){var s=MK.sec,h="";
  if(s==="s")return mkSellH();
  if(s==="g"){var L=mkList();return mkCap(L.length)+'<div class="grid mkg">'+L.map(mkCardH).join("")+'</div>'+(L.length?'':(MKG().length?'<p class="emp"><b>Ничего не найдено</b>Измените поиск или фильтры</p>':'<p class="emp"><b>На Маркете пока нет NFT</b>Они появятся, когда пользователи выставят свои NFT.</p>'))+'<div class="pad"><p class="nt" style="padding:0 2px 8px">Минимальная цена: Scared Cat — 125 '+EN+', Bags — 200 '+EN+'.</p></div>'}
  if(s==="n"){var N=mkListN();return mkCap(N.length)+'<div class="cd">'+N.map(function(o){return'<div class="rw"><div class="t"><b>'+fmt(o.x.c,o.x.d)+'</b><small>Продаёт '+esc(o.x.o||"")+'</small></div><button class="btn sm" data-a="mkbn" data-v="'+o.i+'">'+E+' '+fn(o.x.p)+'</button></div>'}).join("")+'</div>'+(N.length?'':'<p class="emp"><b>Ничего не найдено</b>Измените поиск или фильтры</p>')+'<p class="nt">Минимальная цена номера: 2000 '+EN+'.</p>'}
- var U=mkListU();return(S.uok||S.adm?'':'<div class="msg">Покупка юзернеймов откроется, когда вы продадите юзернейм канала. Создайте канал во вкладке «Мои», задайте ему юзернейм и выставьте на Маркет.<button class="btn s" data-a="mkmine">Создать канал</button></div>')+mkCap(U.length)+'<div class="cd">'+U.map(function(o){return'<div class="rw"><div class="t"><b>@'+esc(o.x.u)+'</b><small>Продаёт '+esc(o.x.o||"")+'</small></div><button class="btn sm" data-a="'+(o.sh?'mkbus':'mkbu')+'" data-v="'+o.i+'">'+E+' '+fn(o.x.p)+'</button></div>'}).join("")+'</div>'+(U.length?'':'<p class="emp"><b>Ничего не найдено</b>Измените поиск или фильтры</p>')+'<p class="nt">Минимальная цена юзернейма: 100 '+EN+'. Юзернеймы появляются, когда пользователи продают юзернеймы своих каналов.</p>'}
+ var U=mkListU();return(S.uok||S.adm?'':'<div class="msg">Покупка юзернеймов откроется, когда вы продадите юзернейм канала. Создайте канал во вкладке «Мои», задайте ему юзернейм и выставьте на Маркет.<button class="btn s" data-a="mkmine">Создать канал</button></div>')+mkCap(U.length)+'<div class="cd">'+U.map(mkuRow).join("")+'</div>'+(U.length?'':'<p class="emp"><b>Ничего не найдено</b>Измените поиск или фильтры</p>')+'<p class="nt">Цена юзернейма: от 100 до 1 000 000 '+EN+'. Комиссия продавца 10%. Юзернеймы появляются, когда пользователи продают юзернеймы своих каналов.</p>'}
 function mkBadge(){var n=0;if(MK.sec==="g"){if(MK.fm!=="")n++;if(MK.fb!=="")n++}if(MK.pmin!==""||MK.pmax!=="")n++;return n}
 function mkTop(){var s=MK.sec,h='<div class="mkb"><div class="seg">'+[["g","Подарки"],["n","Номера"],["u","Юзернеймы"],["s","Мои"]].map(function(z){return'<button class="'+(s===z[0]?'on':'')+'" data-a="mksec" data-v="'+z[0]+'">'+z[1]+'</button>'}).join("")+'</div>';
  if(s!=="s")h+='<div class="mkr"><label class="mks">'+ico("search")+'<input id="mkq" type="search" placeholder="'+(s==="g"?"Модель или #номер":s==="n"?"Цифры номера":"Юзернейм")+'" value="'+esc(MK.q)+'" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="Поиск"></label><button class="cb mkib" data-a="mksort" aria-label="Сортировка">'+ico("sort")+'</button><button class="cb mkib" data-a="mkflt" aria-label="Фильтры">'+ico("filter")+'<i class="mkn" id="mkfn">'+(mkBadge()||"")+'</i></button></div>';
@@ -2230,7 +2247,7 @@ function uback(n){return Math.floor(uprice(n)*.5)}
 function nback(n){return Math.floor(np(n.d,n.c)*.5)}
 function usellSheet(i){var n0=S.names[i];return'<h3>Продать @'+esc(n0)+'</h3><p>Sayer выкупит его за '+fn(uback(n0))+' '+EN+' (половина цены).</p><button class="btn" data-a="usell" data-v="'+i+'">Продать</button><button class="btn s" data-a="premX">Отмена</button>'}
 function usellOld(i){var n=S.names[i],d=Math.max(100,Math.floor(uprice(n)*.8));return'<h3>Продать @'+esc(n)+'</h3><p>Минимальная цена: 100 '+EN+'. Деньги придут сразу.</p><div class="line"><input id="up'+i+'" type="number" min="100" step="any" value="'+d+'" aria-label="Цена"></div><button class="btn" data-a="usell" data-v="'+i+'">Продать</button><button class="btn s" data-a="premX">Отмена</button>'}
-function chansH(){var C=S.chs||[];return'<div class="cd">'+C.map(function(c){var st=c.sold?'Продан':c.sell?'В продаже · '+E+' '+fn(c.sell):'Не продаётся';return'<div class="rw"><div class="ic" style="background:#f59f1c">'+ico("mega")+'</div><div class="t"><b>'+esc(c.n)+'</b><small>@'+esc(c.u)+' · '+st+'</small></div>'+(c.sold?'':c.sell?'<button class="btn sm s" data-a="chunl" data-v="'+c.id+'">Снять</button>':'<button class="btn sm" data-a="chsellm" data-v="'+c.id+'">Продать</button>')+'</div>'}).join("")+'<button class="rw" data-a="chnew"><div class="ic0">'+ico("plus")+'</div><div class="t"><b class="ac">Создать канал</b><small>'+((S.uok||S.adm)?'Покупка юзернеймов открыта':'Продайте юзернейм канала, чтобы покупать юзернеймы')+'</small></div></button></div>'}
+function chansH(){var C=(S.chs||[]).filter(function(c){return!c.del});return'<div class="cd">'+C.map(function(c){var st=c.sold?'Продан':c.sell?'В продаже · '+E+' '+fn(c.sell):'Не продаётся';return'<div class="rw"><div class="ic" style="background:#f59f1c">'+ico("mega")+'</div><div class="t"><b>'+esc(c.n)+'</b><small>@'+esc(c.u)+' · '+st+'</small></div>'+(c.sold?'':c.sell?'<button class="btn sm s" data-a="chunl" data-v="'+c.id+'">Снять</button>':'<button class="btn sm" data-a="chsellm" data-v="'+c.id+'">Продать</button>')+'</div>'}).join("")+'<button class="rw" data-a="chnew"><div class="ic0">'+ico("plus")+'</div><div class="t"><b class="ac">Создать канал</b><small>'+((S.uok||S.adm)?'Покупка юзернеймов открыта':'Продайте юзернейм канала, чтобы покупать юзернеймы')+'</small></div></button></div>'}
 function mkListU(){var U=S.mkU.map(function(x,i){return{x:x,i:i,sh:0}}),su=MK.su,q=nq(MK.q);
  mkuGet().forEach(function(z,i){if(z.s!==S.login)U.push({x:{u:z.u,p:z.p,o:z.n},i:i,sh:1})});
  if(q)U=U.filter(function(o){return o.x.u.toLowerCase().indexOf(q)>=0});
@@ -2559,7 +2576,7 @@ var CMI={rp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 function chDay(ts){var d=new Date(ts),n=new Date(),y=new Date(Date.now()-864e5);if(d.toDateString()===n.toDateString())return"Сегодня";if(d.toDateString()===y.toDateString())return"Вчера";return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:d.getFullYear()===n.getFullYear()?undefined:"numeric"})}
 function chPeerName(){return cur>0?chats[cur].n:"Sayer"}
 function pname(l){if(l===S.login)return fname();var p=pubRead(l);return p?pnm(p):l}
-function grpChat(d){return{n:d.n,un:"",lg:"",gid:d.gid,mem:d.mem,left:d.left,ic:"",ph:d.ph||"",ds:d.ds||"",adm:d.adm,ro:d.ro,bl:d.bl,quit:d.quit,acc:"active",u:d.u||0,m:d.m}}
+function grpChat(d){return{n:d.n,un:d.ch?(d.un||""):"",ch:d.ch||0,lg:"",gid:d.gid,mem:d.mem,left:d.left,ic:"",ph:d.ph||"",ds:d.ds||"",adm:d.adm,ro:d.ro,bl:d.bl,quit:d.quit,acc:"active",u:d.u||0,m:d.m}}
 function grpCP(){return{names:[""],ph:"",nft:null,bio:"",bd:"",prem:false,reg:0,bk:[],id:"",cr:"2026-01-01",gifts:[]}}
 function grpFind(gid){for(var i=1;i<chats.length;i++)if(chats[i].gid===gid)return i;return-1}
 function grpAdd(gid,name,mem){var d={g:1,gid:gid,n:name,mem:mem,m:[],u:0};S.dc.push(d);chats.push(grpChat(d));CP.push(grpCP());return chats.length-1}
@@ -2592,6 +2609,7 @@ document.addEventListener("contextmenu",function(e){var r=e.target.closest&&e.ta
 function drawMsgs(nw,keep){var c=chats[cur],b=$("msgs"),y=b.scrollTop,pd="";b.innerHTML="";
  if(!c.m.length){var em=document.createElement("div");em.className="emp";em.innerHTML="<b>Сообщений пока нет</b>Напишите первым.";b.appendChild(em)}
  c.m.forEach(function(z,i){if(z[3]){var dk=new Date(z[3]).toDateString();if(dk!==pd){pd=dk;var ds=document.createElement("div");ds.className="dsep";ds.textContent=chDay(z[3]);b.appendChild(ds)}}
+  if(z[4]==="o"){var oe=offerMsgEl(z,i);if(CMS&&CMS.s[i])oe.classList.add("sel");b.appendChild(oe);return}
   if(z[4]==="g"){var ge=giftMsgEl(z,i);if(CMS&&CMS.s[i])ge.classList.add("sel");b.appendChild(ge);return}
   var x6=z[6]||{},d=document.createElement("div");d.className="m "+z[0]+(nw&&i===c.m.length-1?" new":"")+(z[2]?" hr":"")+(CMS&&CMS.s[i]?" sel":"")+(x6.pn?" pnd":"");d.dataset.i=i;
   if(x6.by){var gb=document.createElement("b");gb.className="gby";gb.textContent=pname(x6.by);d.appendChild(gb)}
@@ -2616,10 +2634,10 @@ function chBar(){var b=$("crb");if(!b){b=document.createElement("div");b.id="crb
  if(CMS){var n=Object.keys(CMS.s).length;s.innerHTML='<button class="mb" data-a="msx">Отмена</button><b>'+(n?"Выбрано: "+n:"Выберите сообщения")+'</b><span><button class="mb" data-a="msc"'+(n?'':' disabled')+'>Копировать</button><button class="mb red" data-a="msd"'+(n?'':' disabled')+'>Удалить</button></span>';s.classList.add("on");$("chat").classList.add("msm")}
  else{s.classList.remove("on");$("chat").classList.remove("msm")}}
 function chCopy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);toast("Скопировано");return}}catch(e){}var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();toast("Скопировано")}
-function chTxt(z){return z[4]==="i"?"Фото":z[4]==="g"?"Подарок":String(z[1])}
+function chTxt(z){return z[4]==="i"?"Фото":z[4]==="g"?"Подарок":z[4]==="o"?"Оффер на NFT":String(z[1])}
 function cmClose(f){var o=$("cmx");if(!o)return;o.classList.remove("on");setTimeout(function(){if(o.parentNode)o.remove();if(f)f()},200)}
 function cmOpen(i){var c=chats[cur],z=c&&c.m[i];if(!z||CMS)return;var el=chMsgEl(i);if(!el)return;var old=$("cmx");if(old)old.remove();
- var r=el.getBoundingClientRect(),mine=z[0]==="me",txt=z[4]!=="g"&&z[4]!=="i",pn=z[6]&&z[6].pn,o=document.createElement("div");o.id="cmx";
+ var r=el.getBoundingClientRect(),mine=z[0]==="me",txt=z[4]!=="g"&&z[4]!=="o"&&z[4]!=="i",pn=z[6]&&z[6].pn,o=document.createElement("div");o.id="cmx";
  var mr=(z[6]&&z[6].rx)||{},rb='<div class="cm-bar">'+rxBtns(i,RXS.slice(0,7),mr)+'<button class="mo" data-a="cmmore" data-v="'+i+'">⌄</button></div>';
  var its=[["rp","Ответить",1],["fw","Переслать",z[4]!=="g"],["sel","Выбрать",1],["cp","Копировать",txt],["st","Выделить текст",txt],["pn",pn?"Открепить":"Закрепить",z[4]!=="g"],["ed","Изменить",mine&&txt&&cur>0],["del","Удалить",1]];
  var mn='<div class="cm-menu">'+its.filter(function(q){return q[2]}).map(function(q){return'<button class="'+(q[0]==="del"?"red":"")+'" data-a="cma" data-v="'+q[0]+'|'+i+'">'+CMI[q[0]]+'<span>'+q[1]+'</span></button>'}).join("")+'</div>';
@@ -2643,7 +2661,7 @@ function chFwd(idx){var ls=chats.map(function(c,i){return i}).filter(function(i)
  openSheet('<div class="ads"><h3 style="margin:2px 0 8px;text-align:left">Переслать</h3><div class="cd" style="margin:0">'+ls.map(function(i){return'<button class="row" data-a="fwto" data-v="'+idx.join(",")+'|'+i+'">'+cav(i)+'<div class="t"><b>'+esc(chats[i].n)+'</b><small>@'+esc(chats[i].un)+'</small></div></button>'}).join("")+'</div></div>')}
 function chFwdTo(x){var p=x.split("|"),idx=p[0].split(",").map(Number),to=+p[1],src=chats[cur],dst=chats[to];if(!dst||!(dst.lg||dst.gid))return;
  if(S.blk&&S.blk.indexOf(dst.lg)>=0){$("sheet").classList.remove("open");return toast("Вы заблокировали этого пользователя")}
- idx.sort(function(a,b){return a-b}).forEach(function(i,k){var z=src.m[i];if(!z||z[4]==="g")return;var ts=Date.now()+k,fw=z[0]==="me"?fname():z[6]&&z[6].by?pname(z[6].by):src.n;
+ idx.sort(function(a,b){return a-b}).forEach(function(i,k){var z=src.m[i];if(!z||z[4]==="g"||z[4]==="o")return;var ts=Date.now()+k,fw=z[0]==="me"?fname():z[6]&&z[6].by?pname(z[6].by):src.n;
   if(z[4]==="i"&&typeof z[5]==="string"){dst.m.push(["me","",0,ts,"i",z[5],{fw:fw}]);deliver(dst,{t:"img",data:z[5],ts:ts,fw:fw})}
   else{dst.m.push(["me",z[1],0,ts,0,undefined,{fw:fw}]);deliver(dst,{t:"msg",text:z[1],ts:ts,fw:fw})}});
  $("sheet").classList.remove("open");if(CMS)CMS=null;drawMsgs(0,1);refreshChats();sv();toast("Переслано: "+dst.n)}
@@ -2882,6 +2900,10 @@ window.FB={
  feedSend(text){if(!ok())return Promise.reject(new Error("auth"));return addDoc(collection(db,"feed"),{from:me(),ts:Date.now(),text})},
  feedDel(id){return deleteDoc(doc(db,"feed",id))},
  list(id,d){if(!ok())return Promise.reject(new Error("auth"));return setDoc(doc(db,"market",id),d)},
+ async claimU(u){if(!ok())throw new Error("auth");if(!/^[a-z0-9_]{1,32}$/.test(u))throw new Error("bad");const r=doc(db,"usernames",u),s=await getDoc(r);if(s.exists()){if(s.data().login===me())return true;throw new Error("taken")}try{await setDoc(r,{uid:auth.currentUser.uid,login:me()})}catch(e){throw new Error(e&&e.code==="permission-denied"?"taken":"net")}return true},
+ ulist(u,d){if(!ok())return Promise.reject(new Error("auth"));return setDoc(doc(db,"umarket",u),d)},
+ uunlist(u){return runTransaction(db,async t=>{const r=doc(db,"umarket",u);if(!(await t.get(r)).exists())throw new Error("gone");t.delete(r)})},
+ ubuy(u,seller,p,env){if(!ok())return Promise.reject(new Error("auth"));return runTransaction(db,async t=>{const r=doc(db,"umarket",u),d=await t.get(r);if(!d.exists()||d.data().p!==p||d.data().seller!==seller)throw new Error("gone");t.delete(r);t.set(doc(db,"usernames",u),{uid:auth.currentUser.uid,login:me()});t.set(doc(collection(db,"inbox",seller,"items")),{from:me(),ts:Date.now(),env:JSON.stringify(env)})})},
  unlist(id){return runTransaction(db,async t=>{const r=doc(db,"market",id);if(!(await t.get(r)).exists())throw new Error("gone");t.delete(r)})},
  buy(id,seller,p,env){if(!ok())return Promise.reject(new Error("auth"));return runTransaction(db,async t=>{const r=doc(db,"market",id),d=await t.get(r);if(!d.exists()||d.data().p!==p)throw new Error("gone");t.delete(r);t.set(doc(collection(db,"inbox",seller,"items")),{from:me(),ts:Date.now(),env:JSON.stringify(env)})})},
  claimId(){const l=me();if(!l)return Promise.resolve();const mine=doc(db,"ids",l),all=doc(db,"meta","users");
@@ -2893,6 +2915,7 @@ window.FB={
   unsubs.forEach(f=>f());unsubs=[];started=l;
   unsubs.push(onSnapshot(collection(db,"pub"),s=>{s.docChanges().forEach(c=>{const id=c.doc.id,d=c.doc.data();if(id===l)return;let pj="";if(d.j){try{const o=okPubData(clean(JSON.parse(d.j)));if(o)o.lg=id;if(o)pj=JSON.stringify(o)}catch(_){}}if(pj)put("sy_pub_"+id,pj);if(d.hb)put("sy_hb_"+id,String(d.hb))});try{refreshPeers()}catch(e){}}));
   unsubs.push(onSnapshot(collection(db,"market"),s=>{const a=[];s.forEach(c=>{const d=c.data();try{const x=clean({id:c.id,s:d.seller,o:d.name,p:d.p,g:JSON.parse(d.j)});if(Number.isInteger(x.p)&&x.p>=200&&x.p<=1e6&&okGift(x.g))a.push(x)}catch(_){}});put("sy_mkt",JSON.stringify(a));try{softRender()}catch(e){}},console.warn));
+  unsubs.push(onSnapshot(collection(db,"umarket"),s=>{const a=[];s.forEach(c=>{const d=c.data();if(Number.isInteger(d.p)&&d.p>=100&&d.p<=1e6&&typeof d.seller==="string")a.push({id:clean(c.id),u:clean(c.id),p:d.p,s:clean(d.seller),n:clean(String(d.name||"").slice(0,40)),ts:Number.isFinite(d.ts)?d.ts:0})});put("sy_mku",JSON.stringify(a));try{softRender()}catch(e){}},console.warn));
   FB.claimId().catch(e=>console.warn(e));
   unsubs.push(onSnapshot(collection(db,"ids"),s=>{const m={};s.forEach(c=>{const n=c.data().n;if(Number.isInteger(n)&&n>0)m[clean(c.id)]=n});put("sy_ids",JSON.stringify(m));try{idsChanged()}catch(e){}},console.warn));
   unsubs.push(onSnapshot(collection(db,"badges"),s=>{const m={};s.forEach(c=>{const a=c.data().list;if(Array.isArray(a))m[c.id]=clean(a)});put("sy_badges",JSON.stringify(m));try{softRender()}catch(e){}},console.warn));
@@ -2900,7 +2923,9 @@ window.FB={
    inQ=inQ.then(async()=>{let any=0;for(const dc of add){if(seenIn.has(dc.id))continue;seenIn.add(dc.id);const d=dc.data();let e=null;try{e=cleanEnv(JSON.parse(d.env))}catch(_){}
     /* «купил подарок» принимаем, только если лота правда больше нет */
     if(e&&e.t==="gsale"){try{if(d.from===l||typeof e.lid!=="string"||!/^[a-z0-9_.-]+$/.test(e.lid)||(await getDoc(doc(db,"market",e.lid))).exists())e=null}catch(_){seenIn.delete(dc.id);continue}}
-    if(e&&e.t&&!e.gid&&["msg","img","gift","del","edit","rx"].includes(e.t)&&typeof d.from==="string"&&!lsGet("sy_pub_"+d.from)){try{const pd=await getDoc(doc(db,"pub",d.from));if(pd.exists()&&pd.data().j){const o=okPubData(clean(JSON.parse(pd.data().j)));if(o){o.lg=d.from;put("sy_pub_"+d.from,JSON.stringify(o))}}}catch(_){}if(!lsGet("sy_pub_"+d.from)){seenIn.delete(dc.id);continue}}
+    /* «купили юзернейм» принимаем, только если лота нет, а юзернейм теперь записан на покупателя */
+    if(e&&e.t==="usale"){try{if(d.from===l||typeof e.u!=="string"||!/^[a-z0-9_]{1,32}$/.test(e.u))e=null;else{const[m,n]=await Promise.all([getDoc(doc(db,"umarket",e.u)),getDoc(doc(db,"usernames",e.u))]);if(m.exists()||!n.exists()||n.data().login!==d.from)e=null}}catch(_){seenIn.delete(dc.id);continue}}
+    if(e&&e.t&&!e.gid&&["msg","img","gift","del","edit","rx","ofr"].includes(e.t)&&typeof d.from==="string"&&!lsGet("sy_pub_"+d.from)){try{const pd=await getDoc(doc(db,"pub",d.from));if(pd.exists()&&pd.data().j){const o=okPubData(clean(JSON.parse(pd.data().j)));if(o){o.lg=d.from;put("sy_pub_"+d.from,JSON.stringify(o))}}}catch(_){}if(!lsGet("sy_pub_"+d.from)){seenIn.delete(dc.id);continue}}
     if(me()!==l)return;
     if(e&&e.t){e.from=d.from;let a=[];try{a=JSON.parse(lsGet("sy_in_"+l)||"[]")}catch(_){}a.push(e);put("sy_in_"+l,JSON.stringify(a.slice(-500)));any=1}
     deleteDoc(dc.ref).catch(()=>{})}if(any)try{drain()}catch(e){}}).catch(console.warn)};
@@ -3269,6 +3294,152 @@ var oUH=window.admUserH;window.admUserH=function(){var t=document.createElement(
  var pad=r.querySelector(".pad");pad.insertAdjacentHTML("afterbegin",'<button class="btn" data-ad="open" style="margin-bottom:12px">Каталог NFT-подарков</button><button class="btn s" data-ad="check" style="margin-bottom:12px">Проверить доступ админа</button>');
  var d=document.createElement("div");d.appendChild(r);return d.innerHTML};
 })();
+</script>
+<script id="x14js">
+/* ===== v14: каналы, Маркет юзернеймов (комиссия 10% / 75%), офферы на NFT в чате ===== */
+var CHBUSY=0,CHNPH="",OFD=null,OFX=3*864e5,OFPCT=7;
+
+/* ---------- каналы ---------- */
+function chCount(){return(S.chs||[]).filter(function(c){return!c.del}).length}
+function chByU(u){return(S.chs||[]).filter(function(c){return c.u===u&&!c.del})[0]}
+function chOpenNew(){CHNPH="";openSheet(chNewSheet())}
+function chatsMenu(){return'<div class="cd" style="margin:0">'+mrw("mega","Создать канал","chnew")+mrw("user","Создать группу","gnew")+mrw("plus","Найти и добавить контакт","findc")+'</div><button class="btn s" data-a="premX">Закрыть</button>'}
+function chNewSheet(){return'<h3>Новый канал</h3><div class="chav"><button class="chph" id="chpv" data-a="chpick" aria-label="Выбрать аватарку">'+ico("cam")+'</button><input type="file" id="chf" accept="image/*" hidden></div>'
+ +'<div class="cd"><input id="chu" maxlength="32" placeholder="Юзернейм (латиница, от 5 символов)" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Юзернейм канала"><div id="chus" class="chus"></div><input id="chn" maxlength="40" placeholder="Название канала" autocomplete="off" aria-label="Название канала"></div>'
+ +'<p class="nt">Юзернейм канала можно выставить на Маркет за 100–1 000 000 '+EN+'. Комиссия: 10% при продаже другому человеку, 75% при покупке у себя.</p><button class="btn" data-a="chmk">Создать канал</button><button class="btn s" data-a="premX">Отмена</button>'}
+function chSellSheet(c){return'<h3>Продать @'+esc(c.u)+'</h3><p>Юзернейм канала «'+esc(c.n)+'» появится на Маркете во вкладке «Юзернеймы». Цена: от 100 до 1 000 000 '+EN+'.</p><div class="line"><input id="chp" type="number" min="100" max="1000000" step="1" value="'+Math.max(100,uprice(c.u))+'" aria-label="Цена"></div><div id="chnet" class="ofnet"></div><p class="nt">Комиссия 10%, если юзернейм купит другой человек. Если выкупить его у себя, комиссия 75%.</p><button class="btn" data-a="chsell" data-v="'+c.id+'">Выставить на Маркет</button><button class="btn s" data-a="premX">Отмена</button>'}
+function chNetUpd(){var el=$("chnet"),i=$("chp");if(!el||!i)return;var p=Math.floor(+i.value);if(!(p>=100&&p<=1e6)){el.textContent="Цена: от 100 до 1 000 000";return}var got=Math.floor(p*.9);el.innerHTML='Вы получите: <b>'+E+' '+fn(got)+'</b> <small>(комиссия 10%: '+fn(p-got)+')</small>'}
+function chMigrate(){(S.chs||[]).forEach(function(c){if(c.del)return;if(S.dc.some(function(d){return d.ch===c.id}))return;var ts=c.ts||Date.now(),gid="g"+ts.toString(36)+Math.random().toString(36).slice(2,10);S.dc.push({g:1,ch:c.id,gid:gid,n:c.n,un:c.sold?"":c.u,ph:c.ph||"",mem:[S.login],m:[["ot","Канал создан",0,ts]],u:0})})}
+function chMake(){
+ if(S.acc!=="active")return toast("Аккаунт ограничен");
+ var n=($("chn").value||"").trim(),u=($("chu").value||"").trim().toLowerCase(),er=vu(u);
+ if(chCount()>=5)return toast("Максимум 5 каналов");
+ if(er)return toast(er);if(!n)return toast("Введите название канала");if(utaken(u))return toast("@"+u+" занят");
+ if(CHBUSY)return;CHBUSY=1;var login=S.login;
+ FB.claimU(u).then(function(){
+  CHBUSY=0;if(S.login!==login)return;
+  var id=uid("h"),ts=Date.now(),ph=CHNPH,ch={id:id,n:n.slice(0,40),u:u,ph:ph,ts:ts,sell:0,sold:0};
+  S.chs=S.chs||[];S.chs.push(ch);
+  var gid="g"+ts.toString(36)+Math.random().toString(36).slice(2,10),d={g:1,ch:id,gid:gid,n:ch.n,un:u,ph:ph,mem:[S.login],m:[["ot","Канал создан",0,ts]],u:0};
+  S.dc.push(d);chats.push(grpChat(d));CP.push(grpCP());
+  $("sheet").classList.remove("open");CHNPH="";tab="chats";H=[];render();save();openChat(chats.length-1);toast("Канал создан")
+ }).catch(function(e){CHBUSY=0;toast(e&&e.message==="taken"?"@"+u+" занят":"Не удалось занять юзернейм, проверьте сеть")})}
+function chInfo(i){var c=chats[i],h=c&&chById(c.ch);if(!h)return;
+ var st=h.del?"Удалён":h.sold?"Юзернейм продан":h.sell?"В продаже · "+E+" "+fn(h.sell):"Не продаётся",b="";
+ if(!h.del&&!h.sold){if(h.sell)b+='<button class="btn" data-a="mkself" data-v="'+esc(h.u)+'">Купить у себя · комиссия 75%</button><button class="btn s" data-a="chunl" data-v="'+h.id+'">Снять с продажи</button>';else b+='<button class="btn" data-a="chsellm" data-v="'+h.id+'">Продать юзернейм</button>'}
+ if(!h.del)b+='<button class="btn s" data-a="chdel" data-v="'+h.id+'" style="color:#ff6b6b">Удалить канал</button>';
+ openSheet('<div class="ads chi"><div class="chiav">'+cav(i)+'</div><h3 style="margin:8px 0 2px">'+esc(h.n)+'</h3><p class="nt">'+(h.sold||h.del?"без юзернейма":"@"+esc(h.u))+" · "+st+'</p>'+b+'<button class="btn s" data-a="premX">Закрыть</button></div>')}
+function chanMenu(i){var c=chats[i],h=chById(c.ch)||{};return'<div class="cd" style="margin:0">'+mrw("mega","О канале и юзернейм","ctp")+mrw((S.mut&&S.mut[i])?"bellx":"bell",(S.mut&&S.mut[i])?"Включить звук":"Выключить звук","mute",i)+mrw("trash","Очистить историю","chclr",i,1)+'</div><button class="btn s" data-a="premX">Закрыть</button>'}
+function chSell(id){var c=chById(id);if(!c||c.sold||c.sell||c.del||CHBUSY)return;if(S.acc!=="active")return toast("Аккаунт ограничен");
+ var pp=Math.floor(+($("chp")||{}).value);if(!(pp>=100&&pp<=1e6))return toast("Цена: от 100 до 1 000 000 EM$RL");
+ CHBUSY=1;var login=S.login;
+ FB.claimU(c.u).then(function(){return FB.ulist(c.u,{seller:login,name:c.n.slice(0,40),p:pp,ts:Date.now()})}).then(function(){CHBUSY=0;if(S.login!==login)return;c.sell=pp;$("sheet").classList.remove("open");toast("Юзернейм выставлен на Маркет");save();render()}).catch(function(e){CHBUSY=0;toast(e&&e.message==="taken"?"Этот юзернейм уже занят":"Не удалось выставить на Маркет, проверьте сеть")})}
+function chUnl(id){var c=chById(id);if(!c||!(c.sell>0)||CHBUSY)return;CHBUSY=1;var login=S.login;
+ FB.uunlist(c.u).then(function(){CHBUSY=0;if(S.login!==login)return;c.sell=0;$("sheet").classList.remove("open");save();render();toast("Снято с продажи")}).catch(function(e){CHBUSY=0;toast(e&&e.message==="gone"?"Юзернейм уже купили, деньги скоро придут":"Нет сети, попробуйте ещё раз")})}
+function chDel(id){var c=chById(id);if(!c||c.del||CHBUSY)return;if(c.sell>0)return toast("Сначала снимите юзернейм с продажи");
+ var fin=function(){c.del=1;var i=chats.findIndex(function(q){return q.ch===id});if(i>0){chats[i].left=1;S.dc[i-1].left=1;if(cur===i)$("chat").classList.remove("open")}$("sheet").classList.remove("open");save();render();toast("Канал удалён")};
+ if(c.sold)return fin();CHBUSY=1;FB.freeName(c.u).catch(function(){}).then(function(){CHBUSY=0;fin()})}
+
+/* ---------- Маркет юзернеймов ---------- */
+function mkuGet(){try{var a=JSON.parse(lsGet("sy_mku")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function mkListU(){var U=(S.mkU||[]).map(function(x,i){return{x:x,i:i,sh:0}}),su=MK.su,q=nq(MK.q);
+ mkuGet().forEach(function(z){U.push({x:{u:z.u,p:z.p,o:z.n,s:z.s},i:z.u,sh:z.s===S.login?2:1})});
+ if(q)U=U.filter(function(o){return o.x.u.toLowerCase().indexOf(q)>=0});
+ if(MK.fl)U=U.filter(function(o){return MK.fl==="8"?o.x.u.length>=8:o.x.u.length===+MK.fl});
+ U=mkPrice(U,function(o){return o.x.p});
+ U.sort(function(a,b){if(su==="p1")return a.x.p-b.x.p;if(su==="p2")return b.x.p-a.x.p;if(su==="l1")return a.x.u.length-b.x.u.length;if(su==="l2")return b.x.u.length-a.x.u.length;return a.x.u.localeCompare(b.x.u)});return U}
+function mkuRow(o){var own=o.sh===2,sub=o.sh?"Канал «"+esc(o.x.o||"")+"» · "+(own?"ваш лот, "+E+" "+fn(o.x.p):"продаёт "+esc(pname(o.x.s))):"Продаёт "+esc(o.x.o||"");
+ return'<div class="rw"><div class="t"><b>@'+esc(o.x.u)+'</b><small>'+sub+'</small></div>'+(own?'<button class="btn sm s" data-a="mkself" data-v="'+esc(o.x.u)+'">Себе · −75%</button>':'<button class="btn sm" data-a="'+(o.sh?"mkbus":"mkbu")+'" data-v="'+(o.sh?esc(o.x.u):o.i)+'">'+E+' '+fn(o.x.p)+'</button>')+'</div>'}
+function mkuBuy(u){var z=mkuGet().filter(function(x){return x.u===u})[0];if(!z||MKBUSY||CHBUSY)return;if(z.s===S.login)return;
+ if(S.acc&&S.acc!=="active")return toast("Аккаунт ограничен");if(S.names.length>=20)return toast("Максимум 20 юзернеймов");if(S.names.indexOf(u)>=0)return;if(S.coins<z.p)return toast("Не хватает EM$RL");
+ var login=S.login;MKBUSY=1;
+ FB.ubuy(u,z.s,z.p,{t:"usale",u:u,p:z.p,b:fname(),ts:Date.now()}).then(function(){MKBUSY=0;if(S.login!==login)return;S.coins=cn()-z.p;S.names.push(u);(S.nb=S.nb||{})[u]={p:z.p,dt:Date.now(),f:pname(z.s)};toast("Куплен @"+u);save();render()}).catch(function(e){MKBUSY=0;toast(e&&e.message==="gone"?"Юзернейм уже купили или сняли с продажи":"Не удалось купить, проверьте сеть")})}
+function mkSelfSheet(u){var c=chByU(u);if(!c||!(c.sell>0))return;var p=c.sell,fee=Math.floor(p*.75),back=p-fee;
+ openSheet('<h3>Купить @'+esc(u)+' у себя</h3><p>Цена лота: '+E+' '+fn(p)+'<br>Комиссия 75%: −'+E+' '+fn(fee)+'<br>Вернётся вам: '+E+' '+fn(back)+'</p><p><b>Итого спишется: '+E+' '+fn(fee)+'</b></p><button class="btn" data-a="mkselfok" data-v="'+esc(u)+'">Подтвердить</button><button class="btn s" data-a="premX">Отмена</button>')}
+function mkSelfOk(u){var c=chByU(u);if(!c||!(c.sell>0)||CHBUSY)return;if(S.acc!=="active")return toast("Аккаунт ограничен");var fee=Math.floor(c.sell*.75);if(S.coins<fee)return toast("Не хватает EM$RL");
+ CHBUSY=1;var login=S.login;
+ FB.uunlist(u).then(function(){CHBUSY=0;if(S.login!==login)return;S.coins=cn()-fee;c.sell=0;$("sheet").classList.remove("open");save();render();toast("@"+u+" снят с Маркета. Комиссия 75%: "+fn(fee)+" EM$RL")}).catch(function(e){CHBUSY=0;toast(e&&e.message==="gone"?"Юзернейм уже купили, деньги скоро придут":"Нет сети, попробуйте ещё раз")})}
+/* продавцу пришло «купили юзернейм»: подлинность проверена в правилах и в приёме входящих */
+function onUsale(e){var c=chByU(e.u);if(!c||c.sold||!(+c.sell>0))return;var pr=+c.sell,got=Math.floor(pr*.9),fee=pr-got;
+ c.sold=1;c.sell=0;S.coins=cn()+got;S.uok=1;var k=chats.findIndex(function(q){return q.ch===c.id});if(k>0){chats[k].un="";S.dc[k-1].un=""}
+ toast("@"+c.u+" купил "+(e.b||"пользователь")+" за "+fn(pr)+" EM$RL. Вы получили "+fn(got)+" (комиссия 10%: "+fn(fee)+")");save();render()}
+
+/* ---------- офферы на NFT-подарки в чате ---------- */
+function ofNet(p){return Math.round((p-mkFee(p))*100)/100}
+function ofPeerNft(i){var c=chats[i],p=c&&c.lg?pubRead(c.lg):null;return p&&Array.isArray(p.gifts)?p.gifts.filter(function(x){return x&&x.t==="nft"&&x.g&&okGift(x.g)}).map(function(x){return x.g}):[]}
+function ofPick(i){var c=chats[i];if(!c||!c.lg)return;if(S.acc!=="active")return toast("Аккаунт ограничен");if(S.blk&&S.blk.indexOf(c.lg)>=0)return toast("Вы заблокировали этого пользователя");
+ var L=ofPeerNft(i);OFD={i:i,lg:c.lg};
+ openSheet('<h3>Предложить купить NFT</h3><p>Выберите подарок, который хотите купить у '+esc(c.n)+'. Собеседник сможет принять оффер или отказать.</p>'
+  +(L.length?'<div class="cd" style="margin:0">'+L.map(function(g){return'<div class="rw"><div class="mt56">'+cardH(g)+'</div><div class="t"><b>'+cname(g)+' #'+fn(dn(g))+'</b><small>'+esc(mname(g))+'</small><small style="white-space:nowrap">Ценность ~'+E+' '+fn(v(g))+'</small></div><button class="btn sm" data-a="ofsel" data-v="'+g.n+'">Выбрать</button></div>'}).join("")+'</div>':'<p class="emp">У собеседника нет NFT-подарков, видимых в профиле.</p>')
+  +'<button class="btn s" data-a="premX">Отмена</button>')}
+function ofSel(n){if(!OFD)return;var g=ofPeerNft(OFD.i).filter(function(z){return z.n==n})[0];if(!g)return;OFD.g=g;var dv=Math.max(100,Math.min(1e6,Math.round(v(g))));
+ openSheet('<h3>Оффер на NFT</h3><div class="ofpv"><div class="mt56">'+cardH(g)+'</div><b>'+cname(g)+' #'+fn(dn(g))+'</b></div><div class="line"><input id="ofp" type="number" min="100" max="1000000" step="1" value="'+dv+'" aria-label="Цена"></div><div id="ofnet" class="ofnet"></div><p class="nt">У вас: '+E+' '+fn(cn())+'. Сумма резервируется до ответа и вернётся при отказе или через 3 дня.</p><button class="btn" data-a="ofsend">Отправить оффер</button><button class="btn s" data-a="premX">Отмена</button>');ofNetUpd()}
+function ofNetUpd(){var el=$("ofnet"),i=$("ofp");if(!el||!i)return;var p=Math.floor(+i.value);if(!(p>=100&&p<=1e6)){el.textContent="Цена: от 100 до 1 000 000";return}el.innerHTML='Продавец получит: <b>'+E+' '+fn(ofNet(p))+'</b> <small>(комиссия '+OFPCT+'%)</small>'}
+function ofSend(){if(!OFD||!OFD.g)return;var c=chats[OFD.i];if(!c||!c.lg||c.lg!==OFD.lg)return;if(S.acc!=="active")return toast("Аккаунт ограничен");
+ var p=Math.floor(+($("ofp")||{}).value);if(!(p>=100&&p<=1e6))return toast("Цена: от 100 до 1 000 000 EM$RL");if(S.coins<p)return toast("Не хватает EM$RL");
+ var g=JSON.parse(JSON.stringify(OFD.g)),oid=uid("o").replace(/[^a-z0-9]/g,""),ts=Date.now();
+ if(!deliver(c,{t:"ofr",oid:oid,g:g,p:p,ts:ts}))return toast("Не удалось отправить");
+ S.coins=cn()-p;(S.ofp=S.ofp||{})[oid]={p:p,g:g,lg:c.lg,ts:ts};c.m.push(["me","",0,ts,"o",{id:oid,g:g,p:p,st:"p"}]);
+ OFD=null;$("sheet").classList.remove("open");if(chats[cur]===c&&$("chat").classList.contains("open"))drawMsgs(1);refreshChats();save();toast("Оффер отправлен")}
+function offerMsgEl(z,i){var p=z[5]||{},g=p.g,me=z[0]==="me",w=document.createElement("div");w.className="gm ofm "+z[0];w.dataset.i=i;
+ if(!g){w.textContent="Оффер";return w}
+ var net=ofNet(p.p),peer=(chats[cur]||{}).n||"",st=p.st,
+ act=st==="p"?(me?'<div class="ofs">Ждём ответа · '+E+' '+fn(p.p)+' зарезервированы</div>':'<div class="ofb"><button class="btn sm" data-a="ofyes" data-v="'+i+'">Принять</button><button class="btn sm s" data-a="ofno" data-v="'+i+'">Отказать</button></div>')
+  :'<div class="ofs '+(st==="a"?"ok":"no")+'">'+(st==="a"?"Оффер принят":st==="d"?"Оффер отклонён":"Срок оффера истёк")+'</div>';
+ w.innerHTML='<div class="gmp">'+(me?"Вы предложили купить NFT у "+esc(peer):esc(peer)+" предлагает купить ваш NFT")+'</div><div class="gmc"><div class="gmt">'+cardH(g)+'</div><div class="gmf"><b>'+cname(g)+' #'+fn(dn(g))+'</b></div>'
+  +'<div class="ofr"><span>Цена</span><b>'+E+' '+fn(p.p)+'</b></div><div class="ofr"><span>'+(me?"Продавец получит":"Вы получите")+'</span><b>'+E+' '+fn(net)+'</b></div><div class="ofr sm"><span>Комиссия '+OFPCT+'%</span><b>−'+fn(Math.round((p.p-net)*100)/100)+'</b></div>'+act+'</div>';return w}
+function ofAnswer(i,yes){var c=chats[cur],z=c&&c.m[i];if(!z||z[4]!=="o"||z[0]!=="ot")return;var p=z[5];if(!p||p.st!=="p"||!c.lg)return;if(S.acc!=="active")return toast("Аккаунт ограничен");
+ if(Date.now()-z[3]>OFX){p.st="x";drawMsgs(0,1);save();return toast("Срок оффера истёк")}
+ if(yes){var g=G(p.g.n);if(!g)return toast("Этого подарка у вас уже нет");
+  if(!deliver(c,{t:"ofrr",oid:p.id,r:"a",g:JSON.parse(JSON.stringify(g)),ts:Date.now()}))return toast("Не удалось ответить");
+  S.gifts=S.gifts.filter(function(q){return q.n!==g.n});if(S.eq==g.n){S.eq=null;S.tip=null}syncPg();var got=ofNet(p.p);S.coins=cn()+got;p.st="a";toast("Оффер принят. Вы получили "+fn(got)+" EM$RL")}
+ else{if(!deliver(c,{t:"ofrr",oid:p.id,r:"d",ts:Date.now()}))return toast("Не удалось ответить");p.st="d";toast("Оффер отклонён")}
+ drawMsgs(0,1);refreshChats();save();render()}
+/* входящие: ofr — новый оффер, ofrr — ответ на мой оффер */
+function ofIn(e){
+ if(e.t==="ofr"){var oid=String(e.oid||"");if(!/^[a-z0-9]{3,40}$/.test(oid)||!okGift(e.g)||!Number.isInteger(e.p)||e.p<100||e.p>1e6)return null;
+  if(S.pv&&S.pv.wr&&!chats.some(function(q){return q.lg===e.from}))return null;
+  var i=ensureChat(e.from);if(i<0)return null;var c=chats[i];
+  if(c.m.some(function(z){return z[4]==="o"&&z[5]&&z[5].id===oid}))return null;
+  var z=["ot","",0,e.ts||Date.now(),"o",{id:oid,g:e.g,p:e.p,st:"p"}];
+  if(S.acc!=="active"||!G(e.g.n)){z[5].st="d";c.m.push(z);deliver(c,{t:"ofrr",oid:oid,r:"d",ts:Date.now()});return c}
+  c.m.push(z);if(!($("chat").classList.contains("open")&&cur===i))c.u=(c.u||0)+1;return c}
+ if(e.t==="ofrr"){var L=S.ofp&&S.ofp[e.oid];if(!L||L.lg!==e.from)return null;
+  var ci=ensureChat(e.from),c2=ci>=0?chats[ci]:null,zz=null;if(c2)c2.m.forEach(function(q){if(q[4]==="o"&&q[5]&&q[5].id===e.oid)zz=q});
+  if(e.r==="a"){var g=(okGift(e.g)&&e.g.n===L.g.n)?e.g:L.g;if(L.x)S.coins=Math.max(0,cn()-L.p);if(!G(g.n))S.gifts.push(g);syncPg();delete S.ofp[e.oid];if(zz)zz[5].st="a";toast("Оффер принят: вы получили "+cname(g)+" #"+fn(dn(g)))}
+  else if(e.r==="d"){if(!L.x)S.coins=cn()+L.p;delete S.ofp[e.oid];if(zz)zz[5].st="d";toast("Оффер отклонён, EM$RL возвращены")}
+  else return null;
+  try{render()}catch(_){}return c2||true}
+ return null}
+function ofSweep(){if(!S||!S.login||!window.chats)return;var ch=0,now=Date.now();
+ Object.keys(S.ofp||{}).forEach(function(k){var L=S.ofp[k];if(!L.x&&now-L.ts>OFX){L.x=1;S.coins=cn()+L.p;ch=1;chats.forEach(function(c){c.m.forEach(function(z){if(z[4]==="o"&&z[5]&&z[5].id===k)z[5].st="x"})});toast("Оффер истёк, EM$RL возвращены")}else if(L.x&&now-L.ts>OFX+30*864e5)delete S.ofp[k]});
+ chats.forEach(function(c){c.m.forEach(function(z){if(z[4]==="o"&&z[0]==="ot"&&z[5]&&z[5].st==="p"&&now-z[3]>OFX){z[5].st="x";ch=1}})});
+ if(ch){save();if($("chat").classList.contains("open")&&chats[cur])drawMsgs(0,1);render()}}
+setInterval(ofSweep,30000);setTimeout(ofSweep,3000);
+
+/* ---------- действия ---------- */
+function OX(a,x,t){switch(a){
+ case"cdots":openSheet(chatsMenu());return true;
+ case"chpick":if($("chf"))$("chf").click();return true;
+ case"chmk":chMake();return true;
+ case"chsellm":{var c=chById(x);if(c&&!c.sold&&!c.sell&&!c.del){openSheet(chSellSheet(c));chNetUpd()}return true}
+ case"chsell":chSell(x);return true;
+ case"chunl":chUnl(x);return true;
+ case"chdel":chDel(x);return true;
+ case"mkbus":mkuBuy(x);return true;
+ case"mkself":mkSelfSheet(x);return true;
+ case"mkselfok":mkSelfOk(x);return true;
+ case"ofnew":ofPick(+x);return true;
+ case"ofsel":ofSel(x);return true;
+ case"ofsend":ofSend();return true;
+ case"ofyes":ofAnswer(+x,1);return true;
+ case"ofno":ofAnswer(+x,0);return true}
+ return false}
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.id)return;
+ if(t.id==="chu"){var u=t.value.trim().toLowerCase(),el=$("chus");if(!el)return;if(!u){el.textContent="";el.className="chus";return}var er=vu(u);if(er){el.textContent=er;el.className="chus bad"}else if(utaken(u)){el.textContent="@"+u+" занят";el.className="chus bad"}else{el.textContent="@"+u+" свободен";el.className="chus ok"}}
+ else if(t.id==="chp")chNetUpd();else if(t.id==="ofp")ofNetUpd()});
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="chf"&&t.files&&t.files[0])imgFile(t.files[0],240,240,function(d){CHNPH=d;var p=$("chpv");if(p){p.style.backgroundImage="url("+d+")";p.innerHTML=""}})});
+
 </script>
 </body>
 </html>
