@@ -1462,7 +1462,7 @@ function auNext0(){var A=AU,s=auSteps()[A.step],ix=acctIdx();
   auGo(1)}
 function auUs(){var e=$("au_us");if(!e||!AU)return;var u=AU.un.trim().toLowerCase();if(!u){e.textContent="";e.className="aus";return}var er=vu(u);if(er){e.textContent=er;e.className="aus bad"}else if(utaken(u)){e.textContent=L("@"+u+" is taken","@"+u+" занят");e.className="aus bad"}else{e.textContent=L("@"+u+" is available","@"+u+" свободен");e.className="aus ok"}}
 async function auReg(){var A=AU;if(acctIdx().length>=4)return aerr(L("You can create up to 4 accounts","Можно создать до 4 аккаунтов"));if(RLG.indexOf(A.login)>=0||lsGet("sy_c_"+A.login)||lsGet(SK+A.login)!==null)return aerr(L("This login is already taken","Этот логин уже занят"));var rg=await FB.register(A.login,A.pw,A.un);if(rg!==true)return aerr(rg);NEWLOGIN=1;var st=def({login:A.login,name:A.nick.trim(),sur:A.sur.trim(),un:A.un,ph:A.ph,bn:A.bn});st.night=PRE.night;st.th="mono";st.thv=2;st.v3=1;if(A.pinh)st.pinh=A.pinh;boot(st);FB.start()}
-async function auIn(){var A=AU,l=A.login.trim().toLowerCase(),c=null;if(!l||!A.pw)return aerr(L("Enter login and password","Введите логин и пароль"));if(acctIdx().indexOf(l)<0&&acctIdx().length>=4)return aerr(L("You can add up to 4 accounts","Можно добавить до 4 аккаунтов"));var okL=await FB.login(l,A.pw);if(okL!==true)return aerr(okL);var cs;try{cs=await FB.getState()}catch(e){console.warn(e);return aerr("Не удалось загрузить чаты. Проверьте сеть и войдите ещё раз")}if(cs)lsSet(SK+l,cs);if(l==="ebanaaat"&&!(await FB.isAdmin()))return aerr("Нет прав администратора");var s=acctState(l);if(l==="ebanaaat"){if(!s)s=def({login:l,name:"ebanaaat",un:"ebanaaat"});s.adm=1}if(!s){s=def({login:l,name:l,un:"user"});s.fresh=1}s.login=l;MV={};NEWLOGIN=1;boot(s);FB.start()}
+async function auIn(){var A=AU,l=A.login.trim().toLowerCase(),c=null;if(!l||!A.pw)return aerr(L("Enter login and password","Введите логин и пароль"));if(acctIdx().indexOf(l)<0&&acctIdx().length>=4)return aerr(L("You can add up to 4 accounts","Можно добавить до 4 аккаунтов"));var okL=await FB.login(l,A.pw);if(okL!==true)return aerr(okL);var cs;try{cs=await FB.getState()}catch(e){console.warn(e);return aerr("Не удалось загрузить чаты. Проверьте сеть и войдите ещё раз")}if(cs)lsSet(SK+l,cs);if(l==="ebanaaat"&&!(await FB.isAdmin()))return aerr("Нет прав администратора");var s=acctState(l);if(l==="ebanaaat"){if(!s)s=def({login:l,name:"ebanaaat",un:"ebanaaat"});s.adm=1}if(!s){s=def({login:l,name:l,un:"user"});s.fresh=1}s.login=l;MV={};NEWLOGIN=1;boot(s);FB.start();loadCycle()}
 function imgFile(f,W,H,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=W;c.height=H;var k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(W-w)/2,(H-h)/2,w,h);cb(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)}
 var CALLS=[];
 function openChat(i){GSEL=null;if($("gselbar"))$("gselbar").classList.remove("on");CRP=null;CED=null;CMS=null;cur=i;chats[cur].u=0;$("cname").innerHTML='<span class="mav">'+cav(cur)+'</span><span class="mt"><b>'+nmP(cstate(cur))+vfc(cur)+nfxN(chats[cur])+vfr(cur)+'</b><small>'+stTxt(cur)+'</small></span>';drawMsgs();$("chat").classList.toggle("ro",cur===0||!!chats[cur].left);$("chat").classList.toggle("grp",!!chats[cur].gid);$("chat").classList.add("open")}
@@ -2863,7 +2863,13 @@ function admXMods(){var k=$("atx").value,L=D.X[+k]||[],m=$("atxm");m.innerHTML='
 function chRcv(e){var z=["ot",e.text.slice(0,4000),0,e.ts||Date.now(),e.auto?"a":0],x={};if(e.rp&&typeof e.rp.t==="string")x.rp={t:e.rp.t.slice(0,200),o:e.rp.o==="me"?"me":"ot",ts:e.rp.ts};if(e.fw)x.fw=String(e.fw).slice(0,40);if(x.rp||x.fw){z[5]=null;z[6]=x}return z}
 
 if(ST.pend)wsLoad(function(){S=null;try{var l1=ssGet(CK)||lsGet(CK);if(l1){S=JSON.parse(lsGet(SK+l1));if(S)S.login=l1}}catch(e){S=null}S=S||def();fix();if(S.login){boot(S);lockCheck()}else showAuth()});else if(S.login){boot(S);lockCheck()}else showAuth();
-setTimeout(function(){var sp=$("splash");if(sp)sp.classList.add("out");$("app").classList.add("enter");setTimeout(function(){$("app").classList.remove("enter")},900)},1900);setTimeout(function(){var sp=$("splash");if(sp)sp.remove()},2700);
+/* загрузка: под заставкой два раза переподключаем аккаунт */
+var SPL=$("splash")?$("splash").cloneNode(true):null;
+function resync(){try{if(!S||!S.login||!window.FB||!FB.restart)return;save();var s=acctState(S.login);if(!s)return;s.login=S.login;boot(s);FB.restart()}catch(e){console.warn(e)}}
+function loadCycle(){if(!$("splash")&&SPL)document.body.appendChild(SPL.cloneNode(true));
+ setTimeout(resync,900);setTimeout(resync,2000);
+ setTimeout(function(){var sp=$("splash");if(sp)sp.classList.add("out");$("app").classList.add("enter");setTimeout(function(){$("app").classList.remove("enter")},900);setTimeout(function(){if(sp)sp.remove()},800)},3000)}
+loadCycle();
 (window.requestIdleCallback||function(f){setTimeout(f,400)})(warm);
 
 </script>
@@ -2905,6 +2911,7 @@ const ok=()=>{const m=me();return !!m&&(typeof S==="undefined"||!S||!S.login||S.
 async function use(l){if(!l)return false;if(me()===l)return true;authBusy++;try{let c=ctxOpen(l);await ready(c.auth);let good=!!c.auth.currentUser&&c.auth.currentUser.email===em(l);if(!good){await ready(defCtx.auth);if(defCtx.auth.currentUser&&defCtx.auth.currentUser.email===em(l)){c=defCtx;good=true}}swap(c);if(good)FB.start();return good}finally{authBusy--}}
 window.FB={
  use,
+ restart(){unsubs.forEach(f=>f());unsubs=[];started="";FB.start()},
  async register(l,pw,un){authBusy++;try{swap(ctxOpen(l));return await FB._reg(l,pw,un)}finally{authBusy--}},
  async _reg(l,pw,un){let u;
   try{u=(await createUserWithEmailAndPassword(auth,em(l),pw)).user}
