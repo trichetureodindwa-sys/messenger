@@ -1425,7 +1425,7 @@ function ordC(L){var r=function(f){return L.filter(f)};return r(function(x){retu
 function itC(it){return it.t==="nft"?cardH(it.g):it.t==="capy"?capH(1):plainK(it.c)}
 function icoG(g){return moH(g).replace(/^<div/,"<span").replace(/<\/div>$/,"</span>")}
 function bdIso(s){var d=new Date(s),n=new Date(),a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+" ("+a+" лет)"}
-function stTxt(i){if(chats[i]&&chats[i].ch){var h_=chById(chats[i].ch);return chats[i].left?"канал удалён":"канал"+(h_&&h_.u&&!h_.sold?" · @"+h_.u:"")}if(chats[i]&&chats[i].gid)return chats[i].left?"вы вышли":"участников: "+chats[i].mem.length;var s=cstate(i);return s==="del"?"аккаунт удалён":s==="frz"?"аккаунт заморожен":i===0?"официальный аккаунт":(chats[i]&&chats[i].lg&&!chats[i].hso&&online(chats[i].lg))?"в сети":"был(а) недавно"}
+function stTxt(i){if(chats[i]&&chats[i].ch){var h_=chById(chats[i].ch);return chats[i].left?"канал удалён":"канал"+(h_&&h_.u&&!h_.sold?" · @"+h_.u:"")}if(chats[i]&&chats[i].gid)return chats[i].left?"вы вышли":"участников: "+chats[i].mem.length;var s=cstate(i);return s==="del"?"аккаунт удалён":s==="frz"?"аккаунт заморожен":i===0?"официальный аккаунт":(chats[i]&&chats[i].lg&&typing(chats[i].lg))?"печатает...":(chats[i]&&chats[i].lg&&!chats[i].hso&&online(chats[i].lg))?"в сети":"был(а) недавно"}
 function ctH(i){var c=chats[i],p=CP[i],st=cstate(i),L=cItems(i),V=ordC(L),pn=p.eq!==undefined?(p.eq?{g:p.eq}:null):V.filter(function(x){return x.t==="nft"&&x.pin})[0]||null,b=pn?D.b[pn.g.b]:null,ic=c.ic||c.n[0],oth=p.names.slice(1).map(function(n){return"@"+n}).join(", ");
   return pLay({bn:p.bnr&&st==="active"?'background-image:url('+p.bnr+')':b?'background:linear-gradient(160deg,'+b.c+','+b.e+')':'background:linear-gradient(135deg,'+CLR(i)+',#000)',
    bnb:'<button class="cb" data-a="cmenu" data-v="'+i+'" aria-label="Меню">'+ico("dots")+'</button>',
@@ -2041,6 +2041,13 @@ function refreshPeers(){if(!S||!S.dc||chats.length!==S.dc.length+1)return;var ch
 /* presence */
 function online(lg){return Date.now()-(+lsGet("sy_hb_"+lg)||0)<100000}
 function beat(){if(S&&S.login&&!document.hidden)lsSet("sy_hb_"+S.login,String(Date.now()));sesBeat();tkTick();mkuTick()}
+/* «печатает...» */
+var TYP={},TYS={};
+function typing(lg){return(TYP[lg]||0)>Date.now()}
+function typIn(e){if(e.ts&&Math.abs(Date.now()-e.ts)>60000)return;TYP[e.from]=Date.now()+6000;updHead();setTimeout(updHead,6100)}
+document.addEventListener("input",function(ev){var el=ev.target;if(!el||!el.closest||!el.closest("#chat #send")||el.type==="file"||!el.value)return;
+ var c=chats[cur];if(!c||!c.lg||c.gid||!S||!S.login||!navigator.onLine||!window.FB||(S.pv&&S.pv.ls)||(S.blk&&S.blk.indexOf(c.lg)>=0)||cstate(cur)!=="active"||!online(c.lg))return;
+ if(Date.now()-(TYS[c.lg]||0)<4000)return;TYS[c.lg]=Date.now();deliver(c,{t:"typ",ts:Date.now()})});
 function updHead(){if(!$("chat").classList.contains("open")||!chats[cur])return;var s=document.querySelector("#cname small");if(s&&s.textContent!==stTxt(cur))s.textContent=stTxt(cur)}
 
 /* transport: each account has an inbox in localStorage (sy_in_<login>) */
@@ -2070,6 +2077,8 @@ function drain(){if(!S||!S.login||!S.dc)return;var k="sy_in_"+S.login,a;try{a=JS
   if(e.t==="gsale"){onGsale(e);return}
   if(e.t==="adm"){if(admGrant(e))return;onAdm(e);got++;return}
   if(S.blk&&S.blk.indexOf(e.from)>=0)return;
+  if(e.t==="typ"){typIn(e);return}
+  if(!e.gid&&TYP[e.from]){delete TYP[e.from];updHead()}
   if(e.t==="ofr"||e.t==="ofrr"){var oc=ofIn(e);if(oc){got++;if(e.t==="ofr"&&oc!==true)last=oc}return}
   if(e.gid){var gc=grpRcv(e);if(gc){got++;if(e.t==="msg"||e.t==="img"||e.t==="ginv")last=gc}return}
   if(S.pv&&S.pv.wr&&!chats.some(function(c){return c.lg===e.from}))return;
