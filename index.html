@@ -1050,6 +1050,15 @@ html nav .lens{left:0!important;top:5px;bottom:5px;width:var(--lw,60px)!importan
 .chi{text-align:center}.chiav{display:flex;justify-content:center}.chiav .av{width:84px;height:84px;font-size:32px}
 </style>
 <style id="pcport">
+*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}
+.sav{background-size:cover!important;background-position:center!important}
+html .gm.gmx .gmp{background:rgba(20,20,24,.5);color:#fff}
+html .gm.gmx .gmc{width:260px;max-width:84%;padding:14px 16px 16px;border:0;border-radius:22px;background:rgba(20,20,24,.55);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:none}
+html .gm.gmx .gmt{width:150px;margin:0 auto 12px}
+html .gm.gmx .gmf{font-size:15px}
+.gm.gmx .oav{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background-color:#6a6a70;background-size:cover;background-position:center;font-style:normal;font-size:11px}
+.gm.gmx .gmd{font-size:14px;line-height:1.35;margin-top:5px;word-break:break-word}
+html .gm.gmx .gmb{width:auto;margin-top:12px;padding:9px 22px;font-size:15px;background:rgba(255,255,255,.16);color:#fff}
 .sigav{display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0 6px}
 .avb{width:48px;height:48px;flex:none;padding:0;border:2px solid var(--gb);border-radius:50%;display:grid;place-items:center;font:700 20px/1 inherit;font-style:normal;color:#fff;background:linear-gradient(135deg,#6ab7ff,#8a5cf6);background-size:cover;background-position:center;cursor:pointer}
 #pcph{display:none}
@@ -1903,7 +1912,7 @@ document.addEventListener("click",function(e){
   else if(a==="att"){var af=$("attf");if(af)af.click()}
   else if(a==="imgv"){var iz=chats[cur]&&chats[cur].m[+x];if(iz&&iz[4]==="i"){var iv=$("iv");iv.innerHTML='<img src="'+iz[5]+'" alt="Фото">';iv.classList.add("open")}}
   else if(a==="ivx"){$("iv").classList.remove("open");$("iv").innerHTML=""}
-  else if(a==="gmv"){var gz=chats[cur]&&chats[cur].m[+x],gq=gz&&gz[5];if(!gq)return;if(gq.k==="nft"&&gq.g){if(G(gq.g.n))openGP("nft",String(gq.g.n));else toast("Этот NFT уже не у вас")}else if(gq.id&&IT(gq.id))openGP("pgi",gq.id);else toast("Подарок уже не в профиле")}
+  else if(a==="gmv"){var gz=chats[cur]&&chats[cur].m[+x],gq=gz&&gz[5];if(!gq)return;if(gz[0]==="me"){var L9=cItems(cur),j9=-1;L9.forEach(function(it,k){if(gq.k==="nft"?(it.t==="nft"&&it.g&&gq.g&&it.g.n==gq.g.n):(it.t===(gq.k==="capy"?"capy":"plain")&&(gq.k==="capy"||it.c===gq.c)&&(it.msg||"")===(gq.msg||"")))j9=k});if(j9<0)return toast("Подарка уже нет в профиле");openGP("cgi",cur+":"+j9);return}if(gq.k==="nft"&&gq.g){if(G(gq.g.n))openGP("nft",String(gq.g.n));else toast("Этот NFT уже не у вас")}else if(gq.id&&IT(gq.id))openGP("pgi",gq.id);else toast("Подарок уже не в профиле")}
   else if(a==="stub")toast("Скоро будет доступно");
 });
 document.addEventListener("change",function(e){if(e.target.dataset&&e.target.dataset.f==="phone"){setPhone(e.target.value,e.target);return}
@@ -2386,11 +2395,14 @@ function attachImg(f){if(!f||!/^image\//.test(f.type))return toast("Выбери
 function trimImgs(c){var n=0;for(var i=c.m.length-1;i>=0;i--)if(c.m[i][4]==="i"&&++n>=30)c.m[i]=[c.m[i][0],"Фото удалено",0,c.m[i][3]]}
 function sendImg(u){if(S.acc!=="active")return toast("Аккаунт ограничен");var c=chats[cur];if(!c)return;if(cur>0&&S.blk&&S.blk.indexOf(c.lg)>=0)return toast("Вы заблокировали этого пользователя");if(typeof u!=="string"||u.indexOf("data:image/")!==0)return;var ts=Date.now();trimImgs(c);c.m.push(["me","",0,ts,"i",u]);
  if(cur===0)supReply("фото");else if(!deliver(c,{t:"img",data:u,ts:ts}))toast("Не удалось отправить");drawMsgs(1);oink(1);refreshChats();sv()}
-function giftMsgEl(z,i){var p=z[5]||{},me=z[0]==="me",w=document.createElement("div");w.className="gm "+z[0];w.dataset.i=i;
+function giftMsgEl(z,i){var p=z[5]||{},me=z[0]==="me",c=chats[cur]||{},w=document.createElement("div");w.className="gm gmx "+z[0];w.dataset.i=i;
  var tile=p.k==="nft"&&p.g?cardH(p.g):p.k==="capy"?capH():plainK(p.c);
- w.innerHTML='<div class="gmp">'+(me?'Вы отправили подарок ':'Вам отправили подарок ')+esc(p.nm||"")+'</div><div class="gmc"><div class="gmt">'+tile+'</div>'
-  +(me?'<div class="gmf">Подарок для '+esc((chats[cur]||{}).n||"")+'</div>':'<div class="gmf">Подарок от <i class="oav">'+esc((p.f||"?")[0].toUpperCase())+'</i>'+esc(p.f||"")+'</div>')
-  +(p.msg?'<div class="gmm">'+esc(p.msg)+'</div>':'')+(me?'':'<button class="gmb" data-a="gmv" data-v="'+i+'">Посмотреть</button>')+'</div>';return w}
+ var pr=p.k==="nft"?0:p.k==="capy"?PR.capy:p.c==="sc"?PR.cat0:(PR[p.c]||0),what=pr?"подарок стоимостью "+pr+" "+E:"подарок "+esc(p.nm||"");
+ var who_=me?fname():(c.gid?p.f:c.n)||p.f||"",ph=me?S.ph:c.ph;
+ w.innerHTML='<div class="gmp">'+(me?'Вы отправили ':'Вам отправили ')+what+'</div><div class="gmc"><div class="gmt">'+tile+'</div>'
+  +'<div class="gmf">Подарок от <i class="oav"'+(ph?' style="background-image:url('+ph+');font-size:0"':'')+'>'+esc((who_||"?")[0].toUpperCase())+'</i>'+esc(who_)+'</div>'
+  +'<div class="gmd">'+(p.msg?esc(p.msg):(me?'<b>'+esc(c.n||"")+'</b> может':'Вы можете')+' показывать этот подарок в профиле.')+'</div>'
+  +'<button class="gmb" data-a="gmv" data-v="'+i+'">Посмотреть</button></div>';return w}
 function giftPayload(it,f,msg,id){return{k:it.t==="nft"?"nft":it.t==="capy"?"capy":"plain",c:it.c,g:it.t==="nft"?it.g:null,nm:itName(it),msg:msg||"",f:f,id:id||""}}
 $("inp").onkeydown=function(e){if(e.key==="Enter")sendMsg()};
 /* ===== v2: support notifications, nft nick shimmer, admin grants ===== */
@@ -3144,7 +3156,7 @@ window.IXC=function(v){S.th="cx";S.cc=v;applyTheme();sv()};
 var BGS=[["def","Стандарт","",2],["amoled","Чёрный","#000",1],["graph","Графит","#141416",1],["navy","Синий","linear-gradient(180deg,#07122b,#0b1d44)",1],["plum","Слива","linear-gradient(180deg,#160a24,#2a0f45)",1],["pine","Хвоя","linear-gradient(180deg,#06140f,#0b2a20)",1],["wine","Бордо","linear-gradient(180deg,#1c070e,#3a0f1f)",1],["dusk","Сумерки","linear-gradient(160deg,#1b1038,#3a1c5e 60%,#5a2a5a)",1],["mocha","Мокко","#1b1410",1],["steel2","Сталь","linear-gradient(180deg,#10151c,#1e2733)",1],["white","Белый","#fff",0],["warm","Тёплый","#f6efe4",0],["cloud","Небо","linear-gradient(180deg,#e6f0ff,#f3f7ff)",0],["mint2","Мята","linear-gradient(180deg,#e3f7ee,#f2fbf7)",0],["rose2","Роза","linear-gradient(180deg,#fde8ef,#fff4f7)",0]];
 function lum(h){var n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255}
 function ixApp(){var x=X(),R=document.documentElement,r=R.style;
-R.setAttribute("data-ps",x.ps||"flat");R.setAttribute("data-ff",x.ff||"sys");R.setAttribute("data-dn",x.dn||"n");
+R.setAttribute("data-ps",x.ps==="soft"?"soft":"flat");R.setAttribute("data-ff",x.ff||"sys");R.setAttribute("data-dn",x.dn||"n");
 x.orbs==="1"?R.setAttribute("data-orbs","1"):R.removeAttribute("data-orbs");
 x.cr!=null?r.setProperty("--cr",x.cr+"px"):r.removeProperty("--cr");
 var night=!!(S&&S.night),b=BGS.filter(function(z){return z[0]===x.abg})[0],css=b?((b[3]===2||!!b[3]===night)?b[2]:""):(x.abg==="cx"&&/^#[0-9a-f]{6}$/i.test(x.abc||"")&&((lum(x.abc)>.55)===!night)?x.abc:"");
@@ -3170,7 +3182,7 @@ else if(T===2)body='<span class="lb">Обои чата</span><div class="cd"><di
 +'<span class="lb">Эффект</span><div class="cd">'+I.chips("fx",[["none","Нет"],["rain","Дождь"],["snow","Снег"],["stars","Звёзды"],["bokeh","Боке"]],x.fx)+'</div>';
 else{var bsw=I.BUB.map(function(b,i){var on=b[1]?x.b1===b[1]:!x.b1;return'<button class="'+(on?'on':'')+'" onclick="IXB('+i+')" aria-label="'+b[0]+'" style="background:'+(b[1]?'linear-gradient(160deg,'+b[1]+','+b[2]+')':'var(--g1)')+'"></button>'}).join("");
 var ch=function(k,l,c){return I.chips(k,l,c).replace(/IX\(/g,"IXA(")};
-body='<span class="lb">Стиль панелей</span><div class="cd">'+ch("ps",[["flat","Плоские"],["soft","Мягкое стекло"],["glass","Liquid Glass"]],x.ps||"flat")+I.sl("cr","Скругление карточек",10,36,2,x.cr!=null?x.cr:28,"px")+I.sl("bl","Размытие панелей",0,40,2,x.bl!=null?x.bl:24,"px")+'</div>'
+body='<span class="lb">Стиль панелей</span><div class="cd">'+ch("ps",[["flat","Плоские"],["soft","Мягкое стекло"]],x.ps==="soft"?"soft":"flat")+I.sl("cr","Скругление карточек",10,36,2,x.cr!=null?x.cr:28,"px")+I.sl("bl","Размытие панелей",0,40,2,x.bl!=null?x.bl:24,"px")+'</div>'
 +'<span class="lb">Шрифт</span><div class="cd">'+ch("ff",[["sys","Системный"],["rounded","Округлый"],["serif","С засечками"],["mono","Моно"]],x.ff||"sys")+'</div>'
 +'<span class="lb">Плотность списков</span><div class="cd">'+ch("dn",[["n","Обычная"],["c","Компактная"]],x.dn||"n")+'</div>'
 +'<span class="lb">Цвет моих сообщений</span><div class="cd"><div class="ixb">'+bsw+'</div></div>'
