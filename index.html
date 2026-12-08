@@ -1049,6 +1049,29 @@ html nav .lens{left:0!important;top:5px;bottom:5px;width:var(--lw,60px)!importan
 .ofs{margin-top:8px;text-align:center;font-size:13px;opacity:.85}.ofs.ok{color:#34c759}.ofs.no{color:#ff6b6b}
 .chi{text-align:center}.chiav{display:flex;justify-content:center}.chiav .av{width:84px;height:84px;font-size:32px}
 </style>
+<style id="pcport">
+#pcph{display:none}
+.lkav{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#fff;background:linear-gradient(135deg,#6ab7ff,#8a5cf6);background-size:cover;background-position:center}
+.lksub{text-align:center;opacity:.6;margin-bottom:6px}
+@media (min-width:900px){
+ html{--side:clamp(340px,28vw,420px)}
+ html body #app,html #app{max-width:none;width:100%;margin:0}
+ html #main{position:absolute;left:0;top:0;bottom:0;width:var(--side);right:auto;border-right:1px solid var(--gb)}
+ html nav,html[data-ps] nav{left:12px;right:auto;width:calc(var(--side) - 24px)}
+ html #pcph{display:grid;place-items:center;position:absolute;left:var(--side);right:0;top:0;bottom:0;text-align:center;pointer-events:none}
+ #pcph span{padding:9px 18px;border-radius:20px;background:var(--cd);border:1px solid var(--gb);font-weight:600}
+ html #chat,html #pg{left:var(--side);right:0;width:auto}
+ html #chat:not(.open),html #pg:not(.open){visibility:hidden}
+ html #chat #msgs,html #chat #send,html #pgb{width:100%;max-width:820px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+ html #gp{align-items:center;justify-content:center}
+ html #gpb{width:440px;max-width:94%;max-height:92vh;overflow-y:auto;border-radius:30px}
+ html #sheet{align-items:center;justify-content:center}
+ html #sheet .box{width:440px;max-width:94%;border-radius:28px;border:1px solid var(--gb);transform:translateY(24px)}
+ html #sheet.open .box{transform:none}
+ #auth>#authb{width:100%;max-width:420px;margin:0 auto}
+ #lock .kpd{display:none}
+}
+</style>
 </head>
 <body>
 <script>
@@ -1074,6 +1097,7 @@ try{var saved=localStorage.getItem(K);if(saved){var form=Array.from(o.childNodes
 <div id="app">
   <div class="bgfx"><i></i><i></i><i></i></div>
   <main id="main"></main>
+  <div id="pcph"><span>Выберите чат, чтобы начать переписку</span></div>
   <nav id="nav"><i class="lens" id="lens"></i>
   <div class="ng ng1">
     <button data-a="tab" data-v="chats"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Чаты</button>
@@ -1438,8 +1462,10 @@ function pinKey(k,w){if(w==="sp")return pinSet(k);
   if(!A.p1){A.p1=A.pv;A.pv="";pdUpd("aupd","");if(t)t.textContent="Повторите код-пароль";if(h)h.textContent=""}
   else if(A.p1===A.pv){A.pinh=sha256("sy-pin:"+A.login+":"+A.pv);auReg()}
   else{var d=$("aupd");if(d)d.classList.add("shk");if(h)h.textContent="Коды не совпали. Попробуйте ещё раз.";A.p1="";A.pv="";setTimeout(function(){if(d)d.classList.remove("shk");pdUpd("aupd","");if(t)t.textContent="Код-пароль"},450)}},220)}}
+document.addEventListener("keydown",function(e){var l=$("lock");if(l&&l.classList.contains("open")){if(/^[0-9]$/.test(e.key))pinKey(e.key,"lk");else if(e.key==="Backspace")pinKey("del","lk");return}
+ if(e.key!=="Escape"||innerWidth<900)return;var o=["sheet","gp","pv","chat"].filter(function(i){var x=$(i);return x&&x.classList.contains("open")})[0];if(!o)return;if(o==="gp")closeGP();else if(o==="chat"){var b=document.querySelector('#chat [data-a="back"]');if(b)b.click()}else $(o).classList.remove("open")});
 function lockCheck(){if(!S||!S.pinh||!S.login)return;LK.v="";var d=$("lock");if(!d){d=document.createElement("div");d.id="lock";document.body.appendChild(d)}
- d.innerHTML='<div class="lkc"><h1 class="at ctr">Введите код-пароль</h1>'+pdH("lkpd")+padH("lk")+'<button class="alink" data-a="lkforgot">Забыли код-пароль?</button></div>';d.classList.add("open")}
+ d.innerHTML='<div class="lkc"><div class="lkav"'+(S.ph?' style="background-image:url('+S.ph+')"':'')+'>'+(S.ph?"":esc((S.name||"?")[0]))+'</div><h1 class="at ctr">Введите код-пароль</h1><p class="lksub">'+esc(S.name||S.login)+' закрыт на код</p>'+pdH("lkpd")+padH("lk")+'<button class="alink" data-a="lkforgot">Забыли код-пароль?</button></div>';d.classList.add("open")}
 function authH(){if(AU.adm)return admVfH();var A=AU,ix=acctIdx(),sn=A.mode==="reg"?auSteps()[A.step]:"in",cancel=A.flow==="add"&&!!S.login,
   inp=function(id,ph,v,ty,ac,pre){return'<label class="ai">'+(pre?'<span class="pre">'+pre+'</span>':'')+'<input id="'+id+'" type="'+(ty||"text")+'" placeholder="'+ph+'" value="'+esc(v)+'" autocapitalize="none" autocomplete="'+(ac||"off")+'" spellcheck="false"></label>'},
   err=A.err?'<div class="ah bad">'+esc(A.err)+'</div>':'<div class="ah"></div>',
