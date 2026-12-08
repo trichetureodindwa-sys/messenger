@@ -2045,6 +2045,16 @@ function updHead(){if(!$("chat").classList.contains("open")||!chats[cur])return;
 function deliver(c,env){if(!c)return false;env.id=uid("e");env.from=S.login;if(c.gid){if(c.left)return false;env.gid=c.gid;env.gn=c.n;env.gm=c.mem;return c.mem.filter(function(l){return l!==S.login}).map(function(l){return FB.send(l,env)}).every(Boolean)}if(!c.lg)return false;return FB.send(c.lg,env)}
 function itName(it){return it.t==="nft"?cname(it.g)+" #"+fn(dn(it.g)):it.t==="capy"?"Capybeyer":(cx(it.c)>=0?COLS[cx(it.c)].n:it.c==="sold"?"Random items":it.c==="snoop"?"Bags":"Scared Cat")}
 function giftOut(ci,it){var c=chats[ci];if(!c||!c.lg||!it)return;var ts=Date.now();if(it.from!=="anon")c.m.push(["me","",0,ts,"g",giftPayload(it,it.from,it.msg)]);deliver(c,{t:"gift",item:JSON.parse(JSON.stringify(it)),ts:ts})}
+window.onSendFail=function(to,env,code){try{
+ if(!S||!env||env.t!=="gift"||!env.item||S.login!==env.from)return;
+ var it=env.item;
+ if(it.t==="nft"&&it.g&&okGift(it.g)){
+  var n=it.g.n;
+  Object.keys(S.cg||{}).forEach(function(k){S.cg[k]=(S.cg[k]||[]).filter(function(m){return!(m&&m.t==="nft"&&m.g&&m.g.n==n)})});
+  chats.forEach(function(c){if(c&&c.m)c.m=c.m.filter(function(z){return!(z&&z[4]==="g"&&z[0]==="me"&&z[5]&&z[5].g&&z[5].g.n==n)})});
+  if(!G(n))S.gifts.push(it.g);
+  syncPg();toast("Подарок #"+n+" не доставлен и вернулся к вам");save();render()}
+}catch(x){console.warn("onSendFail",x)}};
 function recvGift(e){var nid="",it=e.item,ts=e.ts||Date.now(),open=$("chat").classList.contains("open");if(!it||!it.t||!okItem(it))return null;
  var fr=it.from==="anon"?"anon":String(it.from||"").replace(/[^a-zA-Z0-9_]/g,"")||"anon",me=S.names[S.main];
  if(it.t==="nft"&&it.g){if(S.gifts.some(function(x){return x.n==it.g.n}))return null;S.gifts.push(it.g);syncPg();var pi=S.pg.filter(function(i){return i.t==="nft"&&i.n===it.g.n})[0];if(pi){pi.from=fr;pi.to=me;pi.msg=String(it.msg||"").slice(0,120);pi.sg=it.sg?1:0;pi.dt=it.dt||ts}}
@@ -2065,7 +2075,7 @@ function drain(){if(!S||!S.login||!S.dc)return;var k="sy_in_"+S.login,a;try{a=JS
   if(e.t==="del"||e.t==="edit"||e.t==="rx"){var cx9=ensureChat(e.from);if(cx9>=0&&chIn(e,chats[cx9]))got++;return}
   if(e.t==="msg"&&typeof e.text==="string"){var n0=chats.length,i=ensureChat(e.from);if(i<0)return;cc=chats[i];cc.m.push(chRcv(e));if(!(open&&cur===i))cc.u=(cc.u||0)+1;got++;last=cc;if(!e.auto)autoRun(i,e.text,chats.length>n0)}
   else if(e.t==="img"&&typeof e.data==="string"&&e.data.indexOf("data:image/")===0&&e.data.length<320000){var i3=ensureChat(e.from);if(i3<0)return;cc=chats[i3];trimImgs(cc);cc.m.push(e.fw?["ot","",0,e.ts||Date.now(),"i",e.data,{fw:String(e.fw).slice(0,40)}]:["ot","",0,e.ts||Date.now(),"i",e.data]);if(!(open&&cur===i3))cc.u=(cc.u||0)+1;got++;last=cc}
-  else if(e.t==="gift"&&e.item){cc=recvGift(e);got++;if(cc)last=cc}}catch(x){console.warn("drain",x)}});
+  else if(e.t==="gift"&&e.item){if(e.id){S.gseen=Array.isArray(S.gseen)?S.gseen:[];if(S.gseen.indexOf(e.id)>=0)return;S.gseen.push(e.id);if(S.gseen.length>400)S.gseen.shift()}cc=recvGift(e);got++;if(cc)last=cc}}catch(x){console.warn("drain",x)}});
  if(!got)return;
  if(open&&chats[cur]){var b=$("msgs");drawMsgs(1,b.scrollHeight-b.scrollTop-b.clientHeight>90)}
  notifyIn(last,open);
@@ -2975,7 +2985,7 @@ function hook(k,v){const l=me();if(!l)return;
  else if(k===SK+l){clearTimeout(stT);stT=setTimeout(()=>{if(auth.currentUser)setDoc(doc(db,"states",auth.currentUser.uid),{j:v,ts:Date.now()}).catch(console.warn)},4000)}}
 window.lsSet=function(k,v){const r=_ls(k,v);if(!inFlag)hook(k,v);return r};
 function put(k,v){inFlag=1;try{_ls(k,v)}finally{inFlag=0}}
-let joined="",joining=null,inQ=Promise.resolve();const seenIn=new Set();
+let joined="",joining=null,inQ=Promise.resolve();const seenIn=new Set(),pubRetry=new Map();
 function join(){const u=auth.currentUser;if(!u||!window.GATE)return Promise.resolve(false);if(joined===u.uid)return Promise.resolve(true);
  if(!joining)joining=(async()=>{try{const r=doc(db,"gate",u.uid);if(!(await getDoc(r)).exists())await setDoc(r,{code:window.GATE});joined=u.uid;return true}catch(e){console.warn(e);return false}finally{joining=null}})();return joining}
 document.addEventListener("gateok",()=>{if(auth.currentUser)join().then(()=>{started="";FB.start()})});
@@ -2992,9 +3002,33 @@ function ready(a){return typeof a.authStateReady==="function"?a.authStateReady()
 function swap(c){unsubs.forEach(f=>f());unsubs=[];started="";joined="";clearTimeout(stT);auth=c.auth;db=c.db}
 const ok=()=>{const m=me();return !!m&&(typeof S==="undefined"||!S||!S.login||S.login===m)};
 async function use(l){if(!l)return false;if(me()===l)return true;authBusy++;try{let c=ctxOpen(l);await ready(c.auth);let good=!!c.auth.currentUser&&c.auth.currentUser.email===em(l);if(!good){await ready(defCtx.auth);if(defCtx.auth.currentUser&&defCtx.auth.currentUser.email===em(l)){c=defCtx;good=true}}swap(c);if(good)FB.start();return good}finally{authBusy--}}
+/* ===== надёжная отправка: очередь на диске, повтор до подтверждения сервера ===== */
+let OQ=[],oqBusy=0,oqLoaded="";
+const OQK=l=>"sy_out_"+l;
+function oqLoad(l){if(oqLoaded===l)return;oqLoaded=l;try{JSON.parse(lsGet(OQK(l))||"[]").forEach(x=>{if(x&&x.id&&x.to&&x.body&&typeof x.body.env==="string"&&!OQ.some(y=>y.id===x.id))OQ.push(Object.assign({from:l},x))})}catch(_){}}
+function oqSave(l){try{put(OQK(l),JSON.stringify(OQ.filter(x=>x.from===l&&x.body.env.length<20000)))}catch(_){}}
+async function oqFlush(){
+ if(oqBusy)return;const l=me();if(!l||!ok())return;oqLoad(l);
+ if(!OQ.some(x=>x.from===l))return;oqBusy=1;
+ try{for(const it of OQ.filter(x=>x.from===l)){
+  if(me()!==l)break;
+  let err=null;
+  try{await Promise.race([addDoc(collection(db,"inbox",it.to,"items"),it.body),new Promise((_,r)=>setTimeout(()=>r({code:"timeout"}),20000))])}catch(e){err=e||{code:"unknown"}}
+  if(!err){OQ=OQ.filter(x=>x!==it);oqSave(l);continue}
+  const c=err.code;
+  if(c==="permission-denied"||c==="invalid-argument"||c==="failed-precondition"||c==="not-found"){
+   /* сервер окончательно отказал — повторять бессмысленно, возвращаем отправителю его подарок */
+   OQ=OQ.filter(x=>x!==it);oqSave(l);console.warn("send rejected",err);
+   toast(c==="permission-denied"?"Нет доступа: опубликуйте новые правила Firestore":"Не удалось отправить ("+c+")");
+   try{const env=JSON.parse(it.body.env);if(typeof window.onSendFail==="function")window.onSendFail(it.to,env,c)}catch(_){}
+   continue}
+  break} /* сеть/таймаут: оставляем в очереди, повторим позже, порядок сохраняется */
+ }finally{oqBusy=0}}
+setInterval(()=>{try{oqFlush()}catch(_){}},6000);
+addEventListener("online",()=>{try{oqFlush()}catch(_){}});
 window.FB={
  use,
- restart(){unsubs.forEach(f=>f());unsubs=[];started="";FB.start()},
+ restart(){unsubs.forEach(f=>f());unsubs=[];started="";seenIn.clear();FB.start()},
  async register(l,pw,un){authBusy++;try{swap(ctxOpen(l));return await FB._reg(l,pw,un)}finally{authBusy--}},
  async _reg(l,pw,un){let u;
   try{u=(await createUserWithEmailAndPassword(auth,em(l),pw)).user}
@@ -3023,7 +3057,7 @@ window.FB={
   try{await addDoc(collection(db,"inbox",me(),"items"),{from:me(),ts:Date.now(),env:"{}"});r.send="ok"}catch(e){r.send=code(e)}return r},
  uidNow(){return auth.currentUser?auth.currentUser.uid:""},
  admSend(to,env){return ok()?addDoc(collection(db,"inbox",to,"items"),{from:me(),ts:Date.now(),env:JSON.stringify(env)}):Promise.reject(new Error("auth"))},
- send(to,env){if(!ok()){toast("Аккаунт не авторизован: выйдите и войдите заново");return false}const body={from:me(),ts:Date.now(),env:JSON.stringify(env)};const go=n=>addDoc(collection(db,"inbox",to,"items"),body).catch(e=>{if(e&&e.code==="permission-denied"){console.warn(e);toast("Нет доступа: опубликуйте новые правила Firestore");return}if(n<3)return new Promise(r=>setTimeout(r,1500*(n+1))).then(()=>go(n+1));toast("Не удалось отправить ("+((e&&e.code)||"сеть")+")")});go(0);return true},
+ send(to,env){const l=me()||(typeof S!=="undefined"&&S&&S.login)||"";if(!l)return false;if(!ok())toast("Аккаунт не авторизован: выйдите и войдите заново — сообщение отправится после входа");OQ.push({id:env.id||("o"+Date.now()+Math.random()),from:l,to,body:{from:l,ts:Date.now(),env:JSON.stringify(env)}});oqSave(l);oqFlush();return true},
  feedSend(text){if(!ok())return Promise.reject(new Error("auth"));return addDoc(collection(db,"feed"),{from:me(),ts:Date.now(),text})},
  feedDel(id){return deleteDoc(doc(db,"feed",id))},
  list(id,d){if(!ok())return Promise.reject(new Error("auth"));return setDoc(doc(db,"market",id),d)},
@@ -3059,8 +3093,8 @@ window.FB={
     if(e&&e.t==="gsale"){try{if(d.from===l||typeof e.lid!=="string"||!/^[a-z0-9_.-]+$/.test(e.lid)||(await getDoc(doc(db,"market",e.lid))).exists())e=null}catch(_){seenIn.delete(dc.id);continue}}
     /* «купили юзернейм» принимаем, только если лота нет, а юзернейм теперь записан на покупателя */
     if(e&&e.t==="usale"){try{if(d.from===l||typeof e.u!=="string"||!(/^[a-z0-9_-]{3,16}$/.test(e.u)||/^[а-яё0-9_-]{3,16}$/.test(e.u)))e=null;else{const[m,n]=await Promise.all([getDoc(doc(db,"umarket",e.u)),getDoc(doc(db,"usernames",e.u))]);if(m.exists()||!n.exists()||n.data().login!==d.from)e=null}}catch(_){seenIn.delete(dc.id);continue}}
-    if(e&&e.t&&!e.gid&&["msg","img","gift","del","edit","rx","ofr"].includes(e.t)&&typeof d.from==="string"&&!lsGet("sy_pub_"+d.from)){try{const pd=await getDoc(doc(db,"pub",d.from));if(pd.exists()&&pd.data().j){const o=okPubData(clean(JSON.parse(pd.data().j)));if(o){o.lg=d.from;put("sy_pub_"+d.from,JSON.stringify(o))}}}catch(_){}if(!lsGet("sy_pub_"+d.from)){seenIn.delete(dc.id);continue}}
-    if(me()!==l)return;
+    if(e&&e.t&&!e.gid&&["msg","img","gift","del","edit","rx","ofr"].includes(e.t)&&typeof d.from==="string"&&!lsGet("sy_pub_"+d.from)){try{const pd=await getDoc(doc(db,"pub",d.from));if(pd.exists()&&pd.data().j){const o=okPubData(clean(JSON.parse(pd.data().j)));if(o){o.lg=d.from;put("sy_pub_"+d.from,JSON.stringify(o))}}}catch(_){}if(!lsGet("sy_pub_"+d.from)){seenIn.delete(dc.id);const rn=(pubRetry.get(dc.id)||0)+1;pubRetry.set(dc.id,rn);if(rn<=12)setTimeout(()=>{try{procIn([dc])}catch(_){}},5000);continue}}
+    if(me()!==l){seenIn.delete(dc.id);return}
     if(e&&e.t){e.from=d.from;let a=[];try{a=JSON.parse(lsGet("sy_in_"+l)||"[]")}catch(_){}a.push(e);put("sy_in_"+l,JSON.stringify(a.slice(-500)));any=1}
     deleteDoc(dc.ref).catch(()=>{})}if(any)try{drain()}catch(e){}}).catch(console.warn)};
   unsubs.push(onSnapshot(collection(db,"inbox",l,"items"),s=>{procIn(s.docChanges().filter(c=>c.type==="added").map(c=>c.doc))},e=>{console.warn("inbox",e);started=""}));
