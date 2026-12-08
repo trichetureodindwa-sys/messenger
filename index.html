@@ -1050,6 +1050,8 @@ html nav .lens{left:0!important;top:5px;bottom:5px;width:var(--lw,60px)!importan
 .chi{text-align:center}.chiav{display:flex;justify-content:center}.chiav .av{width:84px;height:84px;font-size:32px}
 </style>
 <style id="pcport">
+.sigav{display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0 6px}
+.avb{width:48px;height:48px;flex:none;padding:0;border:2px solid var(--gb);border-radius:50%;display:grid;place-items:center;font:700 20px/1 inherit;font-style:normal;color:#fff;background:linear-gradient(135deg,#6ab7ff,#8a5cf6);background-size:cover;background-position:center;cursor:pointer}
 #pcph{display:none}
 .lkav{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#fff;background:linear-gradient(135deg,#6ab7ff,#8a5cf6);background-size:cover;background-position:center}
 .lksub{text-align:center;opacity:.6;margin-bottom:6px}
@@ -1518,7 +1520,10 @@ function syncPg(){S.pg=S.pg.filter(function(i){return i.t!=="nft"||G(i.n)});S.gi
 function orderPg(){var f=function(k){return S.pg.filter(k)};return f(function(i){return i.pin&&!i.hid}).concat(f(function(i){return!i.pin&&!i.hid}),f(function(i){return i.hid}))}
 function itH(it){if(it.t==="capy")return capH(1);if(it.t==="plain"||it.t==="cat0")return plainK(it.c);var g=G(it.n)||it.g;return g?cardH(g):""}
 function who(u){return u==="anon"?"аноним":"@"+u}
-function sigH(it){if(!it.from)return"";return(it.sg?'<div class="sig">Подарок от '+who(it.from)+' → @'+esc(it.to)+'</div>':'<div class="sig mu">Подпись скрыта</div>')+(it.msg?'<div class="gmsg">«'+esc(it.msg)+'»</div>':'<div class="sig mu">без сообщения</div>')}
+function sigH(it){if(!it.from)return"";return(it.sg?'<div class="sig sigav">'+avBall(it.from)+'<span>→</span>'+avBall(it.to)+'</div>':'<div class="sig mu">Подпись скрыта</div>')+(it.msg?'<div class="gmsg">«'+esc(it.msg)+'»</div>':'<div class="sig mu">без сообщения</div>')}
+function loginByU(u){if(S.names.indexOf(u)>=0)return S.login;for(var i=1;i<chats.length;i++)if(chats[i].lg&&chats[i].un===u)return chats[i].lg;var k=lsKeys().filter(function(k){if(k.indexOf("sy_pub_")!==0)return false;try{return JSON.parse(lsGet(k)).names.indexOf(u)>=0}catch(e){return false}})[0];return k?k.slice(7):""}
+function avBall(u){if(!u||u==="anon")return'<i class="avb" aria-label="Аноним">?</i>';var lg=loginByU(u),p=lg===S.login?{ph:S.ph,name:S.name}:lg?pubRead(lg):null,ph=p&&p.ph;return'<button class="avb" data-a="uprof" data-v="'+esc(u)+'" aria-label="Профиль"'+(ph?' style="background-image:url('+ph+')"':'')+'>'+(ph?"":esc(((p&&p.name)||u)[0].toUpperCase()))+'</button>'}
+function openUser(u){var lg=loginByU(u);if(!lg)return toast("Аккаунт не найден");var i=-1;if(lg!==S.login){i=ensureChat(lg);if(i<0)return toast("Аккаунт не найден")}closeGP();$("sheet").classList.remove("open");if(i<0){H=[];["pg","chat"].forEach(function(n){$(n).classList.remove("open")});tab="profile";render()}else{save();go("ct",i)}}
 function metaH(it){return'<div class="cd"><div class="pad">'+sigH(it)+'<div class="line" style="flex-wrap:wrap"><button class="btn sm'+(it.pin?'':' s')+'" data-a="ipin" data-v="'+it.id+'">'+(it.pin?'Открепить':'Закрепить')+'</button><button class="btn sm'+(it.hid?'':' s')+'" data-a="ihid" data-v="'+it.id+'">'+(it.hid?'Показать':'Скрыть')+'</button><button class="btn sm s" data-a="idel" data-v="'+it.id+'" style="color:#ff453a">Удалить</button></div>'+(it.from&&it.sg?'<button class="btn s" data-a="rsg" data-v="'+it.id+'">Убрать подпись за 3 '+E+'</button>':'')+'<p class="nt" style="padding:8px 2px 0">Чтобы поменять порядок, удерживайте подарок в профиле и перетащите.</p></div></div>'}
 var GPK=null,SELM=false,SELS={},DR=null,DR0=null,LPT=null,NOCLK=0;
 function fc(n){return Number(n).toLocaleString("ru-RU",{maximumFractionDigits:2})}
@@ -1810,6 +1815,7 @@ document.addEventListener("click",function(e){
   else if(a==="sellm"){var gsl=G(x);if(gsl)openSheet(sellSheet(gsl))}
   else if(a==="pmenu")openSheet(menuMe());
   else if(a==="cmenu")openSheet(menuC(+x));
+  else if(a==="uprof")openUser(x);
   else if(a==="chdelq")admAsk("Удалить чат?","Переписка исчезнет только у вас. Если собеседник напишет снова, чат появится заново.","chdel",x);
   else if(a==="chdel")delChat(+x);
   else if(a==="hideph"){S.hidePh=!S.hidePh;render()}
