@@ -1050,6 +1050,16 @@ html nav .lens{left:0!important;top:5px;bottom:5px;width:var(--lw,60px)!importan
 .chi{text-align:center}.chiav{display:flex;justify-content:center}.chiav .av{width:84px;height:84px;font-size:32px}
 </style>
 <style id="pcport">
+.shseg{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:8px 14px 12px;padding:4px;border-radius:999px;background:var(--cd);border:1px solid var(--gb)}
+.shseg .segt{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px var(--gb);transition:transform .38s cubic-bezier(.3,1.25,.5,1)}
+.shseg.f .segt{transform:translateX(100%)}
+.shseg button{position:relative;z-index:1;padding:11px 0;border:0;background:none;color:inherit;font:inherit;font-weight:600;opacity:.55;cursor:pointer;transition:opacity .25s}
+.shseg button.on{opacity:1}
+.shview{overflow:hidden;transition:height .3s ease}
+.shtrack{display:flex;width:200%;align-items:flex-start;transition:transform .38s cubic-bezier(.3,.9,.3,1)}
+.shtrack.f{transform:translateX(-50%)}
+.shpane{width:50%;flex:none;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.shseg .segt,.shtrack,.shview{transition:none}}
 .frm{position:absolute;left:-20%;top:-20%;width:140%;height:140%;background-size:100% 100%;pointer-events:none;z-index:3}
 .av:has(>.frm){position:relative;overflow:visible}
 .av>.pav-v{border-radius:50%}
@@ -1281,7 +1291,13 @@ function frH(id){return frOk(id)?'<i class="frm frm-'+String(id).split("-")[0]+(
 function frAdd(html,id){return html.replace(/<\/div>$/,frH(id)+"</div>")}
 var SHT="g",FRS="";
 function frMe(id){return'<div class="av frdemo"'+(S.ph?' style="background-image:url('+S.ph+')"':'')+'>'+(S.ph?"":esc((S.name||"?")[0]))+frH(id)+'</div>'}
-function shopTabs(){return'<div class="shtabs">'+[["g","Подарки"],["f","Рамки"]].map(function(z){return'<button class="btn sm'+(SHT===z[0]?'':' s')+'" data-a="shtab" data-v="'+z[0]+'">'+z[1]+'</button>'}).join("")+'</div>'}
+function shopTabs(){return'<div class="shseg'+(SHT==="f"?' f':'')+'"><i class="segt"></i>'+[["g","Подарки"],["f","Рамки"]].map(function(z){return'<button class="'+(SHT===z[0]?'on':'')+'" data-a="shtab" data-v="'+z[0]+'">'+z[1]+'</button>'}).join("")+'</div>'}
+function shopView(g,f){return'<div class="shview"><div class="shtrack'+(SHT==="f"?' f':'')+'"><div class="shpane">'+g+'</div><div class="shpane">'+f+'</div></div></div>'}
+function shFit(){var v=document.querySelector(".shview");if(!v)return;var p=v.querySelectorAll(".shpane")[SHT==="f"?1:0];if(p)v.style.height=p.offsetHeight+"px"}
+function shSet(x){if(x!=="g"&&x!=="f")return;SHT=x;var s=document.querySelector(".shseg"),r=document.querySelector(".shtrack");if(!s||!r){render();return}s.classList.toggle("f",x==="f");r.classList.toggle("f",x==="f");s.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.v===x)});shFit();var pb=$("pgb");if(pb)pb.scrollTop=0}
+new MutationObserver(function(){var v=document.querySelector(".shview:not([data-i])");if(!v)return;v.dataset.i=1;var ro=new ResizeObserver(shFit);v.querySelectorAll(".shpane").forEach(function(p){ro.observe(p)});shFit()}).observe(document.body,{childList:true,subtree:true});
+(function(){var x0=0,y0=0,on=false;document.addEventListener("touchstart",function(e){var v=e.target.closest&&e.target.closest(".shview");on=!!v;if(v){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+document.addEventListener("touchend",function(e){if(!on)return;on=false;var c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)shSet(dx<0?"f":"g")},{passive:true})})();
 function frShop(){var own=S.fr||{};return'<div class="grid shg">'+Object.keys(FRM).map(function(k){var f=FRM[k],id=k+(f.v?"-"+f.v[0][0]:""),on=String(S.frq||"").split("-")[0]===k;return'<button class="gc" data-a="fropen" data-v="'+(on?S.frq:id)+'">'+frMe(on?S.frq:id)+'<div class="n">'+f.n+'</div><span class="pr">'+(on?"Надета":own[k]?"Куплена":E+" "+f.p)+'</span></button>'}).join("")+'</div>'}
 function frSheet(id){if(!frOk(id))return;FRS=id;var k=id.split("-")[0],f=FRM[k],own=(S.fr||{})[k];
  openSheet('<div class="frbig">'+frMe(id)+'</div><h3 class="ctr">'+f.n+'</h3>'+(f.v?'<div class="frcol">'+f.v.map(function(v){return'<button class="'+(id===k+"-"+v[0]?"on":"")+'" data-a="fropen" data-v="'+k+"-"+v[0]+'" aria-label="Цвет" style="background:'+v[1]+'"></button>'}).join("")+'</div>':'')+'<button class="btn" data-a="frbuy">'+(!own?"Купить за "+f.p+" "+E:S.frq===id?"Снять":"Надеть")+'</button><button class="btn s" data-a="premX">Закрыть</button>')}
@@ -1647,7 +1663,7 @@ function renderPg(){
     '<div class="cd"><span class="lb">Статус контактов</span>'+chats.map(function(c,i){return'<div class="rw" style="flex-wrap:wrap"><div class="t"><b>'+esc(c.n)+'</b></div><div class="line" style="width:100%;margin:0;flex-wrap:wrap">'+sb(String(i))+'</div></div>'}).join("")+'</div>'+
     '<div class="cd"><span class="lb">Системные бейджи</span><div class="rw"><div class="t"><b>'+ico("code")+' Команда разработчиков</b></div><button class="sw'+(S.bk.indexOf("dev")>=0?' on':'')+'" data-a="aBk" data-v="dev" aria-label="Разработчик"></button></div><div class="rw"><div class="t"><b>'+ico("shield")+' Администрация Sayer</b></div><button class="sw'+(S.bk.indexOf("adm")>=0?' on':'')+'" data-a="aBk" data-v="adm" aria-label="Администрация"></button></div></div><div class="cd"><span class="lb">Бейджи</span><div class="pad"><div class="line" style="margin:0"><input id="abe" placeholder="Эмодзи" maxlength="4" style="max-width:90px"><input id="abn" placeholder="Название" maxlength="24"><button class="btn sm" data-a="aBd">Добавить</button></div><button class="btn s" data-a="aBx">Очистить бейджи</button></div></div><div class="cd"><span class="lb">Дата создания аккаунта</span><div class="pad"><input type="date" id="acd" value="'+new Date(S.created).toISOString().slice(0,10)+'" style="padding:12px 14px;border-radius:14px;background:var(--cd);width:100%"></div></div>'+
     '<div class="cd"><div class="rw"><div class="t"><b>Premium</b></div><button class="sw'+(S.prem?' on':'')+'" data-a="aPrem" aria-label="Premium"></button></div></div>';x=admPageH(selfH)}
-  else if(p==="shop"){t="Магазин";x='<div class="cd"><div class="pad"><div class="bal"><span>Баланс</span><span>'+E+' '+cn()+'</span></div></div></div>'+shopTabs()+(SHT==="f"?frShop():'<div class="grid shg">'+SHOPK.map(function(k){var ty=shopType(k),rm=remK(k),so=ty!=="buy";return'<button class="gc'+(so?' so':'')+'" data-a="shopi" data-v="'+k+'">'+tileK(k,ty==="mkt"?"m":ty==="sold"?"s":"")+'<div class="n">'+ITEMS[k].n+'</div>'+(rm!==null&&rm>0?'<div class="sb">Осталось '+nsp(rm)+' из '+nsp(SUPN)+'</div>':ty==="mkt"?'<div class="sb">Есть на Маркете</div>':ty==="sold"?'<div class="sb">Раскуплено</div>':'')+'<span class="pr">'+(ty==="buy"?E+" "+PR[k]:ty==="mkt"?"На Маркете":"Продан")+'</span></button>'}).join("")+'</div>')}
+  else if(p==="shop"){t="Магазин";x='<div class="cd"><div class="pad"><div class="bal"><span>Баланс</span><span>'+E+' '+cn()+'</span></div></div></div>'+shopTabs()+shopView('<div class="grid shg">'+SHOPK.map(function(k){var ty=shopType(k),rm=remK(k),so=ty!=="buy";return'<button class="gc'+(so?' so':'')+'" data-a="shopi" data-v="'+k+'">'+tileK(k,ty==="mkt"?"m":ty==="sold"?"s":"")+'<div class="n">'+ITEMS[k].n+'</div>'+(rm!==null&&rm>0?'<div class="sb">Осталось '+nsp(rm)+' из '+nsp(SUPN)+'</div>':ty==="mkt"?'<div class="sb">Есть на Маркете</div>':ty==="sold"?'<div class="sb">Раскуплено</div>':'')+'<span class="pr">'+(ty==="buy"?E+" "+PR[k]:ty==="mkt"?"На Маркете":"Продан")+'</span></button>'}).join("")+'</div>',frShop())}
   else if(p==="gsh"){var gc=chats[a];t="Подарок для "+gc.n;x='<div class="cd"><div class="pad"><div class="bal"><span>Баланс</span><span>'+E+' '+cn()+'</span></div></div></div><span class="lb" style="padding:10px 22px 0">Магазин</span><div class="grid shg">'+SHOPK.map(function(k){var ty=shopType(k),so=ty!=="buy";return'<button class="gc'+(so?' so':'')+'" data-a="gsi" data-v="'+k+'">'+tileK(k,ty==="mkt"?"m":ty==="sold"?"s":"")+'<div class="n">'+ITEMS[k].n+'</div><span class="pr">'+(ty==="buy"?E+" "+PR[k]:ty==="mkt"?"На Маркете":"Продан")+'</span></button>'}).join("")+'</div>'+(S.gifts.length?'<span class="lb" style="padding:10px 22px 0">Мои NFT · бесплатно</span><div class="grid">'+S.gifts.map(function(g){return'<button class="gc" data-a="gsi" data-v="n'+g.n+'">'+cardH(g)+'<div class="n">'+cname(g)+' #'+fn(dn(g))+'</div></button>'}).join("")+'</div>':'')}
   else if(p==="gd"){t="Отправить подарок";x=gdH()}
   else if(p==="ct"){t=chats[a].n;x=ctH(+a)}
@@ -1858,7 +1874,7 @@ document.addEventListener("click",function(e){
   else if(a==="pmenu")openSheet(menuMe());
   else if(a==="cmenu")openSheet(menuC(+x));
   else if(a==="uprof")openUser(x);
-  else if(a==="shtab"){SHT=x;render()}
+  else if(a==="shtab")shSet(x);
   else if(a==="fropen")frSheet(x);
   else if(a==="frbuy")frBuy();
   else if(a==="chdelq")admAsk("Удалить чат?","Переписка исчезнет только у вас. Если собеседник напишет снова, чат появится заново.","chdel",x);
