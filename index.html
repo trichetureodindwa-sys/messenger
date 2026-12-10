@@ -1166,6 +1166,17 @@ html .gift.big{background:radial-gradient(ellipse 78% 68% at 50% 40%,color-mix(i
 <style>
 .vfs .sb{fill:var(--ic,currentColor);stroke:var(--ic,currentColor);stroke-width:1.5;stroke-linejoin:round}
 </style>
+<style>
+#tspin{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:rgba(28,28,34,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.35);display:grid;place-items:center;z-index:100000;pointer-events:none;opacity:0;transform:translateY(-70px) scale(.6);transition:transform .45s var(--ez),opacity .3s}
+#tspin.on{opacity:1;transform:none}
+#tspin i{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:tspn .75s linear infinite}
+@keyframes tspn{to{transform:rotate(360deg)}}
+.prof.pac:not(.pxd) .pavr{left:50%}.prof.pac:not(.pxd) .av.pav{margin-left:-48px}
+.prof.par:not(.pxd) .pavr{left:calc(100% - 16px)}.prof.par:not(.pxd) .av.pav{margin-left:-96px}
+.prof.pac:not(.pxd) .pnr{justify-content:center;text-align:center}.prof.pac:not(.pxd) .pst{text-align:center}
+.prof.par:not(.pxd) .pnr{justify-content:flex-end;text-align:right}.prof.par:not(.pxd) .pst{text-align:right}
+.vfs{width:.84em;height:.84em;margin-right:4px;vertical-align:-.08em}
+</style>
 </head>
 <body>
 <script>
@@ -1367,7 +1378,8 @@ function frAdd(html,id){return html.replace(/<\/div>$/,frH(id)+"</div>")}
 var SHT="g",FRS="";
 function frMe(id){return'<div class="av frdemo"'+(S.ph?' style="background-image:url('+S.ph+')"':'')+'>'+(S.ph?"":esc((S.name||"?")[0]))+frH(id)+'</div>'}
 function accTabs(){return'<div class="shseg'+(SHT==="f"?' f':'')+'"><i class="segt"></i>'+[["g","Основное"],["f","Кастомизация"]].map(function(z){return'<button class="'+(SHT===z[0]?'on':'')+'" data-a="shtab" data-v="'+z[0]+'">'+z[1]+'</button>'}).join("")+'</div>'}
-function accSplit(x){return accTabs()+shopView(x.replace("@@NK@@",""),nkH()+vfiH()+pbgH())}
+function accSplit(x){return accTabs()+shopView(x.replace("@@NK@@",""),nkH()+palH()+vfiH()+pbgH())}
+function palH(){var v=okPal(S.pal);return'<div class="cd" id="palbox"><span class="lb">Аватарка в профиле</span><div class="pad"><div class="line" style="flex-wrap:wrap">'+[["","Слева"],["c","По центру"],["r","Справа"]].map(function(z){return'<button class="btn sm'+(v===z[0]?'':' s')+'" data-a="pal" data-v="'+z[0]+'">'+z[1]+'</button>'}).join("")+'</div></div></div>'}
 function vfiH(){if(!isVer(S.login))return"";var bk=bdgMap()[S.login]||[],cur=vfiIcon(0,S.prem,S.vfi,bk),c=S.vfi&&okc(S.vfi.c)||"",opts=[["ck","Галочка"],["pl","+ Premium"]].concat(VFK.map(function(k){return[k,BDG[k].n]})).filter(function(z){return vfiOk(z[0],S.prem,bk)});
  return'<div class="cd" id="vfbox"><span class="lb">Значок подтверждения</span><div class="pad"><div class="vfprev">'+ownSeal()+'<b>'+esc(fname())+'</b></div><div class="line" style="flex-wrap:wrap;margin:0 0 10px">'+opts.map(function(z){return'<button class="btn sm'+(cur===z[0]?'':' s')+'" data-a="vfi" data-v="'+z[0]+'">'+z[1]+'</button>'}).join("")+'</div><div class="nkcol"><label>Цвет значка<input type="color" data-vf="c" value="'+(c||"#a9adb4")+'"></label></div>'+(c?'<button class="btn sm s" data-a="vfc0" style="margin-top:8px">Сбросить цвет</button>':'')+'</div></div>'}
 function vfiRe(){var b=$("vfbox");if(b)b.outerHTML=vfiH();shFit()}
@@ -1415,7 +1427,7 @@ function okItem(i){return!!i&&typeof i==="object"&&(i.t!=="nft"||okGift(i.g))}
 function okBn(b){return typeof b==="string"&&b.length<300000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(b)?b:""}
 function okPubData(p){if(!p||typeof p!=="object"||!Array.isArray(p.names)||!p.names.length||!p.names.every(function(n){return typeof n==="string"&&n.length<=64}))return null;
  if(!Number.isInteger(p.main)||!p.names[p.main])p.main=0;["name","sur","bio","bd","phone","id"].forEach(function(k){p[k]=typeof p[k]==="string"?p[k].slice(0,500):""});
- p.gifts=Array.isArray(p.gifts)?p.gifts.filter(okItem).slice(0,60):[];p.bk=Array.isArray(p.bk)?p.bk:[];p.bnr=okBn(p.bnr);p.pbg=okPbg(p.pbg);p.vfi=okVfi(p.vfi);if(p.eq&&!okItem({id:"eq",t:"nft",g:p.eq}))p.eq=null;return p}
+ p.gifts=Array.isArray(p.gifts)?p.gifts.filter(okItem).slice(0,60):[];p.bk=Array.isArray(p.bk)?p.bk:[];p.bnr=okBn(p.bnr);p.pbg=okPbg(p.pbg);p.vfi=okVfi(p.vfi);p.pal=okPal(p.pal);if(p.eq&&!okItem({id:"eq",t:"nft",g:p.eq}))p.eq=null;return p}
 function vfr(){return""} /* заглушка: настоящая подключается в конце файла */
 function mkey(g){var xi=cx(g.c);if(xi>=0)return"x"+xi+"_"+g.m;return g.c==="sold"?"ag"+D.sm[g.m].a:g.c==="snoop"?"sn"+g.m:String(g.m)}
 function moH(g){return'<div class="mi'+(g.c==="sold"||cx(g.c)>=0?"":g.c==="snoop"?" sn"+g.m:" mm"+g.m)+'" data-m="'+mkey(g)+'"></div>'}
@@ -1534,7 +1546,7 @@ function icoG(g){return moH(g).replace(/^<div/,"<span").replace(/<\/div>$/,"</sp
 function bdIso(s){var d=new Date(s),n=new Date(),a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+" ("+a+" лет)"}
 function stTxt(i){if(chats[i]&&chats[i].ch){var h_=chById(chats[i].ch);return chats[i].left?"канал удалён":"канал"+(h_&&h_.u&&!h_.sold?" · @"+h_.u:"")}if(chats[i]&&chats[i].gid)return chats[i].left?"вы вышли":"участников: "+chats[i].mem.length;var s=cstate(i);return s==="del"?"аккаунт удалён":s==="frz"?"аккаунт заморожен":i===0?"официальный аккаунт":(chats[i]&&chats[i].lg&&typing(chats[i].lg))?"печатает...":(chats[i]&&chats[i].lg&&!chats[i].hso&&online(chats[i].lg))?"в сети":"был(а) недавно"}
 function ctH(i){var c=chats[i],p=CP[i],st=cstate(i),L=cItems(i),V=ordC(L),pn=p.eq!==undefined?(p.eq?{g:p.eq}:null):V.filter(function(x){return x.t==="nft"&&x.pin})[0]||null,b=pn?D.b[pn.g.b]:null,ic=c.ic||c.n[0],oth=p.names.slice(1).map(function(n){return"@"+n}).join(", ");
-  return pLay({pbc:st==="active"?pbgCss(p.pbg):"",pbs:!!(p.pbg&&p.pbg.m==="shim"),bn:p.bnr&&st==="active"?'background-image:url('+p.bnr+')':b?'background:linear-gradient(160deg,'+b.c+','+b.e+')':'background:linear-gradient(135deg,'+CLR(i)+',#000)',
+  return pLay({pal:okPal(p.pal),pbc:st==="active"?pbgCss(p.pbg):"",pbs:!!(p.pbg&&p.pbg.m==="shim"),bn:p.bnr&&st==="active"?'background-image:url('+p.bnr+')':b?'background:linear-gradient(160deg,'+b.c+','+b.e+')':'background:linear-gradient(135deg,'+CLR(i)+',#000)',
    bnb:'<button class="cb" data-a="cmenu" data-v="'+i+'" aria-label="Меню">'+ico("dots")+'</button>',
    av:'<div class="av pav'+avCls(st)+'" data-a="pav" data-v="c'+i+'"'+(st==="active"?(c.ph?' style="background-image:url('+c.ph+')"':' style="background:'+CLR(i)+'"'):'')+'>'+(st==="active"&&c.ph?"":avIn(st,ic))+(st==="active"?frH(c.frm):"")+'</div>',
    nm:sealH(isVer(c.lg),p.prem,p.plc,p.vfi,bdgMap()[c.lg]||[])+nmP(st)+vfc(i)+(c.fx?nfxH(c.n,c.fx):pn?nfsT("c"+i,esc(c.n)):esc(c.n))+vfr(i)+(pn?' <span class="stt" style="cursor:default">'+icoG(pn.g)+'</span>':''),
@@ -1678,10 +1690,10 @@ var GPK=null,SELM=false,SELS={},DR=null,DR0=null,LPT=null,NOCLK=0;
 function fc(n){return Number(n).toLocaleString("ru-RU",{maximumFractionDigits:2})}
 function giftsBlock(){var L=orderPg(),n=Object.keys(SELS).filter(function(k){return SELS[k]}).length,sel=Object.keys(SELS).filter(function(k){return SELS[k]}).map(IT).filter(Boolean),sp=sel.length>0&&sel.every(function(i){return i.pin}),npl=sel.filter(function(i){return i.t==="plain"}).length;
   return'<div class="ppill"><span data-a="pg" data-v="shop" role="button">Подарки</span></div><div class="pgc">'+(L.length?'<div class="gth"><span class="lb" style="padding:0">'+(SELM?'Выбрано: '+n:L.length+' шт.')+'</span><button class="btn sm s" data-a="selm">'+(SELM?'Отмена':'Выбрать')+'</button></div>'+(SELM?'<div class="gtb"><button class="btn sm" data-a="'+(sp?"sbunpin":"sbpin")+'">'+(sp?"Открепить":"Закрепить")+'</button><button class="btn sm s" data-a="sbhid">Скрыть</button><button class="btn sm s" data-a="sbdel" style="color:#ff453a">Удалить</button><button class="btn sm s" data-a="sbshow">Показать</button><button class="btn sm s" data-a="sbtop">В начало</button>'+(npl?'<button class="btn sm sbup" data-a="sbup">'+ico("spark")+' Улучшить выбранные подарки ('+npl+')</button>':'')+'</div>':'<p class="nt" style="padding:0 16px">Удерживайте подарок, чтобы перетащить</p>')+'<div class="gtl" id="gtl">'+L.map(function(it){var gp=it.hid?"h":it.pin?"p":"n";return'<button class="gt'+(it.hid?' dim':'')+(SELS[it.id]?' sel':'')+'" data-id="'+it.id+'" data-grp="'+gp+'" data-a="'+(SELM?"isel":it.t==="nft"?"gift":"pgi")+'" data-v="'+(SELM?it.id:it.t==="nft"?it.n:it.id)+'" aria-label="Подарок">'+itH(it)+(it.pin?'<b class="pin">'+ico("pin")+'</b>':'')+(it.hid?'<b class="pin">'+ico("eyeoff")+'</b>':'')+(SELS[it.id]?'<b class="ck">'+ico("check")+'</b>':'')+'</button>'}).join("")+'</div>':'<p class="emp" style="padding:26px">Подарков пока нет. Загляните в магазин.</p>')+'</div>'}
-function pLay(o){return'<div class="prof'+(o.pbs?' pbs':'')+(o.pbc?' pbg':'')+'"'+(o.pbc?' style="background:'+o.pbc+'"':'')+'><div class="ptop"><div class="pbn" data-a="pcol" style="'+o.bn+'">'+(o.bnb||'')+'</div><div class="pavr">'+o.av+'</div></div><div class="pnr"><h2>'+o.nm+'</h2>'+(o.rt||'')+'</div><p class="pst">'+o.st+'</p>'+(o.bal||'')+(o.acts?'<div class="pacts">'+o.acts+'</div>':'')+o.cards+o.bd+'<p class="since">На Sayer с '+o.since+'</p>'+o.gifts+'</div>'}
+function pLay(o){return'<div class="prof'+(o.pal==="c"?' pac':o.pal==="r"?' par':'')+(o.pbs?' pbs':'')+(o.pbc?' pbg':'')+'"'+(o.pbc?' style="background:'+o.pbc+'"':'')+'><div class="ptop"><div class="pbn" data-a="pcol" style="'+o.bn+'">'+(o.bnb||'')+'</div><div class="pavr">'+o.av+'</div></div><div class="pnr"><h2>'+o.nm+'</h2>'+(o.rt||'')+'</div><p class="pst">'+o.st+'</p>'+(o.bal||'')+(o.acts?'<div class="pacts">'+o.acts+'</div>':'')+o.cards+o.bd+'<p class="since">На Sayer с '+o.since+'</p>'+o.gifts+'</div>'}
 function profH(){var q=S.eq!=null?G(S.eq):null,b=q?D.b[q.b]:null,st=stOf(),nfn=S.num>=0?S.nums[S.num]:null,oth=S.names.filter(function(_,i){return i!==S.main}).map(function(n){return"@"+n}).join(", "),
   phc=S.hidePh?'<div class="pc"><b class="mu">Скрыт</b><small>Телефон · виден только вам</small></div>':'<div class="pc"><b>'+(nfn?fmt(nfn.c,nfn.d):(S.phone?esc(S.phone):'Не указан'))+'</b><small>'+(nfn?'Коллекционный номер':'Телефон')+'</small>'+'</div>';
-  return pLay({pbc:stOf()==="active"?pbgCss(S.pbg):"",pbs:!!(S.pbg&&S.pbg.m==="shim"),bn:S.banner?'background-image:url('+S.banner+')':b?'background:linear-gradient(160deg,'+b.c+','+b.e+')':'',
+  return pLay({pal:okPal(S.pal),pbc:stOf()==="active"?pbgCss(S.pbg):"",pbs:!!(S.pbg&&S.pbg.m==="shim"),bn:S.banner?'background-image:url('+S.banner+')':b?'background:linear-gradient(160deg,'+b.c+','+b.e+')':'',
    bnb:(S.vb&&MV.b?'<video class="pbv" src="'+MV.b+'" autoplay muted loop playsinline></video>':'')+(ADMIN?bfLayer():'')+'<button class="cb" data-a="pmenu" aria-label="Меню">'+ico("dots")+'</button>',
    av:(S.va&&MV.a&&st==="active"?'<div class="av pav" data-a="pav" data-v="me"><video class="pav-v" src="'+MV.a+'" autoplay muted loop playsinline></video>'+frH(S.frq)+'</div>':avH(st,S.name[0]||"?",S.ph).replace('data-a="photo"','data-a="pav" data-v="me"').replace('class="av','class="av pav')),
    nm:ownSeal()+nmP(st)+(S.login==="sys_support"?VF:"")+(myFx()?nfxH(fname(),myFx()):q?nfsT("me",esc(fname())):esc(fname()))+(q?' <button class="stt" data-a="stt" aria-label="NFT">'+(tipOn()?'<span class="tip">'+mname(q)+' #'+fn(dn(q))+'</span>':'')+icoG(q)+'</button>':''),
@@ -1825,6 +1837,7 @@ document.addEventListener("click",function(e){
   else if(a==="gsell"){var gi=IT(x);if(!gi||gi.t!=="plain"||!gsv(gi))return;openSheet(gsellSheet(gi))}
   else if(a==="gsellok"){$("sheet").classList.remove("open");var gj=IT(x);if(!gj||gj.t!=="plain")return;var gp2=gsv(gj),gix=S.pg.indexOf(gj);if(!gp2||gix<0)return;S.pg.splice(gix,1);S.coins=cn()+gp2;fx(t,"E");closeGP();toast("Подарок продан за "+fn(gp2)+" EM$RL");save();render()}
   else if(a==="up")upgrade(x);
+  else if(a==="pal"){S.pal=okPal(x);sv();var pb=$("palbox");if(pb)pb.outerHTML=palH()}
   else if(a==="vfi"){S.vfi=Object.assign(S.vfi||{},{i:x});sv();vfiRe()}
   else if(a==="vfc0"){S.vfi=Object.assign(S.vfi||{},{c:""});sv();vfiRe()}
   else if(a==="pbm"){if(x==="none"){S.pbg=null;sv();pbgRe()}else pbgSet({m:x})}
@@ -2138,17 +2151,18 @@ function lastTxt(c){var z=lastOf(c);if(!z)return"Нет сообщений";var 
 function pnm(p){var n=((p.name||"")+(p.sur?" "+p.sur:"")).trim();return n||(p.names&&p.names[p.main])||"Аккаунт"}
 function okPbg(o){if(!o||typeof o!=="object")return null;var m=["color","grad","shim"].indexOf(o.m)>=0?o.m:"";if(!m||!okc(o.c1))return null;return{m:m,c1:o.c1,c2:okc(o.c2)||o.c1,c3:okc(o.c3)||okc(o.c2)||o.c1}}
 function pbgCss(o){o=okPbg(o);if(!o)return"";return o.m==="color"?o.c1:o.m==="grad"?"linear-gradient(165deg,"+o.c1+","+o.c2+","+o.c3+")":"linear-gradient(120deg,"+o.c1+","+o.c2+","+o.c3+","+o.c1+")"}
+function okPal(v){return v==='c'||v==='r'?v:''}
 function mkPub(s){var nf=s.num>=0&&s.nums&&s.nums[s.num]?s.nums[s.num]:null,gs=[];
  (s.pg||[]).forEach(function(it){if(it.hid||gs.length>=60)return;var b={id:"p"+it.id,from:it.from||"",to:it.to||"",msg:it.msg||"",sg:it.sg?1:0,pin:it.pin?1:0,hid:0,dt:it.dt||0};
   if(it.t==="nft"){var g=(s.gifts||[]).filter(function(x){return x.n==it.n})[0];if(!g)return;b.t="nft";b.g=g}else{b.t=it.t;b.c=it.c}gs.push(b)});
  var eqg=s.eq!=null?(s.gifts||[]).filter(function(x){return x.n==s.eq})[0]||null:null;
- return{eq:eqg,bnr:okBn(s.banner),lg:s.login,names:s.names&&s.names.length?s.names:["user"],main:s.names&&s.names[s.main]?s.main:0,name:s.name||"",sur:s.sur||"",ph:s.ph||"",bio:s.bio||"",bd:s.bd||"",prem:!!s.prem,reg:realId(s.login),bk:s.bk||[],id:s.id||"",cr:s.created||Date.now(),phone:(s.hidePh||nf)?"":(s.phone||""),nft:s.hidePh?null:nf,plc:(s.prem&&okc(s.plc))?s.plc:"",acc:s.acc||"active",frm:s.frq||"",pbg:okPbg(s.pbg),vfi:okVfi(s.vfi),un:(s.su||0)+(s.dc||[]).reduce(function(n,d){return n+(d.u||0)},0),gifts:gs,nb:pubNb(s),ub:(s.adm&&s.unbg)?s.unbg:null,ls:(s.pv&&s.pv.ls)?1:0,fx:(s.prem&&s.nk)?s.nk:(s.nfx||null)}}
+ return{eq:eqg,bnr:okBn(s.banner),lg:s.login,names:s.names&&s.names.length?s.names:["user"],main:s.names&&s.names[s.main]?s.main:0,name:s.name||"",sur:s.sur||"",ph:s.ph||"",bio:s.bio||"",bd:s.bd||"",prem:!!s.prem,reg:realId(s.login),bk:s.bk||[],id:s.id||"",cr:s.created||Date.now(),phone:(s.hidePh||nf)?"":(s.phone||""),nft:s.hidePh?null:nf,plc:(s.prem&&okc(s.plc))?s.plc:"",acc:s.acc||"active",frm:s.frq||"",pbg:okPbg(s.pbg),vfi:okVfi(s.vfi),pal:okPal(s.pal),un:(s.su||0)+(s.dc||[]).reduce(function(n,d){return n+(d.u||0)},0),gifts:gs,nb:pubNb(s),ub:(s.adm&&s.unbg)?s.unbg:null,ls:(s.pv&&s.pv.ls)?1:0,fx:(s.prem&&s.nk)?s.nk:(s.nfx||null)}}
 function pubRead(lg){var r=lsGet("sy_pub_"+lg),p=null;if(r){try{p=JSON.parse(r);p._raw=r}catch(e){p=null}}
  if(!p){var s=acctState(lg);if(!s)return null;p=mkPub(s);var js=JSON.stringify(p);lsSet("sy_pub_"+lg,js);p._raw=js}return p}
 function pubOf(lg,d){var p=lg===S.login?mkPub(S):pubRead(lg);
  return p||{lg:lg,names:[(d&&d.un)||"user"],main:0,name:(d&&d.n)||"",sur:"",ph:"",bio:"",bd:"",prem:false,reg:0,bk:[],id:"",cr:Date.now(),phone:"",nft:null,acc:"active",gifts:[],_raw:""}}
 function peerCP(p){var nm=[p.names[p.main]].concat(p.names.filter(function(_,i){return i!==p.main}));
- return{names:nm,ph:p.phone||"",nft:p.nft||null,bio:p.bio||"",bd:p.bd||"",prem:!!p.prem,reg:p.reg||0,bk:p.bk||[],id:p.id||"0",cr:new Date(p.cr||Date.now()).toISOString().slice(0,10),gifts:p.gifts||[],nb:p.nb||{},ub:p.ub||null,plc:okc(p.plc),eq:p.eq,bnr:okBn(p.bnr),pbg:okPbg(p.pbg),vfi:okVfi(p.vfi)}}
+ return{names:nm,ph:p.phone||"",nft:p.nft||null,bio:p.bio||"",bd:p.bd||"",prem:!!p.prem,reg:p.reg||0,bk:p.bk||[],id:p.id||"0",cr:new Date(p.cr||Date.now()).toISOString().slice(0,10),gifts:p.gifts||[],nb:p.nb||{},ub:p.ub||null,plc:okc(p.plc),eq:p.eq,bnr:okBn(p.bnr),pbg:okPbg(p.pbg),vfi:okVfi(p.vfi),pal:okPal(p.pal)}}
 function peerChat(d,p){return{n:pnm(p),un:p.names[p.main],lg:d.lg,ic:"",ph:p.ph||"",acc:p.acc||"active",frm:p.frm||"",raw:p._raw||"",hso:p.ls?1:0,fx:p.fx||null,u:d.u||0,m:d.m}}
 
 /* per-account chat list: index 0 is always Sayer support */
@@ -3111,7 +3125,8 @@ document.addEventListener("DOMContentLoaded",function(){if(ST.pend)wsLoad(functi
 /* загрузка: под заставкой два раза переподключаем аккаунт */
 var SPL=$("splash")?$("splash").cloneNode(true):null;
 function resync(){try{if(!S||!S.login||!window.FB||!FB.restart)return;save();var s=acctState(S.login);if(!s)return;s.login=S.login;boot(s);FB.restart()}catch(e){console.warn(e)}}
-function loadCycle(){if(!$("splash")&&SPL)document.body.appendChild(SPL.cloneNode(true));
+function topSpin(ms){var e=$("tspin");if(!e){e=document.createElement("div");e.id="tspin";e.innerHTML='<i></i>';document.body.appendChild(e)}clearTimeout(topSpin.k);e.classList.add("on");topSpin.k=setTimeout(function(){e.classList.remove("on")},ms||2600)}
+function loadCycle(){topSpin(3000);if(!$("splash")&&SPL)document.body.appendChild(SPL.cloneNode(true));
  setTimeout(resync,900);setTimeout(resync,2000);
  setTimeout(function(){var sp=$("splash");if(sp)sp.classList.add("out");$("app").classList.add("enter");setTimeout(function(){$("app").classList.remove("enter")},900);setTimeout(function(){if(sp)sp.remove()},800)},3000)}
 loadCycle();
