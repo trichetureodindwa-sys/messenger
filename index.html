@@ -5,7 +5,9 @@
 (function(){var F="full.html"+location.search+location.hash,K="sy_swr";if(location.protocol==="file:")return;
  function full(){try{sessionStorage.removeItem(K)}catch(e){}location.replace(F)}
  if(/[?&]nosw\b/.test(location.search)||!("serviceWorker" in navigator)){full();return}
- if(navigator.serviceWorker.controller){try{sessionStorage.removeItem(K)}catch(e){}return}
+ if(navigator.serviceWorker.controller){try{sessionStorage.removeItem(K)}catch(e){}
+  /* проверка: все файлы с картинками на месте, иначе открываем полную версию, а не пустые подарки */
+  var PK=["a/b152db3ba4d31538.pak", "a/477d19ee09b6dcb1.pak", "a/a226d5111d616fee.pak", "a/bbebe85d2fa86305.pak", "a/c1f58a4a59829e2b.pak", "a/f0c37152f5eec7e4.pak", "a/4e48939f9f731c39.pak", "a/5d34ba2b2bee7cc9.pak"],bad=0;Promise.all(PK.map(function(n){return fetch(n,{method:"HEAD",cache:"no-store"}).then(function(r){if(!r.ok)bad=1}).catch(function(){})})).then(function(){if(bad&&!/[?&]nochk\b/.test(location.search)){try{navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}catch(e){}full()}});return}
  var t=null;try{t=sessionStorage.getItem(K)}catch(e){}if(t){full();return}
  document.documentElement.style.visibility="hidden";
  navigator.serviceWorker.addEventListener("controllerchange",function(){try{sessionStorage.setItem(K,"1")}catch(e){}location.reload()});
